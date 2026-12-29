@@ -3,7 +3,6 @@ title: 定积分的高级应用：几何与物理的微元重构 (Applications o
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 定积分的高级应用：几何与物理的微元重构
 
@@ -108,17 +107,6 @@ $$F = 2\rho g h \int_{-R}^R \sqrt{R^2-x^2} dx = 2\rho g h \cdot \frac{\pi R^2}{2
 $$dF = G \frac{m \cdot dM}{x^2} = \frac{G m M}{L} \frac{dx}{x^2}$$
 
 $$F = \frac{G m M}{L} \int_a^{a+L} x^{-2} dx = \frac{G m M}{L} \left[-\frac{1}{x}\right]_a^{a+L} = \frac{G m M}{L} \left(\frac{1}{a} - \frac{1}{a+L}\right) = \frac{G m M}{a(a+L)}$$
-
----
-
-<SupportingExercises
-topic="定积分的应用"
-fileId="analysis-integral-calculus"
-exercises={[
-{ index: 10.1, title: "旋转体体积计算", slug: "练习-101旋转体的体积" },
-{ index: 10.2, title: "旋转曲面积分", slug: "练习-102旋转曲面的面积" }
-]}
-/>
 
 ---
 

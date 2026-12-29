@@ -3,7 +3,6 @@ title: 隐函数定理及其应用 (Implicit Function Theorem and Applications)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 import { Network, GitMerge, Scaling, Layers, MousePointer2, Calculator } from 'lucide-react';
 
 # 第十八章 隐函数定理及其应用
@@ -131,12 +130,3 @@ $$\nabla f + \sum \lambda_i \nabla g_i = 0$$
 
 ---
 
-<SupportingExercises
-topic="隐函数定理及其应用"
-fileId="analysis-multivariable-calculus"
-exercises={[
-{ index: 18.1, title: "隐函数组求导", slug: "练习-181隐函数组求导" },
-{ index: 18.5, title: "隐函数组的高阶偏导", slug: "练习-185隐函数组的高阶偏导" },
-{ index: 18.6, title: "逆映射定理的应用", slug: "练习-186逆映射定理的应用" }
-]}
-/>

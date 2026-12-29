@@ -122,8 +122,3 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 <KnowledgeCard type="tip" title="解题顺序建议">
 先判定（整除/余数）再构造（设数）最后验算（代回条件）。
 </KnowledgeCard>
-
-## 三、配套练习
-
-- 基础巩固：[`练习 1-4：整除与余数`](/docs/exercises/math/competition/elementary)
-- 进阶提升：[`练习 5-8：质因数与构造`](/docs/exercises/math/competition/elementary)

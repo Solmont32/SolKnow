@@ -3,7 +3,6 @@ title: 第二十三章 矢量分析与场论初步 (Vector Analysis)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第二十三章 矢量分析与场论初步
 
@@ -104,17 +103,6 @@ $h_r = 1, h_\theta = r, h_\phi = r \sin \theta$。
    **结论**：在除源点外的任何地方，引力场散度为零。
 
 </details>
-
----
-
-<SupportingExercises
-topic="矢量分析与场论初步"
-fileId="analysis-multivariable-calculus"
-exercises={[
-{ index: 23.1, title: "拉普拉斯算子计算", slug: "练习-231拉普拉斯算子" },
-{ index: 23.2, title: "保守场判定与势函数", slug: "练习-232保守场判定" }
-]}
-/>
 
 ---
 

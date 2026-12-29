@@ -3,7 +3,6 @@ title: 凸函数、不等式与极值应用：分析学的几何灵魂 (Convexit
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 凸函数、不等式与极值应用：分析学的几何灵魂
 

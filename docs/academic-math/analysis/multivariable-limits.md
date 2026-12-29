@@ -3,7 +3,6 @@ title: 多元函数的极限与连续 (Multivariable Limits and Continuity)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第十六章 多元函数的极限与连续
 
@@ -268,17 +267,6 @@ $$\lim_{(x, y) \to (0, y_0)} f(x, y) = 1 \cdot y_0 = y_0$$
 因为极限值等于函数值 $f(0, y_0)$，故函数在 $(0, y_0)$ 点**连续**。
 
 </details>
-
----
-
-<SupportingExercises
-topic="多元函数极限与连续"
-fileId="analysis-multivariable-calculus"
-exercises={[
-{ index: 16.1, title: "二重极限不存在证明", slug: "练习-161二重极限不存在的证明" },
-{ index: 16.2, title: "多元函数的连续性判定", slug: "练习-162多元函数的连续性判定" }
-]}
-/>
 
 ---
 

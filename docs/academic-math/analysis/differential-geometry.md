@@ -3,7 +3,6 @@ title: '微分几何：局部曲线论、曲面曲率与张量计算 (Differenti
 ---
 
 import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 微分几何：局部曲线论、曲面曲率与张量计算
 
@@ -186,17 +185,6 @@ $g^{11}=1, g^{22}=1/r^2$。
 - $\Gamma^2_{12} = \Gamma^2_{21} = \frac{1}{2} g^{22} (\partial_1 g_{22} + 0 - 0) = 1/r$。
 其余均为零。
 </details>
-
----
-
-<SupportingExercises
-topic="微分几何进阶"
-fileId="analysis-differential-geometry"
-exercises={[
-{ index: 1, title: "Weingarten 映射计算", slug: "weingarten-map-exercise" },
-{ index: 2, title: "黎曼曲率初步", slug: "riemann-curvature-basics" }
-]}
-/>
 
 ---
 

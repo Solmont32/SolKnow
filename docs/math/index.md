@@ -40,17 +40,6 @@ className="text-gray-600 dark:text-gray-400 mb-8">
 
 ---
 
-## 🎯 关联练习与实战
-
-<div className="solknow-card border border-green-200 p-4 rounded-lg bg-green-50/10 hover:shadow-lg transition-shadow">
-  <div className="flex items-center gap-2 mb-2 text-green-600 font-bold">
-    <Trophy size={18} />
-    <span>算法竞赛习题库：数学专题强化</span>
-  </div>
-  <p className="text-sm text-gray-600 mb-4">包含全站数学知识点的对标练习，配备详细的折叠式 C++ 解析与思维逻辑。涵盖数论、组合、博弈与概率等全维度题目。</p>
-  <a href="/docs/exercises/math/index" className="button button--success">进入练习库 →</a>
-</div>
-
 <motion.div
 initial={{ opacity: 0 }}
 whileInView={{ opacity: 1 }}

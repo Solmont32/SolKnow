@@ -22,7 +22,6 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 - 第一轮：先完成 `数论 -> 计数 -> 逻辑` 三个主线章节。
 - 第二轮：将每章例题重做一遍并口述“为什么这样列式”。
-- 第三轮：进入练习库做分层训练并复盘错题。
 
 ## 章节入口
 
@@ -33,7 +32,6 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - [`代数专题：巧算与数列`](/docs/academic-math/competition/elementary/algebra)
 - [`应用题专题：建模方法`](/docs/academic-math/competition/elementary/word-problems)
 - [`数阵与最值专题`](/docs/academic-math/competition/elementary/number-arrangement-and-extremes)
-- [`小学奥数练习库（48 题）`](/docs/exercises/math/competition/elementary)
 
 <KnowledgeCard type="info" title="学习建议">
 每道题都要写出“模型识别 -> 列式理由 -> 验算结论”三步，而不是只给最终答案。

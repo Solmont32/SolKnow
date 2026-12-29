@@ -3,7 +3,6 @@ title: 第十二章 数项级数 (Numerical Series)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 import { Sigma, CheckCircle2, AlertCircle, HelpCircle, ArrowRightLeft, Binary } from 'lucide-react';
 
 # 第十二章 数项级数 (Numerical Series)
@@ -348,17 +347,6 @@ $1/2$
 $a > 1$ 收敛，$a \leq 1$ 发散。
 
 </details>
-
----
-
-<SupportingExercises
-topic="数项级数"
-fileId="analysis-series-fourier"
-exercises={[
-{ index: 12.1, title: "Kummer/Raabe 判别法的应用", slug: "练习-121kummerraabe-判别法的应用" },
-{ index: 12.2, title: "绝对收敛与条件收敛", slug: "练习-122绝对收敛与条件收敛" }
-]}
-/>
 
 ---
 

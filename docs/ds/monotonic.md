@@ -137,11 +137,4 @@ int main() {
 
 ---
 
-## 四、练习库
-
-- [练习 1：直方图中的最大矩形](/docs/exercises/cs/algorithm-basic#练习-7)
-- [练习 2：理想正方形 (二维单调队列)](/docs/exercises/cs/algorithm-basic#练习-8)
-
----
-
 _编者注：单调结构的本质是“及时排除无用信息”，从而保持候选集合的精简与高效。_

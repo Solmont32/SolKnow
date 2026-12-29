@@ -3,7 +3,6 @@ title: 定积分：Riemann 积分、性质与微积分基本定理 (Definite Int
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 定积分：Riemann 积分、性质与微积分基本定理
 
@@ -307,18 +306,6 @@ $2I = \int_0^{\pi/2} \frac{\sin^n x + \cos^n x}{\sin^n x + \cos^n x} dx = \pi/2 
 3. **结论**：极限为 $1/2$。
 
 </details>
-
----
-
-<SupportingExercises
-topic="定积分"
-fileId="analysis-integral-calculus"
-exercises={[
-{ index: 9.1, title: "利用对称性简化定积分", slug: "练习-91利用对称性简化定积分" },
-{ index: 9.2, title: "Wallis 公式与极限", slug: "练习-92wallis-公式与极限" },
-{ index: 9.3, title: "第一中值定理应用", slug: "练习-93第一中值定理的推广应用" }
-]}
-/>
 
 ---
 

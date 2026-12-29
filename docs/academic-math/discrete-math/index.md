@@ -30,6 +30,3 @@ title: 离散数学 (Discrete Mathematics)
 - [组合数学 (Combinatorics)](combinatorics)
 - [递推关系与生成函数 (Recurrence and Generating Functions)](recurrence-and-generating-functions)
 
-## 配套练习
-
-- [离散数学练习库（含深度折叠解析）](/docs/exercises/math/discrete-math)

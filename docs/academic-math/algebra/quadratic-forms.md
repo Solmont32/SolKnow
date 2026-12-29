@@ -149,4 +149,3 @@ $Q = (y_1^2 - y_2^2) + (y_1-y_2)y_3 + (y_1+y_2)y_3 = y_1^2 - y_2^2 + 2y_1y_3$。
 满足 $(-1)^k \Delta_k > 0$（$-1$ 的奇数次方为负，偶数次方为正），故 $A$ 是**负定**的。
 </details>
 
-前往练习库：[/docs/exercises/math/algebra](/docs/exercises/math/algebra)

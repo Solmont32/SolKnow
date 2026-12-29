@@ -131,8 +131,3 @@ $$\int_a^b f(x)dx - T_h = \sum_{k=1}^\infty \frac{B_{2k}}{(2k)!} h^{2k} [f^{(2k-
 
 </details>
 
----
-
-## 🚀 专项训练
-
-前往 **[数值分析专题练习库](/docs/exercises/math/numerical-analysis)** 深入研究 Gauss 求积公式与 Romberg 收敛阶分析。

@@ -224,4 +224,3 @@ $\binom{n}{k} \equiv \prod_{i=0}^k \binom{n_i}{k_i} \pmod p$，其中 $n_i, k_i$
 
 - 前置：[集合论](set-theory)
 - 并行：[图论基础](graph-theory)
-- 配套题单：[离散数学练习库](/docs/exercises/math/discrete-math)

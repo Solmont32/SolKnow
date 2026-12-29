@@ -3,7 +3,6 @@ title: 第二十一章 曲线积分 (Line Integrals)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第二十一章 曲线积分
 
@@ -255,17 +254,6 @@ $$\oint_L P dx + Q dy = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\pa
    $A = \frac{1}{2} \int_0^{2\pi} ab dt = \frac{1}{2} \cdot 2\pi ab = \pi ab$。
 
 </details>
-
----
-
-<SupportingExercises
-topic="曲线积分"
-fileId="analysis-multivariable-calculus"
-exercises={[
-{ index: 21.1, title: "格林公式 (Green's Theorem)", slug: "练习-211格林公式-greens-theorem" },
-{ index: 21.2, title: "第一类曲线积分", slug: "练习-212第一类曲线积分-path-integral" }
-]}
-/>
 
 ---
 

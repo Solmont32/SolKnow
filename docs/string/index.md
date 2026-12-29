@@ -80,14 +80,3 @@ import { Zap, Repeat, Hash, GitBranch, Layers, Trophy, Binary, Activity } from '
 - **复杂度势能证明**：利用势函数分析保证算法在最坏情况下的均摊线性时间。
 - **周期性边界**：探讨 Fine-Wilf 定理在字符串重叠部分的应用，分析 Border 与 Period 的对偶性。
 
-## 🎯 关联练习与实战
-
-<div className="solknow-card border border-green-200 p-4 rounded-lg bg-green-50/10">
-  <div className="flex items-center gap-2 mb-2 text-green-600 font-bold">
-    <Trophy size={18} />
-    <span>算法竞赛习题库：字符串算法专题</span>
-  </div>
-  <p className="text-sm text-gray-600">包含 KMP、Manacher、AC 自动机与后缀自动机 (SAM) 阶梯练习，所有题目均配有 C++ 详细解析。</p>
-  <a href="/docs/exercises/cs/algorithm-string" className="button button--outline button--success button--sm">进入练习库 →</a>
-</div>
-

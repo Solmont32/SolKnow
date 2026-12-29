@@ -83,24 +83,4 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## ✍️ 练习与实战 (Exercises)
-
-每个章节末尾均关联了配套练习，你也可以直接进入 **[数学分析练习库](/docs/exercises/math/analysis)** 进行针对性强化。
-
-针对第 5-6 章，新增 **[导数与中值定理专题练习](/docs/exercises/math/analysis-derivatives-mean-value)**（多题分层 + 折叠解析）。
-
-针对第 8-11 章，新增 **[一元积分学专题练习](/docs/exercises/math/analysis-integral-calculus)**（多题分层 + 折叠解析）。
-
-针对第 12-15 章，新增 **[级数论与 Fourier 分析专题练习](/docs/exercises/math/analysis-series-fourier)**（多题分层 + 折叠解析）。
-
-针对第 16-23 章，新增 **[多元微积分与矢量分析专题练习](/docs/exercises/math/analysis-multivariable-calculus)**（多题分层 + 折叠解析）。
-
-针对『微分几何：曲线与曲面的局部理论』，新增 **[微分几何专项练习](/docs/exercises/math/analysis-differential-geometry)**（Frenet、基本形式与 Gauss-Bonnet）。
-
-针对第一至第四章，新增 **[前四章基础专题练习](/docs/exercises/math/analysis-foundations)**（10 题分层 + 折叠解析）。
-
-针对第十三章，新增 **[函数列与函数项级数专题练习](/docs/exercises/math/analysis-function-sequences)**（10 题分层 + 折叠解析）。
-
-新增 **[点集拓扑专题练习](/docs/exercises/math/topology)**（严密证明 + 多维挑战）。
-
 > **学习建议**：分析学的严密性需要通过大量的 $\epsilon$ 练习来磨练。建议在阅读理论时，务必亲手推导一遍核心定理的证明。

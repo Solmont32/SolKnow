@@ -4,7 +4,6 @@ title: 多项式插值：Lagrange 与 Newton 公式
 
 import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 多项式插值：Lagrange 与 Newton 公式
 
@@ -64,8 +63,6 @@ $$N_{n+1}(x) = N_n(x) + f[x_0, \dots, x_{n+1}] \omega_{n+1}(x)$$
 <KnowledgeCard type="warning" title="Runge 现象">
 对于函数 $f(x) = \frac{1}{1 + 25x^2}$ 在 $[-1, 1]$ 上进行等距插值，当 $n \to \infty$ 时，在区间边缘处插值多项式会出现剧烈的震荡。这启示我们：**高次多项式插值并不总是可靠的**，实际应用中常采用分段低次插值（如三次样条插值）。
 </KnowledgeCard>
-
----
 
 ---
 
@@ -135,8 +132,3 @@ $$\|f - S\|_\infty \le C h^4 \|f^{(4)}\|_\infty$$
 
 </details>
 
----
-
-## 🚀 专项训练
-
-前往 **[数值分析专题练习库](/docs/exercises/math/numerical-analysis)** 挑战更高难度的误差估计、Hermite 插值与样条弯矩方程计算题目。

@@ -3,7 +3,6 @@ title: 微分中值定理及其应用：从局部导数洞察整体趋势 (Mean 
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 微分中值定理及其应用：从局部导数洞察整体趋势
 
@@ -301,13 +300,6 @@ $$
 若进一步在端点与极小值点构造二次插值函数并比较，可强化得到教材常见结论 $f''(\xi)\ge 8$。
 
 </details>
-
----
-
-## 六、 章节联动练习入口
-
-- [导数与中值定理专题练习（新）](../../exercises/math/analysis-derivatives-mean-value.md)
-- [数学分析综合练习库](../../exercises/math/analysis.md)
 
 ---
 

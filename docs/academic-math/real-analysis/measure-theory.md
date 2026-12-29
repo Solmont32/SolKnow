@@ -140,4 +140,3 @@ int main() {
 Lebesgue 测度的建立开启了 **$L^p$ 空间** 与 **概率论公理化** 的大门。现代随机分析中的“随机变量”本质上就是可测空间上的“可测函数”。
 
 - [跳转：Lebesgue 积分理论](./lebesgue-integral)
-- [跳转：实变函数综合练习库](/docs/exercises/math/real-analysis)

@@ -3,7 +3,6 @@ title: 多元函数微分学 (Multivariable Differentiation)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第十七章 多元函数微分学
 
@@ -211,18 +210,6 @@ $$f(x_0+h, y_0+k) - f(x_0, y_0) \approx \frac{1}{2} (Ah^2 + 2Bhk + Ck^2)$$
 4. 判定：由于区域是紧致的，且这是唯一的驻点，比较边界易知 $f(1, 1) = 1$ 为最大值。
 
 </details>
-
----
-
-<SupportingExercises
-topic="多元函数微分学"
-fileId="analysis-multivariable-calculus"
-exercises={[
-{ index: 17.1, title: "全微分的判定", slug: "练习-171全微分的判定" },
-{ index: 17.2, title: "曲率与挠率计算", slug: "练习-172空间曲线的曲率与挠率" },
-{ index: 17.3, title: "多元函数 Taylor 展开", slug: "练习-173多元函数的-taylor-展开" }
-]}
-/>
 
 ---
 

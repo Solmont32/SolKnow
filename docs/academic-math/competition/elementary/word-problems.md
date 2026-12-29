@@ -151,8 +151,3 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 <KnowledgeCard type="tip" title="应用题通关口诀">
 先建模，再列式；先关系，后计算；最后一定验算单位与条件。
 </KnowledgeCard>
-
-## 三、配套练习
-
-- 基础训练：[`练习 9-12：和差倍与鸡兔`](/docs/exercises/math/competition/elementary)
-- 提高训练：[`练习 13-16：行程与工程综合`](/docs/exercises/math/competition/elementary)

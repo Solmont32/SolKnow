@@ -138,4 +138,3 @@ $$ T = \int\_{\sigma(T)} \lambda \, dE(\lambda). $$
 ## 七、章节衔接
 
 - 前置章节：[Hilbert 空间基础](./hilbert-spaces)
-- 实战演练：[泛函分析练习（C 组：算子理论）](/docs/exercises/math/functional-analysis#fa-c1)

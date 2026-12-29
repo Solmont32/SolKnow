@@ -4,7 +4,6 @@ title: Fourier 级数 (Fourier Series)
 
 import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-import SupportingExercises from '@site/src/components/SupportingExercises';
 import { Code2, Infinity, Monitor, Youtube, BookOpen, PenTool, Lightbulb } from 'lucide-react';
 
 # Fourier 级数 (Fourier Series)
@@ -215,17 +214,6 @@ $b_n = \frac{1}{\pi} \int_0^\pi \sin nx dx = \frac{1}{\pi n} (1 - \cos n\pi) = \
 <KnowledgeCard type="success" title="学习总结">
 Fourier 级数不仅仅是一个数学公式，它代表了从**时间域**到**频率域**的视角转换。掌握它的关键在于深刻理解 Dirichlet 条件下的点收敛特性，以及 Parseval 等式所揭示的能量守恒本质。
 </KnowledgeCard>
-
----
-
-<SupportingExercises
-topic="Fourier 级数"
-fileId="analysis-series-fourier"
-exercises={[
-{ index: 15.1, title: "Gibbs 现象的计算", slug: "练习-151gibbs-现象的计算" },
-{ index: 15.2, title: "Parseval 等式应用", slug: "练习-152parseval-等式应用" }
-]}
-/>
 
 ---
 

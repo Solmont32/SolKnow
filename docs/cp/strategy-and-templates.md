@@ -4,7 +4,6 @@ title: 竞赛进阶策略：从 AtCoder/Codeforces 战术、高级模板库到�
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
 import ComplexityAnalysis from '@site/src/components/ComplexityAnalysis';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 import { Trophy, Zap, Bug, Code2, Clock, ShieldCheck, Factory, Lightbulb, Brain, Gauge, Repeat, SearchCheck, Target, Layers, Cpu, Milestone, Terminal, FlaskConical, Database, Timer, Activity } from 'lucide-react';
 
 # 竞赛进阶策略：战术、模板与性能全链路

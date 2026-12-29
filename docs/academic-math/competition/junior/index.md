@@ -24,9 +24,8 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 1. 先学代数与数论，提升算术与同余基础。
 2. 再学圆几何，重点训练“补圆 + 相似 + 方幂”联动。
 3. 组合专题最后集中突破，强化分类讨论与构造能力。
-4. 每学完一章，立刻进入练习库做“基础-提高-挑战”分层训练。
 
-## 章节与练习入口
+## 章节入口
 
 - [竞赛代数：高阶恒等变形与根式](./algebra-skills.md)
 - [竞赛几何：四点共圆、方幂与圆中比例](./circle-geometry.md)
@@ -36,7 +35,6 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - [竞赛几何：面积法与相似构造](./geometry-area-method.md)
 - [竞赛几何：平移对称与最短路径构造](./transform-and-shortest-path.md)
 - [竞赛组合：不变量与染色构造](./invariant-and-coloring.md)
-- [初中数学竞赛练习库（折叠答案）](/docs/exercises/math/competition/junior)
 
 <KnowledgeCard type="info" title="学习要点">
 初中数竞非常强调运算准确性与证明严谨性。建议每道例题至少完成“独立重做一次 + 口述关键步骤一次”。

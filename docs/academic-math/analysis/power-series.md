@@ -3,7 +3,6 @@ title: 幂级数 (Power Series)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第十四章 幂级数 (Power Series)
 
@@ -216,17 +215,6 @@ $\sum_{n=0}^\infty \frac{(-1)^n}{3n+1} = \lim_{x \to 1^-} f(x) = \frac{1}{3} \ln
 3. **级数求和**：求 $\sum_{n=1}^\infty \frac{x^n}{n(n+1)}$ 的和函数。
 4. **函数展开**：将 $f(x) = \ln(x^2 + 3x + 2)$ 展开为 $x$ 的幂级数。
 5. **极限综合**：利用 Taylor 展开求 $\lim_{x \to 0} \frac{\cos x - e^{-x^2/2}}{x^4}$。
-
----
-
-<SupportingExercises
-topic="幂级数"
-fileId="analysis-series-fourier"
-exercises={[
-{ index: 14.1, title: "收敛半径与边界行为", slug: "练习-141收敛半径与边界行为" },
-{ index: 14.2, title: "利用幂级数求数项级数和", slug: "练习-142利用幂级数求数项级数和" }
-]}
-/>
 
 ---
 

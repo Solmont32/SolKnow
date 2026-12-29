@@ -5,7 +5,6 @@ description: 系统化收敛性判定证明、流形结构一致性分析与解�
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
 import CodeCollapse from '@site/src/components/CodeCollapse';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 import { Code2, Infinity, Layers, Sigma, Box, Target, Zap, Cpu, Activity, BarChart3, Binary, Network, FastForward, Microscope, Globe } from 'lucide-react';
 
 # 系统数学理论体系：从微积分到现代数学精要
@@ -216,14 +215,5 @@ int main() {
 
 ---
 
-<SupportingExercises 
-  topic="现代数学精要" 
-  fileId="modern-synthesis"
-  exercises={[
-    { index: 1, title: "紧致空间上的连续函数性质证明", slug: "compact-continuous" },
-    { index: 2, title: "留数定理在实积分计算中的应用", slug: "residue-application" },
-    { index: 3, title: "同伦等价性与基本群计算", slug: "homotopy-pi1" }
-  ]}
-/>
 
 _本专题旨在打通理论数学与计算实践的边界。如有疑问，请咨询 SolKnow 学术委员会。_

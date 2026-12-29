@@ -182,4 +182,3 @@ $V=20$。$2E = 3 \times 20 \implies E = 30$。
 ## 7. 学习闭环
 
 - 后续专题：[最短路算法](/docs/graph/shortest-path)
-- 配套题单：[离散数学练习库](/docs/exercises/math/discrete-math)

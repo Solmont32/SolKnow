@@ -75,8 +75,6 @@ import { BookOpen, Target, Infinity, Code2, Layers, Cpu } from 'lucide-react';
 
 ---
 
----
-
 ## 计算验证：C++ 数值泛函（积分算子离散化） <Code2 className="inline-block ml-1" />
 
 泛函分析中的线性算子（如 Fredholm 积分算子）可以通过离散化转化为矩阵运算。
@@ -138,4 +136,3 @@ int main() {
 - [Banach 空间：对偶与三大定理](./banach-spaces)
 - [Hilbert 空间：内积与算子基础](./hilbert-spaces)
 - [算子谱理论：谱分解与自伴算子](./spectral-theory)
-- [泛函分析专题练习库](/docs/exercises/math/functional-analysis)

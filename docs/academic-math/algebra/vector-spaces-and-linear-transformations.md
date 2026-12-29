@@ -418,4 +418,3 @@ $$
 
 </details>
 
-前往练习库：[/docs/exercises/math/algebra](/docs/exercises/math/algebra)

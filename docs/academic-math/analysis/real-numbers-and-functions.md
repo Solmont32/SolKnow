@@ -4,7 +4,6 @@ description: 对标教材的实数完备性与函数基础方法论
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第一章 实数集与函数
 
@@ -207,20 +206,5 @@ $$(f^{-1})'(0)=\frac1{f'(0)}=\frac1{3\cdot0^2+1}=1.$$
 
 ---
 
-<SupportingExercises
-topic="第一章：实数集与函数"
-exercises={[
-{ index: 37, title: '实数完备性（闭区间套定理）', slug: '练习-37实数完备性闭区间套定理' },
-{ index: 38, title: '确界原理应用', slug: '练习-38确界原理的应用' },
-{ index: 39, title: '柯西收敛准则辨析', slug: '练习-39柯西收敛准则' }
-]}
-/>
-
-## 四、练习库入口
-
-- [前四章基础专题练习（新）](/docs/exercises/math/analysis-foundations)
-- [数学分析综合练习库](/docs/exercises/math/analysis)
-
----
 
 _编者注：第一章最重要的能力是“把直觉翻译成定义”，尤其是对“上界”和“最小上界”的区分。_

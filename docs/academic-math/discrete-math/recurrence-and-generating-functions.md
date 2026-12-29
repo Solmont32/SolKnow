@@ -254,4 +254,3 @@ Catalan 数的递推式为 $C_n = \sum_{i=0}^{n-1} C_i C_{n-1-i}$。试写出其
 
 - 前置：[组合数学](combinatorics)
 - 先修补充：[布尔代数与逻辑电路](boolean-algebra-and-logic-circuits)
-- 配套题单：[离散数学练习库](/docs/exercises/math/discrete-math)

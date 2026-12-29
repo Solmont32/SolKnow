@@ -5,14 +5,13 @@ description: 以 Lebesgue 测度、Lebesgue 积分与 $L^p$ 空间为主线的�
 
 # 实变函数 (Real Analysis)
 
-实变函数论是数学分析的深入与拓展，核心在于建立更加广泛的测度理论与积分理论。建议按“测度 -> 积分 -> 空间结构 -> 练习巩固”的顺序学习。
+实变函数论是数学分析的深入与拓展，核心在于建立更加广泛的测度理论与积分理论。建议按“测度 -> 积分 -> 空间结构”的顺序学习。
 
 ## 学习路径总览
 
 1. [第一站：Lebesgue 测度（Measure Theory）](./measure-theory)
 2. [第二站：Lebesgue 积分（Lebesgue Integral）](./lebesgue-integral)
 3. [第三站：$L^p$ 空间（$L^p$ Spaces）](./lp-spaces)
-4. [配套练习：实变函数专题练习](/docs/exercises/math/real-analysis)
 
 ## 导航闭环（按顺序）
 
@@ -20,7 +19,6 @@ description: 以 Lebesgue 测度、Lebesgue 积分与 $L^p$ 空间为主线的�
 2. 第一站：[学习 Lebesgue 测度](./measure-theory)
 3. 第二站：[学习 Lebesgue 积分](./lebesgue-integral)
 4. 第三站：[学习 $L^p$ 空间](./lp-spaces)
-5. 巩固训练：[进入实变函数专题练习](/docs/exercises/math/real-analysis)
 
 ## 与数学分析主线的衔接
 

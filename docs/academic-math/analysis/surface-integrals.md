@@ -3,7 +3,6 @@ title: 第二十二章 曲面积分 (Surface Integrals)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第二十二章 曲面积分
 
@@ -262,17 +261,6 @@ $$\int_\Omega d\omega = \int_{\partial \Omega} \omega$$
    $= 2\pi [ -\frac{1}{3}(a^2-\rho^2)^{3/2} ]_0^a = 2\pi \cdot \frac{1}{3} a^3 = \frac{2}{3}\pi a^3$。
 
 </details>
-
----
-
-<SupportingExercises
-topic="曲面积分"
-fileId="analysis-multivariable-calculus"
-exercises={[
-{ index: 22.1, title: "高斯公式 (Gauss's Theorem)", slug: "练习-221高斯公式-gausss-theorem" },
-{ index: 22.2, title: "第一类曲面积分", slug: "练习-222第一类曲面积分-surface-integral-of-scalar-field" }
-]}
-/>
 
 ---
 

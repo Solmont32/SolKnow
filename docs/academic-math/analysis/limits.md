@@ -4,7 +4,6 @@ title: '第二章：数列极限 (Limits of Sequences)'
 
 import Details from '@theme/Details';
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 import { Code2, Layers } from 'lucide-react';
 
 # 第二章：数列极限
@@ -281,20 +280,5 @@ $$\varphi'(x)=\frac{-2}{(x+1)^2}<0,$$
 
 ---
 
-<SupportingExercises
-topic="第二章：数列极限"
-exercises={[
-{ index: 13, title: '迫敛定理应用', slug: '练习-13数列极限迫敛定理' },
-{ index: 39, title: '柯西收敛准则', slug: '练习-39柯西收敛准则' },
-{ index: 116, title: '正项级数极限比较判别', slug: '练习-116正项级数极限比较判别' }
-]}
-/>
-
-## 七、 练习库入口
-
-- [前四章基础专题练习（新）](/docs/exercises/math/analysis-foundations)
-- [数学分析综合练习库](/docs/exercises/math/analysis)
-
----
 
 _编者注：数列极限训练要形成“先判别后计算”的习惯，避免直接硬算导致方向错误。_

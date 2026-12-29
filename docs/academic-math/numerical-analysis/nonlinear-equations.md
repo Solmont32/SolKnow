@@ -93,8 +93,3 @@ $$x_{k+1} = x_k - \frac{x_k^2 - C}{2x_k} = \frac{1}{2} \left( x_k + \frac{C}{x_k
 
 </details>
 
----
-
-## 🚀 专项训练
-
-前往 **[数值分析专题练习库](/docs/exercises/math/numerical-analysis)** 挑战 Aitken 加速法与重根判别题目。

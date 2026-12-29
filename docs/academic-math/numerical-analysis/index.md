@@ -62,10 +62,4 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## ✍️ 练习与实战 (Exercises)
-
-每个章节均配套了深度练习，涵盖从手算推导到误差界估计的全流程：
-
-- **[数值分析专题练习库](/docs/exercises/math/numerical-analysis)**：包含 Lagrange 余项估计、最小二乘正规方程推导及复化 Simpson 公式应用。
-
 > **学习建议**：数值分析的学习不应止于公式背诵。建议读者在理解理论证明的基础上，尝试在 Python/MATLAB 中手动实现上述算法，观察不同阶数下的收敛性表现。

@@ -5,7 +5,6 @@ description: 深入探讨函数连续性的定义、间断点分类、闭区间�
 
 import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-import SupportingExercises from '@site/src/components/SupportingExercises';
 import { Activity, ShieldCheck, Maximize, GitMerge, HelpCircle, Cpu } from 'lucide-react';
 
 # <Activity className="inline-block mr-2 mb-1" /> 第四章 函数连续性：拓扑与分析的汇合
@@ -130,20 +129,6 @@ import { Activity, ShieldCheck, Maximize, GitMerge, HelpCircle, Cpu } from 'luci
 ### 2. 数值稳定性与浮点误差
 
 在数值计算中，我们追求的是 **Lipschitz 连续性**。如果一个算法对应的函数 $f$ 满足 $|f(x) - f(y)| \le L|x - y|$ 且 $L$ 较小，那么浮点数误差的影响就会被控制。若 $L$ 很大，输入的一个比特位的误差都可能导致结果彻底失效。
-
----
-
-## 六、 练习库同步 (Analysis Exercise Sync)
-
-<SupportingExercises
-topic="函数连续性"
-fileId="analysis-foundations"
-exercises={[
-{ index: 3, title: "一致连续性判定", slug: "练习-9挑战-一致连续性辨析" },
-{ index: 4, title: "介值定理的应用", slug: "练习-10挑战-零点存在性" },
-{ index: 6, title: "连续性判定基础", slug: "练习-6提高-连续性判定" }
-]}
-/>
 
 ---
 

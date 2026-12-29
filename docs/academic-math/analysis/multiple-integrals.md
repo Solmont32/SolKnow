@@ -3,7 +3,6 @@ title: 第二十章 重积分 (Multiple Integrals)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第二十章 重积分
 
@@ -452,17 +451,6 @@ $3/4$
    **结论**：引力 $z$ 分量为 $2\pi G m (a + h - \sqrt{a^2+h^2})$。
 
 </details>
-
----
-
-<SupportingExercises
-topic="重积分"
-fileId="analysis-multivariable-calculus"
-exercises={[
-{ index: 20.1, title: "极坐标下的二重积分", slug: "练习-201极坐标下的二重积分" },
-{ index: 20.2, title: "球坐标下的三重积分", slug: "练习-202球坐标下的三重积分" }
-]}
-/>
 
 ---
 

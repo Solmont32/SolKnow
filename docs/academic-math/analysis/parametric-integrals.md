@@ -3,7 +3,6 @@ title: 第十九章 含参量积分 (Parametric Integrals)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 第十九章 含参量积分
 
@@ -288,17 +287,6 @@ $\frac{\pi}{n \sin(a\pi/n)}$
    **结论**：在 $(0, 1]$ 上**非一致收敛**。
 
 </details>
-
----
-
-<SupportingExercises
-topic="含参量积分"
-fileId="analysis-multivariable-calculus"
-exercises={[
-{ index: 19.1, title: "Leibniz 积分法则应用", slug: "练习-191leibniz-积分法则的应用" },
-{ index: 19.2, title: "含参量积分一致收敛性", slug: "练习-192含参量广义积分的一致收敛性" }
-]}
-/>
 
 ---
 

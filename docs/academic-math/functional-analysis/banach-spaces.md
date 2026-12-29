@@ -150,4 +150,3 @@ $$ \|f\|_{X^\*} = \sup_{x\neq 0} \frac{|f(x)|}{\|x\|}. $$
 
 - 下一章节：[Hilbert 空间：内积与算子理论](./hilbert-spaces)
 - 进阶专题：[算子谱理论与谱分解](./spectral-theory)
-- 配套练习：[泛函分析练习（A 组）](/docs/exercises/math/functional-analysis#fa-a1)

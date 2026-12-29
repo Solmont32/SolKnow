@@ -85,19 +85,6 @@ const config: Config = {
             { type: 'docSidebar', sidebarId: 'financeSidebar', label: '金融' },
           ],
         },
-        {
-          type: 'dropdown',
-          label: '练习库',
-          position: 'left',
-          items: [
-            { type: 'docSidebar', sidebarId: 'exerciseSidebar', label: '练习库总览' },
-            { to: '/docs/exercises/math/composition-practice', label: '数学练习' },
-            { to: '/docs/exercises/cs/algorithm-basic', label: '计算机练习' },
-            { to: '/docs/exercises/ai/ml', label: 'AI 练习' },
-            { to: '/docs/exercises/infosec/web', label: '安全练习' },
-          ],
-        },
-
         { type: 'docSidebar', sidebarId: 'resourceSidebar', label: '资源导航', position: 'left' },
         { to: '/graph', label: '知识图谱', position: 'left' },
         { to: '/blog', label: '博客', position: 'left' },

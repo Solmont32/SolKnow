@@ -3,7 +3,6 @@ title: 反常积分：敛散性判别与 Cauchy 主值 (Improper Integrals)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 import { AreaChart, Activity, Percent, Crosshair, ChevronDownSquare } from 'lucide-react';
 
 # 反常积分：敛散性判别与 Cauchy 主值
@@ -92,29 +91,6 @@ $= \lim (\ln|\ln(1-\epsilon)| - \ln|\ln(1/2)| + \ln|\ln 2| - \ln|\ln(1+\epsilon)
 结果为 $\ln|\ln 2| - \ln|\ln(1/2)| = 0$（由于 $\ln(1/2) = -\ln 2$）。
 
 </details>
----
-
-<SupportingExercises
-topic="反常积分"
-fileId="analysis-integral-calculus"
-exercises={[
-{ index: 11.1, title: "Dirichlet 判别法应用", slug: "练习-111dirichlet-判别法的应用" },
-{ index: 11.2, title: "Beta 函数与反常积分", slug: "练习-112含参反常积分与-beta-函数" }
-]}
-/>
-
----
-
-<SupportingExercises
-topic="反常积分"
-fileId="analysis-integral-calculus"
-exercises={[
-{ index: 11.1, title: "Dirichlet 判别法应用", slug: "练习-111dirichlet-判别法的应用" },
-{ index: 11.2, title: "Beta 函数与反常积分", slug: "练习-112含参反常积分与-beta-函数" },
-{ index: 11.3, title: "Cauchy 主值计算", slug: "练习-113cauchy-主值-principal-value" }
-]}
-/>
-
 ---
 
 _编者注：反常积分的敛散性判别是分析学的核心。掌握了 Dirichlet 与 Abel 判别法，你就掌握了处理震荡积分的利器。_

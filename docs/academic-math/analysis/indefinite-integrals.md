@@ -3,7 +3,6 @@ title: 不定积分：寻找反导数的艺术 (Indefinite Integrals)
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 不定积分：寻找反导数的艺术
 
@@ -624,19 +623,6 @@ $\frac{1}{2} [\ln(x+\sqrt{1+x^2})]^2 + C$
 $\frac{1}{n} \ln \frac{x^n}{x^n+1} + C$
 
 </details>
-
----
-
-<SupportingExercises
-topic="不定积分"
-fileId="analysis-integral-calculus"
-exercises={[
-{ index: 8.1, title: "换元法与分部积分综合", slug: "练习-81换元法与分部积分的综合应用" },
-{ index: 8.2, title: "有理函数积分递归技巧", slug: "练习-82有理函数积分的递归技巧" },
-{ index: 8.3, title: "第二类 Euler 换元", slug: "练习-83第二类-euler-换元" },
-{ index: 8.4, title: "无理函数典型变换", slug: "练习-84无理函数积分的典型变换" }
-]}
-/>
 
 ---
 

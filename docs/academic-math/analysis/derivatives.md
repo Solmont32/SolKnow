@@ -3,7 +3,6 @@ title: 导数与微分：瞬时变化的数学显微镜 (Derivatives and Differe
 ---
 
 import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import SupportingExercises from '@site/src/components/SupportingExercises';
 
 # 导数与微分：瞬时变化的数学显微镜
 
@@ -276,13 +275,6 @@ $\Delta x=0.2$，则 $dy\approx\frac1{12}\cdot0.2=\frac1{60}\approx0.01667$。
 所以 $\sqrt[3]{8.2}\approx2.01667$。
 
 </details>
-
----
-
-## 四、 章节联动练习入口
-
-- [导数与中值定理专题练习（新）](../../exercises/math/analysis-derivatives-mean-value.md)
-- [数学分析综合练习库](../../exercises/math/analysis.md)
 
 ---
 

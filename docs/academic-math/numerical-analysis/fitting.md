@@ -100,8 +100,3 @@ $$
 
 </details>
 
----
-
-## 🚀 专项训练
-
-前往 **[数值分析专题练习库](/docs/exercises/math/numerical-analysis)** 探索加权最小二乘法与非线性拟合。

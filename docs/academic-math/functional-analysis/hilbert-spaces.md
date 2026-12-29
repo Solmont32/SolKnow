@@ -116,4 +116,3 @@ $$ \langle Tx, y \rangle = \langle x, T^\*y \rangle, \quad \forall x, y \in H. $
 
 - 前置章节：[Banach 空间与三大定理](./banach-spaces)
 - **核心进阶**：[算子谱理论与自伴算子谱分解](./spectral-theory)
-- 配套练习：[泛函分析练习（B 组）](/docs/exercises/math/functional-analysis#fa-b1)

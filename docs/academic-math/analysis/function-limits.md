@@ -224,11 +224,4 @@ _注意：本题中分子主项是 $x^2$，而分母是 $x^4$，故极限为无�
 
 ---
 
-## 七、 练习库同步 (Analysis Exercise Sync)
-
-1. [**练习 4：函数极限基础计算**](../../exercises/math/analysis-foundations.md#练习-4基础-函数极限)
-2. [**练习 8：夹逼与路径思想**](../../exercises/math/analysis-foundations.md#练习-8挑战-夹逼与路径思想)
-
----
-
 _编者注：本章奠定了微积分的逻辑基石。掌握 $\epsilon-\delta$ 语言不仅是为了应付考试，更是为了培养一种能够处理复杂逻辑嵌套的严密思维模式。_

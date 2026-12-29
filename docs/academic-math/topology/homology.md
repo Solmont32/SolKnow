@@ -147,4 +147,3 @@ int main() {
 在拓扑数据分析 (TDA) 中，研究人员利用 **持久同调 (Persistent Homology)** 观察随着阈值变化，同调特征（孔洞）的生存时间（Persistence）。这被广泛应用于生物蛋白质结构分析与复杂网络降维。
 
 - [跳转：奇异同调与同伦群进阶](./homotopy)
-- [跳转：拓扑学综合练习库](/docs/exercises/math/topology)

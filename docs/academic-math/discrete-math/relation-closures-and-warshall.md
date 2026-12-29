@@ -219,4 +219,3 @@ $$
 
 - 前置章节：[关系与函数](relations-and-functions)
 - 并行章节：[图论基础](graph-theory)
-- 配套题单：[离散数学练习库](/docs/exercises/math/discrete-math)
