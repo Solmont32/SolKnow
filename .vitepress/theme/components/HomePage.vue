@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress';
+import { onMounted, ref } from 'vue';
 import {
   ArrowRight,
   Brain,
@@ -114,7 +115,12 @@ const roadmaps = [
 ];
 
 const { el, revealed } = useReveal();
-const year = new Date().getFullYear();
+
+// 在客户端挂载后再读取年份，避免服务端预渲染与客户端水合结果不一致
+const year = ref('');
+onMounted(() => {
+  year.value = String(new Date().getFullYear());
+});
 </script>
 
 <template>
