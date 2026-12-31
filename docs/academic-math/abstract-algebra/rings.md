@@ -3,7 +3,7 @@ title: 环论 (Rings)
 ---
 
 
-# <Infinity class="inline-block mr-2 mb-1" /> 环论 (Ring Theory)
+# <Infinity class="solknow-inline solknow-mr-2 solknow-mb-1" /> 环论 (Ring Theory)
 
 环论研究具备加法与乘法两种运算的代数结构，是联结算术、几何与代数的桥梁。
 
@@ -15,7 +15,7 @@ title: 环论 (Rings)
 - **除环 (Division Ring)**: 每一个非零元都可逆的环。
 - **域 (Field)**: 交换的除环。
 
-## 2. 理想与商环 <Target class="inline-block ml-1" />
+## 2. 理想与商环 <Target class="solknow-inline solknow-ml-1" />
 
 ### 2.1 理想的定义
 
@@ -28,7 +28,7 @@ title: 环论 (Rings)
 - **极大理想 (Maximal Ideal)**: 若不存在理想 $J$ 使得 $I \subset J \subset R$，则称 $I$ 为极大理想。
   - **性质**: $R/M$ 是域 $\iff M$ 是极大理想。
 
-## 3. 环同构定理与中国剩余定理 <Layers class="inline-block ml-1" />
+## 3. 环同构定理与中国剩余定理 <Layers class="solknow-inline solknow-ml-1" />
 
 ### 3.1 环同态与同态基本定理
 

@@ -67,12 +67,20 @@ const algo: SidebarItem[] = [
         "link": "/docs/basic/binary-search"
       },
       {
+        "text": "分治理论与复杂度收敛 (Divide and Conquer)",
+        "link": "/docs/basic/divide-and-conquer"
+      },
+      {
         "text": "排序优化与稳定性分析 (Sorting & Stability)",
         "link": "/docs/basic/sorting"
       },
       {
         "text": "前缀和与差分 (Prefix Sum & Difference)",
         "link": "/docs/basic/prefix-sum"
+      },
+      {
+        "text": "离散化技巧 (Discretization)",
+        "link": "/docs/basic/discretization"
       },
       {
         "text": "贪心策略与证明 (Greedy Strategy & Proofs)",
@@ -146,6 +154,10 @@ const algo: SidebarItem[] = [
       {
         "text": "ST 表 (Sparse Table)",
         "link": "/docs/ds/st"
+      },
+      {
+        "text": "扫描线技巧 (Scanning Line)",
+        "link": "/docs/ds/scanning-line"
       }
     ]
   },
@@ -251,6 +263,10 @@ const algo: SidebarItem[] = [
       {
         "text": "AC 自动机与多模式匹配",
         "link": "/docs/string/ac-automaton"
+      },
+      {
+        "text": "后缀结构：SAM 与 SA",
+        "link": "/docs/string/suffix-structure"
       }
     ]
   },
@@ -829,6 +845,10 @@ const math: SidebarItem[] = [
             ]
           },
           {
+            "text": "数学与算法竞赛专题 (Mathematics & CP)",
+            "link": "/docs/math/index"
+          },
+          {
             "text": "数论基础与进阶",
             "link": "/docs/math/number-theory"
           },
@@ -839,6 +859,14 @@ const math: SidebarItem[] = [
           {
             "text": "概率期望与随机化算法",
             "link": "/docs/math/probability-and-randomized-algorithms"
+          },
+          {
+            "text": "模运算与同余系统 (Modular Arithmetic)",
+            "link": "/docs/math/modint"
+          },
+          {
+            "text": "矩阵加速：从线性递推到图论优化",
+            "link": "/docs/math/matrix-fast-pow"
           },
           {
             "text": "抽象代数",
@@ -924,6 +952,10 @@ const math: SidebarItem[] = [
                 "link": "/docs/academic-math/numerical-analysis/interpolation"
               },
               {
+                "text": "线性方程组数值解法 (Linear Systems)",
+                "link": "/docs/academic-math/numerical-analysis/linear-systems"
+              },
+              {
                 "text": "函数拟合：最小二乘法 (Least Squares)",
                 "link": "/docs/academic-math/numerical-analysis/fitting"
               },
@@ -934,6 +966,72 @@ const math: SidebarItem[] = [
               {
                 "text": "非线性方程数值解：迭代与收敛",
                 "link": "/docs/academic-math/numerical-analysis/nonlinear-equations"
+              },
+              {
+                "text": "常微分方程数值解法 (ODE Numerical Methods)",
+                "link": "/docs/academic-math/numerical-analysis/ode"
+              }
+            ]
+          },
+          {
+            "text": "概率论与数理统计 (Probability & Statistics)",
+            "collapsed": true,
+            "link": "/docs/academic-math/probability/index",
+            "items": [
+              {
+                "text": "事件与概率公理化体系 (Events & Axiomatic Probability)",
+                "link": "/docs/academic-math/probability/events"
+              },
+              {
+                "text": "离散型随机变量 (Discrete Random Variables)",
+                "link": "/docs/academic-math/probability/discrete-rv"
+              },
+              {
+                "text": "连续型随机变量 (Continuous Random Variables)",
+                "link": "/docs/academic-math/probability/continuous-rv"
+              },
+              {
+                "text": "抽样分布 (Sampling Distributions)",
+                "link": "/docs/academic-math/probability/sampling-distributions"
+              },
+              {
+                "text": "极限定理 (Limit Theorems)",
+                "link": "/docs/academic-math/probability/limit-theorems"
+              },
+              {
+                "text": "参数估计 (Parameter Estimation)",
+                "link": "/docs/academic-math/probability/parameter-estimation"
+              },
+              {
+                "text": "假设检验 (Hypothesis Testing)",
+                "link": "/docs/academic-math/probability/hypothesis-testing"
+              },
+              {
+                "text": "特征函数 (Characteristic Functions)",
+                "link": "/docs/academic-math/probability/characteristic-functions"
+              }
+            ]
+          },
+          {
+            "text": "数理统计 (Mathematical Statistics)",
+            "collapsed": true,
+            "link": "/docs/academic-math/statistics/index",
+            "items": [
+              {
+                "text": "抽样分布 (Sampling Distributions)",
+                "link": "/docs/academic-math/statistics/sampling"
+              },
+              {
+                "text": "参数估计 (Estimation)",
+                "link": "/docs/academic-math/statistics/estimation"
+              },
+              {
+                "text": "假设检验 (Hypothesis Testing)",
+                "link": "/docs/academic-math/statistics/hypothesis-testing"
+              },
+              {
+                "text": "回归分析与方差分析 (Regression & ANOVA)",
+                "link": "/docs/academic-math/statistics/regression"
               }
             ]
           }

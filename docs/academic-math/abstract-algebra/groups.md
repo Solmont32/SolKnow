@@ -3,7 +3,7 @@ title: 群论 (Groups)
 ---
 
 
-# <Code2 class="inline-block mr-2 mb-1" /> 群论 (Group Theory)
+# <Code2 class="solknow-inline solknow-mr-2 solknow-mb-1" /> 群论 (Group Theory)
 
 群论研究“带运算的集合”所蕴含的代数结构与对称性，是现代代数的基石。
 
@@ -22,7 +22,7 @@ title: 群论 (Groups)
 
 若群 $G$ 满足交换律，即 $\forall a, b \in G, ab = ba$，则称 $G$ 为 **阿贝尔群**。
 
-## 2. 子群、陪集与拉格朗日定理 <ShieldCheck class="inline-block ml-1" />
+## 2. 子群、陪集与拉格朗日定理 <ShieldCheck class="solknow-inline solknow-ml-1" />
 
 ### 2.1 子群 (Subgroups)
 
@@ -44,7 +44,7 @@ title: 群论 (Groups)
 
 - **商群 (Quotient Group)**: 若 $H \trianglelefteq G$，则陪集集合 $G/H = \{gH \mid g \in G\}$ 在运算 $(aH)(bH) = (ab)H$ 下构成群。
 
-## 3. 同态、同构与基本定理 <Layers class="inline-block ml-1" />
+## 3. 同态、同构与基本定理 <Layers class="solknow-inline solknow-ml-1" />
 
 ### 3.1 群同态与同态核
 
@@ -77,7 +77,7 @@ $$(G/N) / (M/N) \cong G / M$$
 
 ---
 
-## 4. 计算验证：C++ 群论性质检查器 <Code2 class="inline-block ml-1" />
+## 4. 计算验证：C++ 群论性质检查器 <Code2 class="solknow-inline solknow-ml-1" />
 
 群的性质可以通过 Cayley 表（运算表）进行机械化验证。以下是一个验证有限集合在给定运算下是否构成群的 C++ 程序示例。
 
@@ -151,7 +151,7 @@ int main() {
 
 ---
 
-## 5. 跨领域映射 <Layers class="inline-block ml-1" />
+## 5. 跨领域映射 <Layers class="solknow-inline solknow-ml-1" />
 
 | 领域               | 对应概念                | 说明                                                 |
 | :----------------- | :---------------------- | :--------------------------------------------------- |

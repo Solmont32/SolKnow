@@ -93,7 +93,7 @@ $$
 
 ---
 
-## 四、计算验证：C++ 数值验证 C-R 方程 <Code2 class="inline-block ml-1" />
+## 四、计算验证：C++ 数值验证 C-R 方程 <Code2 class="solknow-inline solknow-ml-1" />
 
 解析函数的实部和虚部必须满足 Cauchy-Riemann 方程。我们可以通过数值微分来近似验证这一点。
 
@@ -137,7 +137,7 @@ int main() {
 
 ---
 
-## 五、跨领域映射 <Layers class="inline-block ml-1" />
+## 五、跨领域映射 <Layers class="solknow-inline solknow-ml-1" />
 
 | 领域         | 对应概念                 | 说明                                         |
 | :----------- | :----------------------- | :------------------------------------------- |

@@ -5,7 +5,7 @@ title: 计算机系统与 C++ 深度精要 (Deep Essentials)
 
 # 计算机系统与 C++ 深度精要：从底层内存管理、STL 源码分析到操作系统核心
 
-<div class="flex flex-wrap gap-2 mb-6">
+<div class="solknow-flex solknow-wrap solknow-gap-2 solknow-mb-6">
   <KnowledgeCard title="内存安全" description="空间与时间安全的形式化验证" />
   <KnowledgeCard title="STL 深度剖析" description="容器增长一致性与迭代器失效证明" />
   <KnowledgeCard title="系统调用边界" description="Ring 3/0 切换与内核态安全契约" />

@@ -7,7 +7,7 @@ title: 编译原理 (Compiler Principles)
 
 编译器是将高级编程语言翻译为机器可执行代码的系统程序。理解编译原理有助于写出更高效的代码，并深入理解编程语言的本质。
 
-<div class="flex flex-wrap gap-2 mb-6">
+<div class="solknow-flex solknow-wrap solknow-gap-2 solknow-mb-6">
   <KnowledgeCard title="词法分析" description="将源代码转为Token序列" />
   <KnowledgeCard title="语法分析" description="构建抽象语法树(AST)" />
   <KnowledgeCard title="代码优化" description="提升代码执行效率" />

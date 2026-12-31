@@ -18,16 +18,25 @@ const videos: VideoItem[] = [
     title: 'map / set 常用技巧与坑点',
     description: '深度解析 STL 关联容器的底层逻辑与 O(logN) 操作的实战应用。',
     docPath: '/docs/ds/stl/map-set',
-    bvid: 'BV1xxxxxxxx',
+    bvid: 'BV1iRf2BMEV3',
     page: 1,
     category: '数据结构',
   },
   {
-    title: '二分查找：从入门到不挂',
-    description: '彻底搞定二分边界问题，涵盖左闭右开、左闭右闭等多种模版。',
-    docPath: '/docs/basic/binary-search',
-    bvid: 'BV1xxxxxxxx',
-    category: '基础算法',
+    title: '数据结构体系导览',
+    description: '从线性结构到高级树形结构，建立完整的知识地图与学习顺序。',
+    docPath: '/docs/ds/index',
+    bvid: 'BV1pE41197be',
+    page: 1,
+    category: '数据结构',
+  },
+  {
+    title: 'SolKnow 导学：如何高效使用本库',
+    description: '从导航体系、全局搜索到图文视频配合的学习方法总览。',
+    docPath: '/docs/intro',
+    bvid: 'BV1u34y1i7Zp',
+    page: 1,
+    category: '导学',
   },
 ];
 
@@ -52,7 +61,7 @@ const { el, revealed } = useReveal();
     </header>
 
     <main ref="el" class="video-main" :class="{ 'is-revealed': revealed }">
-      <div class="row">
+      <div class="video-grid">
         <div v-for="item in videos" :key="item.title" class="video-col">
           <div class="video-card">
             <div class="video-card-head">
@@ -176,7 +185,7 @@ const { el, revealed } = useReveal();
   transform: none;
 }
 
-.row {
+.video-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 2rem;

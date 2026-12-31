@@ -18,7 +18,7 @@ title: 插头 DP
 
 ---
 
-## <Microscope class="inline-block mr-2" /> 1. 状态表示：括号序列与最小表示法
+## <Microscope class="solknow-inline solknow-mr-2" /> 1. 状态表示：括号序列与最小表示法
 
 由于连通性具有“两两配对且不相交”的拓扑性质，状态表示是插头 DP 的精髓。
 
@@ -35,7 +35,7 @@ title: 插头 DP
 
 ---
 
-## <Layers class="inline-block mr-2" /> 2. 状态转移：基于格子的决策
+## <Layers class="solknow-inline solknow-mr-2" /> 2. 状态转移：基于格子的决策
 
 插头 DP 逐格推进（Row by row, Column by column）。对于当前格子 $(i, j)$，我们关注其左侧插头 $L$ 和上方插头 $U$。
 
@@ -49,7 +49,7 @@ title: 插头 DP
 
 ---
 
-## <Binary class="inline-block mr-2" /> 3. 高效实现：哈希表与位运算
+## <Binary class="solknow-inline solknow-mr-2" /> 3. 高效实现：哈希表与位运算
 
 由于合法状态数远少于 $3^{M+1}$，必须使用哈希表存储状态。
 
@@ -69,7 +69,7 @@ struct HashMap {
 
 ---
 
-## <ShieldCheck class="inline-block mr-2" /> 4. 综合练习：骨牌铺满 (Domino Tiling)
+## <ShieldCheck class="solknow-inline solknow-mr-2" /> 4. 综合练习：骨牌铺满 (Domino Tiling)
 
 虽然该题可用简单轮廓线 DP，但作为插头 DP 的入门非常合适。
 

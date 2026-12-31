@@ -3,7 +3,7 @@ title: 图论算法精要：拓扑、流与对偶
 ---
 
 
-# <Network class="inline-block mr-2 mb-1 text-blue-600" /> 图论算法精要 (Graph Algorithms)
+# <Network class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 图论算法精要 (Graph Algorithms)
 
 图论不仅是离散数学的基石，更是刻画现实世界复杂关联的有力工具。本板块致力于构建一个**教材级**的图论知识体系，涵盖从最短路、最小生成树到网络流与二分图匹配的深度理论、收敛性证明与 C++ 工业级实现。
 
@@ -11,7 +11,7 @@ title: 图论算法精要：拓扑、流与对偶
 
 ## 🗺️ 知识版块导航
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="solknow-grid solknow-gap-4">
 
 <KnowledgeCard title="最短路理论体系" description="从形式化松弛 (Relaxation) 到 Dioid 路径代数证明，深入探讨 Dijkstra、Bellman-Ford 与 Johnson 势能变换。" link="/docs/graph/shortest-path" />
 
@@ -50,10 +50,10 @@ title: 图论算法精要：拓扑、流与对偶
 
 ---
 
-<div class="flex items-center justify-center p-8 bg-blue-50 rounded-xl border border-blue-100 mt-8">
-  <Sigma class="text-blue-600 mr-4" size="32" />
+<div class="solknow-flex solknow-items-center solknow-justify-center solknow-p-8 solknow-bg-blue-soft solknow-round solknow-border solknow-border-blue solknow-mt-8">
+  <Sigma class="solknow-blue solknow-mr-4" size="32" />
   <div>
-    <h3 class="text-blue-900 font-bold mb-1">“图论的精髓在于从局部拓扑约束中推导出全局一致性。”</h3>
-    <p class="text-blue-700 text-sm">—— SolKnow 算法委员会 (2026)</p>
+    <h3 class="solknow-blue solknow-strong solknow-mb-1">“图论的精髓在于从局部拓扑约束中推导出全局一致性。”</h3>
+    <p class="solknow-blue solknow-text-sm">—— SolKnow 算法委员会 (2026)</p>
   </div>
 </div>

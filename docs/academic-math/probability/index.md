@@ -23,7 +23,7 @@ title: 概率论与数理统计 (Probability & Statistics)
 
 ---
 
-## 计算验证：C++ 蒙特卡洛模拟 <Code2 class="inline-block ml-1" />
+## 计算验证：C++ 蒙特卡洛模拟 <Code2 class="solknow-inline solknow-ml-1" />
 
 概率论中的许多结论可以通过随机模拟（蒙特卡洛方法）来验证。以下是使用 C++ 模拟掷硬币过程并验证大数定律的示例。
 
@@ -68,7 +68,7 @@ int main() {
 
 ---
 
-## 跨领域映射 <Layers class="inline-block ml-1" />
+## 跨领域映射 <Layers class="solknow-inline solknow-ml-1" />
 
 | 领域           | 对应概念       | 说明                                                           |
 | :------------- | :------------- | :------------------------------------------------------------- |

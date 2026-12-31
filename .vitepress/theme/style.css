@@ -143,3 +143,280 @@ mjx-container[jax='CHTML'][display='true'] {
 .vp-doc .custom-block {
   border-radius: 12px;
 }
+
+/* 文档内联布局与徽标工具类（VitePress 主题） */
+.solknow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.solknow-col {
+  min-width: 0;
+}
+.solknow-flex {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.solknow-block {
+  display: block;
+}
+.solknow-center {
+  text-align: center;
+}
+.solknow-strong {
+  font-weight: 700;
+}
+.solknow-icon {
+  margin-right: 4px;
+}
+.solknow-mb {
+  margin-bottom: 0.75rem;
+}
+.solknow-mt {
+  margin-top: 0.75rem;
+}
+.solknow-sky {
+  color: #0ea5e9 !important;
+}
+.solknow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+}
+
+/* 文档内自定义高亮卡片（统一到 solknow 命名空间） */
+.solknow-card {
+  background: var(--solknow-card-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.solknow-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--solknow-card-shadow);
+}
+
+/* 学术数学索引页的目录网格 */
+.analysis-toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+/* BilibiliEmbed 外包裹层：悬停深度反馈 */
+.bilibili-embed-inner {
+  border-radius: 14px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.bilibili-embed-inner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+}
+.dark .bilibili-embed-inner:hover {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== 文档工具类（由原 Tailwind 类名迁移而来） ===== */
+/* 布局 */
+.solknow-inline {
+  display: inline-block;
+  vertical-align: -0.125em;
+}
+.solknow-inline-flex {
+  display: inline-flex;
+  align-items: center;
+}
+.solknow-wrap {
+  flex-wrap: wrap;
+}
+.solknow-items-center {
+  align-items: center;
+}
+.solknow-justify-center {
+  justify-content: center;
+}
+.solknow-gap-2 {
+  gap: 0.5rem;
+}
+.solknow-gap-4 {
+  gap: 1rem;
+}
+/* 外边距 */
+.solknow-m-0 {
+  margin: 0;
+}
+.solknow-mb-0 {
+  margin-bottom: 0;
+}
+.solknow-mb-1 {
+  margin-bottom: 0.25rem;
+}
+.solknow-mb-4 {
+  margin-bottom: 1rem;
+}
+.solknow-mb-6 {
+  margin-bottom: 1.5rem;
+}
+.solknow-mt-6 {
+  margin-top: 1.5rem;
+}
+.solknow-mt-8 {
+  margin-top: 2rem;
+}
+.solknow-my-4 {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.solknow-mr-2 {
+  margin-right: 0.5rem;
+}
+.solknow-mr-4 {
+  margin-right: 1rem;
+}
+.solknow-ml-1 {
+  margin-left: 0.25rem;
+}
+/* 内边距 */
+.solknow-p-4 {
+  padding: 1rem;
+}
+.solknow-p-6 {
+  padding: 1.5rem;
+}
+.solknow-p-8 {
+  padding: 2rem;
+}
+.solknow-px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.solknow-py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+/* 尺寸 */
+.solknow-w-4 {
+  width: 1rem;
+}
+.solknow-h-4 {
+  height: 1rem;
+}
+/* 排版 */
+.solknow-text-xs {
+  font-size: 0.75rem;
+}
+.solknow-text-sm {
+  font-size: 0.875rem;
+}
+.solknow-text-lg {
+  font-size: 1.125rem;
+}
+.solknow-text-white {
+  color: #ffffff !important;
+}
+.solknow-muted {
+  color: var(--vp-c-text-2);
+}
+.solknow-medium {
+  font-weight: 500;
+}
+.solknow-semibold {
+  font-weight: 600;
+}
+.solknow-italic {
+  font-style: italic;
+}
+.solknow-leading {
+  line-height: 1.75;
+}
+.solknow-hover-underline:hover {
+  text-decoration: underline;
+}
+.solknow-transition {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+/* 边框、圆角与阴影 */
+.solknow-border {
+  border: 1px solid var(--vp-c-divider);
+}
+.solknow-dashed {
+  border-style: dashed;
+}
+.solknow-round {
+  border-radius: 12px;
+}
+.solknow-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.solknow-shadow-hover:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.solknow-border-left {
+  border-left: 4px solid var(--vp-c-brand-1);
+}
+/* 彩色边框（置于 border / border-left 之后以覆盖其颜色） */
+.solknow-border-blue {
+  border-color: rgba(59, 130, 246, 0.5);
+}
+.solknow-border-purple {
+  border-color: rgba(139, 92, 246, 0.5);
+}
+.solknow-border-amber {
+  border-color: rgba(245, 158, 11, 0.5);
+}
+.solknow-border-red {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+.solknow-border-emerald {
+  border-color: rgba(16, 185, 129, 0.5);
+}
+.solknow-border-gray {
+  border-color: var(--vp-c-divider);
+}
+/* 背景色 */
+.solknow-bg-blue-soft {
+  background: rgba(59, 130, 246, 0.08);
+}
+.solknow-bg-purple-soft {
+  background: rgba(139, 92, 246, 0.08);
+}
+.solknow-bg-amber-soft {
+  background: rgba(245, 158, 11, 0.1);
+}
+.solknow-bg-red-soft {
+  background: rgba(239, 68, 68, 0.08);
+}
+.solknow-bg-emerald-soft {
+  background: rgba(16, 185, 129, 0.08);
+}
+.solknow-bg-gray-soft {
+  background: var(--vp-c-bg-soft);
+}
+.solknow-bg-emerald-solid {
+  background: #059669;
+  color: #ffffff;
+}
+.solknow-bg-emerald-solid:hover {
+  background: #047857;
+  color: #ffffff;
+}

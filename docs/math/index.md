@@ -35,6 +35,6 @@ title: 数学与算法竞赛专题 (Mathematics & CP)
 
 
 
-<Scale class="text-blue-500 mb-2" />
+<Scale class="solknow-blue solknow-mb" />
 **大师寄语**：在数学的世界里，没有模糊的“差不多”。每一个推导都必须无懈可击，每一个结论都必须经过逻辑的洗礼。
 

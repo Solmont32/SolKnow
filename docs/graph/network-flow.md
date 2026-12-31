@@ -3,13 +3,13 @@ title: 网络流深度理论：对偶性、收敛性与建模进阶
 ---
 
 
-# <GitMerge class="inline-block mr-2 mb-1 text-blue-500" /> 网络流理论 (Network Flow Theory)
+# <GitMerge class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 网络流理论 (Network Flow Theory)
 
 网络流不仅是组合优化的核心，更是**线性规划 (Linear Programming)** 在图结构上的投影。本章将从形式化对偶性出发，系统性地构建流网络的性质证明、收敛性分析及其在单位网络中的复杂度界限。
 
 ---
 
-## 一、 <Sigma class="inline-block mr-2 mb-1 text-blue-500" /> 形式化理论体系
+## 一、 <Sigma class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 形式化理论体系
 
 ### 1. 流网络与可行流
 **定义 (Feasible Flow)**：函数 $f: V \times V \to \mathbb{R}$ 满足：
@@ -35,7 +35,7 @@ $$\text{Proof: } f(S, T) = \sum_{u \in S} \sum_{v \in T} f(u, v) = \sum_{u \in S
 
 ---
 
-## 二、 <TrendingUp class="inline-block mr-2 mb-1 text-orange-500" /> 算法收敛性分析 (Convergence Analysis)
+## 二、 <TrendingUp class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-amber" /> 算法收敛性分析 (Convergence Analysis)
 
 ### 1. Dinic 算法：距离单调性与收敛界限
 Dinic 的高效性建立在**分层图 (Level Graph)** 的严格单调性上。
@@ -54,7 +54,7 @@ Dinic 的高效性建立在**分层图 (Level Graph)** 的严格单调性上。
 
 ---
 
-## 三 <ShieldCheck class="inline-block mr-2 mb-1 text-indigo-500" /> 最大流最小割定理 (Max-Flow Min-Cut)
+## 三 <ShieldCheck class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-purple" /> 最大流最小割定理 (Max-Flow Min-Cut)
 
 **定理 2.1**：最大流价值 $|f|$ 等于最小割容量 $c(S, T)$。
 **证明要点**：
@@ -63,7 +63,7 @@ Dinic 的高效性建立在**分层图 (Level Graph)** 的严格单调性上。
 
 ---
 
-## 四、 <Workflow class="inline-block mr-2 mb-1 text-green-500" /> 建模进阶：上下界网络流
+## 四、 <Workflow class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-emerald" /> 建模进阶：上下界网络流
 
 对于边 $(u, v)$ 有下界 $l_{uv}$ 和上界 $c_{uv}$：
 
@@ -77,7 +77,7 @@ Dinic 的高效性建立在**分层图 (Level Graph)** 的严格单调性上。
 
 ---
 
-## 五、 <Target class="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
+## 五、 <Target class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-red" /> 精选练习与解析
 
 ### 练习 1：最小路径覆盖 (DAG)
 给定一个 DAG，用最少的互不相交的路径覆盖所有顶点。

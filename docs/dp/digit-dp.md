@@ -25,7 +25,7 @@ title: 数位 DP
 
 ---
 
-## <BarChart class="inline-block mr-2" /> 2. 状态转移方程的导出与证明
+## <BarChart class="solknow-inline solknow-mr-2" /> 2. 状态转移方程的导出与证明
 
 ### 2.1 数位组合最优子结构证明
 
@@ -38,7 +38,7 @@ title: 数位 DP
 
 ---
 
-## <Layers class="inline-block mr-2" /> 3. 工业级标准实现模板
+## <Layers class="solknow-inline solknow-mr-2" /> 3. 工业级标准实现模板
 
 记忆化搜索是数位 DP 的首选实现方式，逻辑清晰且易于扩展。
 
@@ -66,7 +66,7 @@ ll dfs(int pos, int state, bool limit, bool lead) {
 
 ---
 
-## <ShieldCheck class="inline-block mr-2" /> 4. 教材化典型例题
+## <ShieldCheck class="solknow-inline solknow-mr-2" /> 4. 教材化典型例题
 
 ### 例题 1：Windy 数
 
@@ -121,7 +121,7 @@ int main() {
 
 ---
 
-## <Code2 class="inline-block mr-2" /> 5. 课后强化练习
+## <Code2 class="solknow-inline solknow-mr-2" /> 5. 课后强化练习
 
 ### 练习 1：[AHOI2009] 同类分布
 统计 $[L, R]$ 中能被其各位数字之和整除的数的个数。

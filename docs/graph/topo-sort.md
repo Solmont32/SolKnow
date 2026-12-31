@@ -3,13 +3,13 @@ title: 拓扑排序与依赖建模
 ---
 
 
-# <ListOrdered class="inline-block mr-2 mb-1 text-blue-600" /> 拓扑排序 (Topological Sort)
+# <ListOrdered class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 拓扑排序 (Topological Sort)
 
 拓扑排序是处理**偏序关系 (Partial Order)** 的核心算法。在一个有向无环图 (DAG) 中，拓扑排序能将所有节点排成一个线性序列，使得对于每一条有向边 $(u, v)$，$u$ 在序列中都出现在 $v$ 之前。
 
 ---
 
-## 一、 <GitMerge class="inline-block mr-2 mb-1 text-blue-500" /> 数学定义与存在性
+## 一、 <GitMerge class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 数学定义与存在性
 
 ### 1. 偏序关系
 
@@ -26,7 +26,7 @@ title: 拓扑排序与依赖建模
 
 ---
 
-## 二、 <Activity class="inline-block mr-2 mb-1 text-green-500" /> 核心算法：Kahn 算法
+## 二、 <Activity class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-emerald" /> 核心算法：Kahn 算法
 
 Kahn 算法采用“入度减量”的贪心策略，是目前最直观且高效的实现方式。
 
@@ -52,7 +52,7 @@ Kahn 算法采用“入度减量”的贪心策略，是目前最直观且高效
 
 ---
 
-## 三 <LayoutList class="inline-block mr-2 mb-1 text-purple-500" /> 建模进阶：DAG 上的动态规划
+## 三 <LayoutList class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-purple" /> 建模进阶：DAG 上的动态规划
 
 拓扑序是 DAG DP 的天然计算顺序。
 
@@ -64,7 +64,7 @@ $f[v] = \max_{(u, v) \in E} \{f[u] + weight(u, v)\}$
 
 ---
 
-## 四 <Zap class="inline-block mr-2 mb-1 text-amber-500" /> 工业级 C++ 实现
+## 四 <Zap class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-amber" /> 工业级 C++ 实现
 
 ```cpp
 #include <vector>

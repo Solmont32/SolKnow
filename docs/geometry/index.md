@@ -238,7 +238,7 @@ Circle getSmallestCircle(vector<Point> p) {
 
 ## 🎯 模块导航
 
-- <Waypoints class="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 构建最小凸闭包与拓扑证明。
-- <Target class="inline-block w-4 h-4 mr-1 text-amber-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束与鲁棒性优化。
-- <MoveRight class="inline-block w-4 h-4 mr-1 text-emerald-500" /> [扫描线技巧 (Scanning Line)](scanning-line) - 降维打击与复杂度边界。
-- <Ruler class="inline-block w-4 h-4 mr-1 text-purple-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 极值问题与对踵点维护。
+- <Waypoints class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-blue" /> [凸包算法 (Convex Hull)](convex-hull) - 构建最小凸闭包与拓扑证明。
+- <Target class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-amber" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束与鲁棒性优化。
+- <MoveRight class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-emerald" /> [扫描线技巧 (Scanning Line)](scanning-line) - 降维打击与复杂度边界。
+- <Ruler class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-purple" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 极值问题与对踵点维护。

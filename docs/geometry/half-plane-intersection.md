@@ -184,6 +184,6 @@ Line moveLeft(Line L, DB d) {
 
 ## 🎯 模块导航
 
-- <Target class="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何基础。
-- <Layers class="inline-block w-4 h-4 mr-1 text-emerald-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 求解极值问题。
-- <ShieldAlert class="inline-block w-4 h-4 mr-1 text-red-500" /> [计算几何基础](index) - 精度控制策略。
+- <Target class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-blue" /> [凸包算法 (Convex Hull)](convex-hull) - 几何基础。
+- <Layers class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-emerald" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 求解极值问题。
+- <ShieldAlert class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-red" /> [计算几何基础](index) - 精度控制策略。

@@ -9,7 +9,7 @@ title: 线性 DP
 
 ---
 
-## <Microscope class="inline-block mr-2" /> 1. 数理基础：状态、证明与验证
+## <Microscope class="solknow-inline solknow-mr-2" /> 1. 数理基础：状态、证明与验证
 
 ### 1.1 贝尔曼最优性原理 (Bellman's Principle of Optimality)
 
@@ -36,7 +36,7 @@ $$P(S_{t+1} | S_t, S_{t-1}, \dots, S_0) = P(S_{t+1} | S_t)$$
 
 ---
 
-## <Layers class="inline-block mr-2" /> 2. 状态转移方程的导出与优化
+## <Layers class="solknow-inline solknow-mr-2" /> 2. 状态转移方程的导出与优化
 
 ### 2.1 状态导出范式
 1.  **阶段划分**：通常以序列下标 $i$ 作为阶段。
@@ -52,7 +52,7 @@ $$P(S_{t+1} | S_t, S_{t-1}, \dots, S_0) = P(S_{t+1} | S_t)$$
 
 ---
 
-## <ShieldCheck class="inline-block mr-2" /> 3. 教材化典型例题
+## <ShieldCheck class="solknow-inline solknow-mr-2" /> 3. 教材化典型例题
 
 ### 例题 1：最长上升子序列 (LIS) - 决策单调性优化
 
@@ -120,7 +120,7 @@ int longestCommonSubsequence(string text1, string text2) {
 
 ---
 
-## <Code2 class="inline-block mr-2" /> 4. 课后强化练习
+## <Code2 class="solknow-inline solknow-mr-2" /> 4. 课后强化练习
 
 ### 练习 1：最大子段和 (Maximum Subarray Sum)
 给定一个整数数组 `nums` ，找到一个具有最大和的连续子数组（子数组最少包含一个元素），返回其最大和。
@@ -212,7 +212,7 @@ int main() {
 
 ---
 
-## <Scaling class="inline-block mr-2" /> 5. 时空优化边界分析
+## <Scaling class="solknow-inline solknow-mr-2" /> 5. 时空优化边界分析
 
 | 优化技术 | 适用场景 | 复杂度提升 | 边界条件 |
 | :--- | :--- | :--- | :--- |

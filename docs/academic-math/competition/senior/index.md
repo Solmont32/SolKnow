@@ -22,7 +22,7 @@ title: 高中数学竞赛 (Senior High Math Competition)
 
 ---
 
-## 计算验证：C++ 在竞赛数学中的辅助 <Code2 class="inline-block ml-1" />
+## 计算验证：C++ 在竞赛数学中的辅助 <Code2 class="solknow-inline solknow-ml-1" />
 
 在数论或组合竞赛题中，我们可以通过 C++ 暴力搜索小规模数据，从而发现隐藏的规律（如周期性、递推式）。
 
@@ -58,7 +58,7 @@ int main() {
 
 ---
 
-## 跨领域映射 <Layers class="inline-block ml-1" />
+## 跨领域映射 <Layers class="solknow-inline solknow-ml-1" />
 
 | 竞赛模块     | 计算机科学 (CS) 对应       | 核心价值                                     |
 | :----------- | :------------------------- | :------------------------------------------- |

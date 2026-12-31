@@ -119,7 +119,7 @@ long long CRT() {
 5. 答案为 $g^X \pmod P$。
 </details>
 
- <Binary class="text-purple-500 mb-2" />
+ <Binary class="solknow-purple solknow-mb" />
 > **大师寄语**：在模的世界里，无穷被折叠进了有限。理解逆元，就是理解如何在旋转的钟表盘上寻找退回起点的路径。
 
 

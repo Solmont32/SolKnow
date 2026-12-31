@@ -12,7 +12,7 @@ description: 深入探讨实数系的七大等价公理及其证明逻辑，构�
 
 ## 1. 七大基本定理 (The Seven Fundamental Theorems)
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="solknow-grid solknow-gap-4">
   <KnowledgeCard type="info" title="1. 确界原理 (Supremum Principle)">
 
     非空有上界的数集必有上确界。这是 $\mathbb{R}$ 作为一个完备有序域的公理化定义。

@@ -14,7 +14,7 @@ description: 线性代数与多项式理论的系统性学习路径
 
 ## 知识模块
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="solknow-grid solknow-gap-4">
 
 <KnowledgeCard type="info" title="矩阵与行列式">
 

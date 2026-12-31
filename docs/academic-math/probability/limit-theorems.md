@@ -80,7 +80,7 @@ $$\frac{S_n - np}{\sqrt{npq}} \xrightarrow{d} N(0, 1)$$
 
 ---
 
-## 5. 计算验证：大数定律与中心极限定理模拟 <Code2 class="inline-block ml-1" />
+## 5. 计算验证：大数定律与中心极限定理模拟 <Code2 class="solknow-inline solknow-ml-1" />
 
 通过蒙特卡洛模拟，我们可以直观看到样本均值如何趋向于正态分布（CLT）以及如何稳定在期望值（LLN）。
 

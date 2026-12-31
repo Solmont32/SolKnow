@@ -162,7 +162,7 @@ $$H_{2n}-H_n=\frac1{n+1}+\cdots+\frac1{2n}>n\cdot\frac1{2n}=\frac12.$$
 
 ---
 
-## 四、 计算验证：C++ 数值观测 <Code2 class="inline-block ml-1" />
+## 四、 计算验证：C++ 数值观测 <Code2 class="solknow-inline solknow-ml-1" />
 
 
 在分析学中，数值模拟能帮助我们直观感受收敛的速度。
@@ -204,7 +204,7 @@ int main() {
 
 ---
 
-## 五、 跨领域映射 <Layers class="inline-block ml-1" />
+## 五、 跨领域映射 <Layers class="solknow-inline solknow-ml-1" />
 
 | 领域 | 对应概念 | 说明 |
 | :--- | :--- | :--- |

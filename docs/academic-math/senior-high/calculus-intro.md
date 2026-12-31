@@ -5,13 +5,13 @@ sidebar_label: 函数与导数
 
 
 
-# <Activity class="inline-block mr-2 mb-1" size="32" /> 函数与导数 (Functions & Derivatives)
+# <Activity class="solknow-inline solknow-mr-2 solknow-mb-1" size="32" /> 函数与导数 (Functions & Derivatives)
 
 导数（Derivative）是现代数学研究函数局部变化率的核心工具，它将几何上的“切线斜率”与代数上的“变化率”完美统一。
 
 ## 1. 导数的定义与几何意义
 
-### <TrendingUp class="inline-block mr-1 mb-1" size="24" /> 1.1 平均变化率与瞬时变化率
+### <TrendingUp class="solknow-inline solknow-icon solknow-mb-1" size="24" /> 1.1 平均变化率与瞬时变化率
 
 设函数 $y = f(x)$ 在区间 $[x_0, x_0 + \Delta x]$ 上有定义，则其平均变化率为：
 $$\frac{\Delta y}{\Delta x} = \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$
@@ -19,7 +19,7 @@ $$\frac{\Delta y}{\Delta x} = \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$
 当 $\Delta x \to 0$ 时，若该极限存在，则称此极限值为 $f(x)$ 在 $x_0$ 处的 **导数**，记作 $f'(x_0)$：
 $$f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$
 
-### <ArrowRightCircle class="inline-block mr-1 mb-1" size="24" /> 1.2 几何意义
+### <ArrowRightCircle class="solknow-inline solknow-icon solknow-mb-1" size="24" /> 1.2 几何意义
 
 函数 $f(x)$ 在点 $P(x_0, f(x_0))$ 处的导数 $f'(x_0)$ 等于曲线 $y = f(x)$ 在该点处 **切线的斜率** $k$。
 切线方程为：
@@ -51,7 +51,7 @@ $$y - f(x_0) = f'(x_0)(x - x_0)$$
 
 ## 4. 深度例题解析
 
-### <Calculator class="inline-block mr-1 mb-1" size="24" /> 例题：参数取值范围问题
+### <Calculator class="solknow-inline solknow-icon solknow-mb-1" size="24" /> 例题：参数取值范围问题
 
 已知函数 $f(x) = \ln x - ax$ 在其定义域 $(0, +\infty)$ 内单调递减，求实数 $a$ 的取值范围。
 

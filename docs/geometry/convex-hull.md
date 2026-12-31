@@ -195,6 +195,6 @@ vector<Point> MinkowskiSum(vector<Point>& A, vector<Point>& B) {
 
 ## 🎯 模块导航
 
-- <Zap class="inline-block w-4 h-4 mr-1 text-yellow-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 凸包直径与最小外接矩形。
-- <ShieldCheck class="inline-block w-4 h-4 mr-1 text-green-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束求解证明。
-- <PenTool class="inline-block w-4 h-4 mr-1 text-blue-500" /> [计算几何基础](index) - 精度控制与向量原语。
+- <Zap class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-amber" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 凸包直径与最小外接矩形。
+- <ShieldCheck class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-emerald" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束求解证明。
+- <PenTool class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-blue" /> [计算几何基础](index) - 精度控制与向量原语。

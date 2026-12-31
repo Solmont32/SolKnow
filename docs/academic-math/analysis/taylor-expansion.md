@@ -43,7 +43,7 @@ $$f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k + \frac{f^{(n+1)}(\xi)}{(
 
 ## 3. 巅峰应用：三大核心场景
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="solknow-grid solknow-gap-4">
   <KnowledgeCard type="success" title="极限判定">
 
     利用 Peano 余项，将未定式转化为多项式比值。比 L'Hopital 法则更稳定、更清晰。

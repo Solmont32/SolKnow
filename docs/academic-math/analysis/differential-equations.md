@@ -11,7 +11,7 @@ description: 系统化梳理微分方程理论：从 ODE 的稳定性到 PDE 的
 
 ---
 
-## <Activity class="inline-block mr-2 mb-1 text-blue-500" /> 一、 存在性与唯一性理论
+## <Activity class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 一、 存在性与唯一性理论
 
 在求解微分方程之前，首要问题是：解是否存在？是否唯一？
 
@@ -35,7 +35,7 @@ $$u(t) \le c \exp\left(\int_a^t \beta(s)ds\right)$$
 
 ---
 
-## <Zap class="inline-block mr-2 mb-1 text-amber-500" /> 二、 一阶方程的初等积分法
+## <Zap class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-amber" /> 二、 一阶方程的初等积分法
 
 ### 1. 变量分离方程
 
@@ -55,7 +55,7 @@ $$y(x) = e^{-\int P(x)dx} \left[ \int Q(x) e^{\int P(x)dx} dx + C \right]$$
 
 ---
 
-## <Layers class="inline-block mr-2 mb-1 text-purple-500" /> 三、 高阶线性微分方程
+## <Layers class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-purple" /> 三、 高阶线性微分方程
 
 ### 1. 线性相关性与 Wronski 行列式
 
@@ -74,7 +74,7 @@ $$y(x) = e^{-\int P(x)dx} \left[ \int Q(x) e^{\int P(x)dx} dx + C \right]$$
 
 ---
 
-## <ShieldCheck class="inline-block mr-2 mb-1 text-green-500" /> 四、 稳定性理论 (Stability Theory)
+## <ShieldCheck class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-emerald" /> 四、 稳定性理论 (Stability Theory)
 
 ### 1. 李雅普诺夫 (Lyapunov) 稳定性定义
 
@@ -92,7 +92,7 @@ $$y(x) = e^{-\int P(x)dx} \left[ \int Q(x) e^{\int P(x)dx} dx + C \right]$$
 
 ---
 
-## <GitBranch class="inline-block mr-2 mb-1 text-cyan-500" /> 五、 一阶偏微分方程与特征线法
+## <GitBranch class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-sky" /> 五、 一阶偏微分方程与特征线法
 
 一阶偏微分方程 (PDE) 的通式为 $F(x, y, u, u_x, u_y) = 0$。
 
@@ -108,7 +108,7 @@ $$ \frac{dx}{P} = \frac{dy}{Q} = \frac{du}{R} $$
 
 ---
 
-## <Waves class="inline-block mr-2 mb-1 text-blue-600" /> 六、 二阶线性偏微分方程
+## <Waves class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 六、 二阶线性偏微分方程
 
 二阶线性 PDE 的一般形式为：
 $$ A u*{xx} + 2B u*{xy} + C u\_{yy} + D u_x + E u_y + Fu = G $$
@@ -127,7 +127,7 @@ $$ A u*{xx} + 2B u*{xy} + C u\_{yy} + D u_x + E u_y + Fu = G $$
 
 ---
 
-## <Target class="inline-block mr-2 mb-1 text-orange-500" /> 七、 分离变量法与 Sturm-Liouville 理论
+## <Target class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-amber" /> 七、 分离变量法与 Sturm-Liouville 理论
 
 ### 1. 分离变量法 (Separation of Variables)
 
@@ -145,7 +145,7 @@ $$ \frac{d}{dx} \left[ p(x) \frac{dy}{dx} \right] + [q(x) + \lambda w(x)]y = 0 $
 
 ---
 
-## <Infinity class="inline-block mr-2 mb-1 text-indigo-500" /> 八、 特殊函数初步
+## <Infinity class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-purple" /> 八、 特殊函数初步
 
 特殊函数通常作为特定坐标系下偏微分方程分离变量后的特征函数出现。
 
@@ -162,7 +162,7 @@ $$ x^2 y'' + xy' + (x^2 - n^2)y = 0 $$
 
 ---
 
-## <Sigma class="inline-block mr-2 mb-1 text-red-500" /> 九、 深度综合练习库
+## <Sigma class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-red" /> 九、 深度综合练习库
 
 <details>
 <summary><b>练习 1：特征线法求解偏微分方程</b></summary>

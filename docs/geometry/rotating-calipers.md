@@ -165,6 +165,6 @@ DB getWidth(const vector<Point>& h) {
 
 ## 🎯 模块导航
 
-- <Waypoints class="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何预处理。
-- <Scaling class="inline-block w-4 h-4 mr-1 text-emerald-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束。
-- <ShieldAlert class="inline-block w-4 h-4 mr-1 text-red-500" /> [计算几何基础](index) - 鲁棒性与精度。
+- <Waypoints class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-blue" /> [凸包算法 (Convex Hull)](convex-hull) - 几何预处理。
+- <Scaling class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-emerald" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束。
+- <ShieldAlert class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-red" /> [计算几何基础](index) - 鲁棒性与精度。

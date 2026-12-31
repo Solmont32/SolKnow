@@ -165,6 +165,6 @@ void pushup(int u) {
 
 ## 🎯 模块导航
 
-- <MoveRight class="inline-block w-4 h-4 mr-1 text-blue-500" /> [计算几何基础](index) - 原语与精度控制。
-- <Layers class="inline-block w-4 h-4 mr-1 text-emerald-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何结构构建。
-- <ShieldAlert class="inline-block w-4 h-4 mr-1 text-red-500" /> [数据结构：线段树](../ds/segtree) - 扫描线的基础设施。
+- <MoveRight class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-blue" /> [计算几何基础](index) - 原语与精度控制。
+- <Layers class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-emerald" /> [凸包算法 (Convex Hull)](convex-hull) - 几何结构构建。
+- <ShieldAlert class="solknow-inline solknow-w-4 solknow-h-4 solknow-icon solknow-red" /> [数据结构：线段树](../ds/segtree) - 扫描线的基础设施。

@@ -57,7 +57,7 @@ $$f_n \rightrightarrows f \iff \lim_{n \to \infty} \sigma_n = 0$$
 
 这是数学分析中最重要的三个“交换”定理。
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="solknow-grid solknow-gap-4">
   <KnowledgeCard type="success" title="连续性交换">
 
     若 $f_n \in C(D)$ 且 $f_n \rightrightarrows f$，则 $f \in C(D)$。

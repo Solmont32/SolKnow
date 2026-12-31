@@ -2,7 +2,7 @@
 
 > **项目定位**：基于 VitePress（Vite）构建的集成式零基础学习系统，覆盖计算机科学、系统数学及其交叉领域（算法竞赛、人工智能、信息安全、量化交易、金融）。
 >
-> **统计口径**：基于 2026-12-31 当前工作区内容统计。
+> **统计口径**：基于 2027-01-01 当前工作区内容统计。
 >
 > **技术说明**：本站点基于 VitePress 1.6（Vite 5）与 Vue 3 构建，内容为纯 Markdown 与 Vue 单文件组件。
 
@@ -70,7 +70,6 @@ SolKnow/
 ├── public/                     # 静态资源（构建时原样拷贝到站点根）
 │   ├── .nojekyll               # GitHub Pages 所需
 │   └── img/                    # favicon.ico、logo.svg
-├── textbook/                   # PDF 教材（数学分析上下册）
 ├── .vitepress/dist/            # 生产构建产物（git 忽略）
 ├── .vitepress/cache/           # 构建缓存（git 忽略）
 ├── node_modules/               # 依赖目录（git 忽略）
@@ -209,6 +208,24 @@ docs/cs/
 - `.vitepress/theme/composables/useReveal.ts`：基于 `IntersectionObserver` 的一次性淡入上移动画。
 - `.vitepress/theme/style.css`：全局样式，使用 VitePress 设计令牌（`--vp-c-brand-1`、`--vp-c-bg-soft`、`--vp-c-text-1/2/3` 等）。
 
+### 5.4 样式类命名空间（文档内 `class` 规范）
+
+全站 Markdown 中的 `class` 只允许使用以下两类，**禁止**引入 Docusaurus / Infima 或 Tailwind 类名：
+
+1. **项目原生工具类 `solknow-*`**（定义于 `.vitepress/theme/style.css`）：
+   - 布局：`solknow-grid`、`solknow-col`、`solknow-flex`、`solknow-inline-flex`、`solknow-inline`、`solknow-wrap`、`solknow-items-center`、`solknow-justify-center`、`solknow-center`、`solknow-block`
+   - 间距：`solknow-m-0`、`solknow-mb-0/1/4/6`、`solknow-mt`、`solknow-mt-6/8`、`solknow-my-4`、`solknow-mr-2/4`、`solknow-ml-1`、`solknow-p-4/6/8`、`solknow-px-4`、`solknow-py-2`、`solknow-gap-2/4`
+   - 排版：`solknow-text-xs/sm/lg`、`solknow-text-white`、`solknow-strong`、`solknow-semibold`、`solknow-medium`、`solknow-italic`、`solknow-leading`、`solknow-muted`、`solknow-hover-underline`
+   - 语义色：`solknow-blue`、`solknow-purple`、`solknow-amber`、`solknow-emerald`、`solknow-red`、`solknow-sky`
+   - 边框与背景：`solknow-border`、`solknow-border-left`、`solknow-border-*`（blue/purple/amber/red/emerald/gray）、`solknow-bg-*-soft`、`solknow-bg-emerald-solid`、`solknow-dashed`、`solknow-round`、`solknow-shadow`、`solknow-shadow-hover`、`solknow-transition`
+   - 语义组件类：`solknow-card`、`solknow-badge`、`solknow-icon`、`analysis-toc-grid`、`bilibili-embed-inner`
+2. **VitePress 内建类**：按钮统一使用 `VPButton big brand`（变体 `alt` / `small`），其余沿用默认主题。
+
+> ⚠️ 项目**未安装 Tailwind**，也不存在 `tailwind.config.*` / `postcss.config.*`，因此 `flex`、`grid-cols-2`、`mb-4`、`text-gray-600` 等类名不会生效；`row`、`col--6`、`button button--primary`、`badge--success` 等 Infima 类名在 VitePress 下同样无样式。
+
+> 📌 `BilibiliEmbed` 组件外层需包裹 `bilibili-embed-inner` 类，以启用统一的悬停反馈（见 `GEMINI.md` 约定）。
+
+
 ---
 
 ## 6. 静态资源与内容
@@ -216,7 +233,7 @@ docs/cs/
 - `public/img/`：logo（`logo.svg`）、favicon（`favicon.ico`）。
 - `public/.nojekyll`：GitHub Pages 部署所需。
 - `blog/`：博客文章 2 篇（`2026-02-08-hello.md`、`2026-03-07-major-upgrade.md`）+ `index.md` 索引页。
-- `textbook/`：2 本 PDF 教材（《数学分析》第五版 上/下册，华东师范大学版，含书签）。
+- `textbook/`：原为 2 本 PDF 教材（《数学分析》第五版 上/下册，华东师范大学版，含书签），已从仓库移除以缩减体积。
 
 ---
 
@@ -269,10 +286,20 @@ npm run preview  # 本地预览构建产物
 
 ---
 
-## 10. 已知结构性问题（供后续治理参考）
+## 10. 结构性治理记录
 
-1. **部分文档未挂载到侧边栏**：`academic-math/probability/`、`academic-math/statistics/`、`academic-math/numerical-analysis/` 及部分 `basic/`、`math/`、`ds/`、`string/` 文档，用户无法从导航到达（`sidebar.ts` 需手动补充条目）。
-2. **`ds/scanning-line.md` 与 `geometry/scanning-line.md` 主题重复**，且前者未在侧边栏出现。
-3. **组件内 Markdown 的缩进陷阱**：VitePress 中，自定义组件的 Slot 内容若在空行后缩进 ≥ 4 个空格，会被 Markdown 解析为缩进代码块，导致组件闭合标签被吞入代码块。修改 `KnowledgeCard` 等组件的书写格式时需保持缩进 < 4 空格。
-4. **`VideosPage.vue` 中 `bvid` 为占位值**（`BV1xxxxxxxx`），视频页尚无真实视频。
-5. **`har_and_cookies/` 曾包含 `private_key.pem` / `public_key.pem` 且已进入 git 历史**：现已取消跟踪并加入 `.gitignore`，但历史提交中的密钥仍需轮换作废。
+### 10.1 已解决
+
+1. **侧边栏导航全覆盖**：`docs/` 下全部 **326 篇** Markdown 均可从侧边栏到达。脚本校验结果：去重挂载链接 **326** 条、未覆盖 **0**、失效链接 **0**。此前未挂载的 `academic-math/probability/`、`academic-math/statistics/`、`academic-math/numerical-analysis/` 及部分 `basic/`、`math/`、`ds/`、`string/` 文档已全部补齐条目。
+2. **Docusaurus 残留清理**：全站 `docs/**/*.md` 的 `class` 属性已由 Infima（`row`、`col--6`、`button button--primary`、`badge--success`、`inline-icon` …）与无效 Tailwind（`flex`、`grid-cols-2`、`mb-4`、`text-gray-600` …）迁移至 `solknow-*` 命名空间，涉及 **78 个文件 / 340 处**；复核结果：非法 UTF-8 文件 **0**、外部类名残留 **0**。同步修复 `docs/academic-math/index.md` 中 `repeat(auto-fit;` 的无效 CSS。
+3. **组件占位视频**：`VideosPage.vue` 原使用占位 `bvid`（`BV1xxxxxxxx`），已替换为仓库内 3 个真实 `bvid`（`BV1iRf2BMEV3`、`BV1pE41197be`、`BV1u34y1i7Zp`）并补充描述字段。
+4. **博客技术栈口径**：`blog/2026-03-07-major-upgrade.md` 中原述的 `framer-motion`、`ESLint` 已按实际实现更正为 `IntersectionObserver` + CSS 过渡、`Prettier`。
+5. **图片与图标**：站点 `logo`（`/img/logo.svg`）与 `favicon`（`/SolKnow/img/favicon.ico`）引用正确，`public/img/` 资源齐备；正文内联图标统一走 `lucide-vue-next`（经 `icons.ts` 全局注册），无 Docusaurus 图标体系残留。
+6. **PDF 教材移除**：`textbook/` 下 2 本数学分析 PDF 已从仓库移除以缩减体积。
+
+### 10.2 待办与注意事项
+
+1. **`docs/ds/scanning-line.md` 与 `docs/geometry/scanning-line.md` 主题重复**：两篇均已挂载侧边栏，属独立但内容重叠的两篇，后续可考虑合并或明确分工。
+2. **组件内 Markdown 的缩进陷阱**：VitePress 中，自定义组件的 Slot 内容若在空行后缩进 ≥ 4 个空格，会被 Markdown 解析为缩进代码块，导致组件闭合标签被吞入代码块。修改 `KnowledgeCard` 等组件的书写格式时需保持缩进 < 4 空格。
+3. **`har_and_cookies/` 曾包含 `private_key.pem` / `public_key.pem` 且已进入 git 历史**：现已取消跟踪并加入 `.gitignore`，但历史提交中的密钥仍需轮换作废。
+4. **构建告警（不影响成功）**：Shiki 未加载语言 `bison` / `flex` / `pseudo` 会回退为 `txt` 高亮；存在单个 chunk > 500 kB 的提示，可按需通过 `build.rollupOptions.output.manualChunks` 优化。

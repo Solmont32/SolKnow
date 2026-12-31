@@ -24,7 +24,7 @@ title: 第十二章 数项级数 (Numerical Series)
 
 ### 2.1 基础判别法
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="solknow-grid solknow-gap-4">
   <KnowledgeCard type="info" title="比较判别法">
 
     $0 \leq a_n \leq b_n$: <br/> $\sum b_n$ 收敛 $\implies \sum a_n$ 收敛；<br/> $\sum a_n$ 发散 $\implies \sum b_n$ 发散。
@@ -59,7 +59,7 @@ title: 第十二章 数项级数 (Numerical Series)
 
 ### 3.2 变号级数判别法
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="solknow-grid solknow-gap-4">
   <KnowledgeCard type="warning" title="Dirichlet 判别法">
 
     满足：<br/>1. $\sum a_n$ 的部分和有界；<br/>2. $\{b_n\}$ 单调且 $\lim b_n = 0$。<br/>则 $\sum a_n b_n$ 收敛。

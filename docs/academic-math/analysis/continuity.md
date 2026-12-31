@@ -5,13 +5,13 @@ description: 深入探讨函数连续性的定义、间断点分类、闭区间�
 
 
 
-# <Activity class="inline-block mr-2 mb-1" /> 第四章 函数连续性：拓扑与分析的汇合
+# <Activity class="solknow-inline solknow-mr-2 solknow-mb-1" /> 第四章 函数连续性：拓扑与分析的汇合
 
 连续性不仅是“一笔画”的直观描述，它是分析学中处理紧性、连通性等深刻概念的基础。本章将从局部性质出发，最终推向闭区间连续函数的全局辉煌。
 
 ---
 
-## <ShieldCheck class="inline-block mr-2 mb-1" /> 一、 连续性的核心理论
+## <ShieldCheck class="solknow-inline solknow-mr-2 solknow-mb-1" /> 一、 连续性的核心理论
 
 ### 1. 定义与本质
 
@@ -40,7 +40,7 @@ description: 深入探讨函数连续性的定义、间断点分类、闭区间�
 
 ---
 
-## <Maximize class="inline-block mr-2 mb-1" /> 二、 闭区间连续函数的全局性质
+## <Maximize class="solknow-inline solknow-mr-2 solknow-mb-1" /> 二、 闭区间连续函数的全局性质
 
 这些性质是实数完备性的直接体现，是后续微分中值定理和积分学的前提。
 
@@ -58,7 +58,7 @@ description: 深入探讨函数连续性的定义、间断点分类、闭区间�
 
 ---
 
-## <GitMerge class="inline-block mr-2 mb-1" /> 三、 一致连续性深度辨析 (Uniform Continuity)
+## <GitMerge class="solknow-inline solknow-mr-2 solknow-mb-1" /> 三、 一致连续性深度辨析 (Uniform Continuity)
 
 一致连续性是一个比连续性更强的全局性质。它要求对于给定的 $\epsilon$，控制误差的 $\delta$ 对区间内**所有点**通用。
 
@@ -78,7 +78,7 @@ description: 深入探讨函数连续性的定义、间断点分类、闭区间�
 
 ---
 
-## <HelpCircle class="inline-block mr-2 mb-1" /> 四、 深度例题精讲 (Textbook Examples)
+## <HelpCircle class="solknow-inline solknow-mr-2 solknow-mb-1" /> 四、 深度例题精讲 (Textbook Examples)
 
 ### 练习 1：利用零点定理解决几何问题
 
@@ -117,7 +117,7 @@ description: 深入探讨函数连续性的定义、间断点分类、闭区间�
 
 ---
 
-## <Cpu class="inline-block mr-2 mb-1" /> 五、 计算机科学链接：连续性与稳定性
+## <Cpu class="solknow-inline solknow-mr-2 solknow-mb-1" /> 五、 计算机科学链接：连续性与稳定性
 
 ### 1. 深度学习中的激活函数
 

@@ -5,10 +5,10 @@ title: AC 自动机与多模式匹配
 
 # AC 自动机：多模式匹配与状态机建模
 
-<div class="flex gap-2 mb-6">
-  <span class="badge badge--primary"><Workflow size="14" class="mr-1" /> 多模式匹配</span>
-  <span class="badge badge--success"><ShieldCheck size="14" class="mr-1" /> DFA 建模</span>
-  <span class="badge badge--info"><Activity size="14" class="mr-1" /> Fail 树理论</span>
+<div class="solknow-flex solknow-gap-2 solknow-mb-6">
+  <span class="solknow-badge solknow-blue"><Workflow size="14" class="solknow-icon" /> 多模式匹配</span>
+  <span class="solknow-badge solknow-emerald"><ShieldCheck size="14" class="solknow-icon" /> DFA 建模</span>
+  <span class="solknow-badge solknow-sky"><Activity size="14" class="solknow-icon" /> Fail 树理论</span>
 </div>
 
 AC 自动机 (Aho-Corasick Automaton) 是处理多模式匹配问题的标准工具。它通过在 Trie 树上引入失配指针 ($fail$)，将模式串集合转化为一个统一的状态机。

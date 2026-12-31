@@ -9,7 +9,7 @@ title: 区间 DP
 
 ---
 
-## <Microscope class="inline-block mr-2" /> 1. 形式化建模：导出与验证
+## <Microscope class="solknow-inline solknow-mr-2" /> 1. 形式化建模：导出与验证
 
 ### 1.1 状态转移方程的导出 (Derivation)
 
@@ -39,7 +39,7 @@ $$f[i][j] = \min_{i \le k < j} \{ f[i][k] + f[k+1][j] + \text{cost}(i, k, j) \}$
 
 ---
 
-## <Layers class="inline-block mr-2" /> 2. 核心技术：四边形不等式优化 (Knuth Optimization)
+## <Layers class="solknow-inline solknow-mr-2" /> 2. 核心技术：四边形不等式优化 (Knuth Optimization)
 
 对于满足特定性质（如**区间包含单调性**和**四边形不等式**）的 $cost$ 函数，区间 DP 的复杂度可以从 $O(N^3)$ 优化至 $O(N^2)$。
 
@@ -52,14 +52,14 @@ $$f[i][j] = \min_{i \le k < j} \{ f[i][k] + f[k+1][j] + \text{cost}(i, k, j) \}$
 1. **代数验证**：检查 $cost(i, j) + cost(i+1, j+1) \le cost(i, j+1) + cost(i+1, j)$ 是否成立。
 2. **打表观察**：对于难以分析的 $cost$，通过小程序输出小规模数据的 $s[i][j]$，检查是否满足 $s[i][j-1] \le s[i][j] \le s[i+1][j]$。
 
-<div class="bg-amber-50 border-l-4 border-amber-500 p-4 my-4">
-  <p class="font-bold flex items-center"><Zap class="mr-2 text-amber-500" /> 复杂度飞跃</p>
+<div class="solknow-bg-amber-soft solknow-border-left solknow-border-amber solknow-p-4 solknow-my-4">
+  <p class="solknow-strong solknow-flex solknow-items-center"><Zap class="solknow-mr-2 solknow-amber" /> 复杂度飞跃</p>
   <p>利用该性质，在枚举分割点 $k$ 时，只需在 $[s[i][j-1], s[i+1][j]]$ 范围内查找。总代价为 $\sum_{len=2}^n \sum_{i=1}^{n-len+1} (s[i+1][j] - s[i][j-1] + 1)$。这是一个典型的**伸缩求和 (Telescoping Sum)**，最终收敛于 $O(N^2)$。</p>
 </div>
 
 ---
 
-## <ShieldCheck class="inline-block mr-2" /> 3. 教材化典型例题
+## <ShieldCheck class="solknow-inline solknow-mr-2" /> 3. 教材化典型例题
 
 ### 例题 1：石子合并 (四边形不等式优化版)
 
@@ -155,7 +155,7 @@ int main() {
 
 ---
 
-## <Code2 class="inline-block mr-2" /> 4. 课后强化练习
+## <Code2 class="solknow-inline solknow-mr-2" /> 4. 课后强化练习
 
 ### 练习 1：能量项链 (环形区间 DP)
 $N$ 颗珠子组成环，第 $i$ 颗珠子头标记 $m_i$，尾标记 $m_{i+1}$。两珠子合并释放能量 $m_i \cdot m_k \cdot m_j$。求最大能量。
@@ -182,7 +182,7 @@ $f_{min} = \min(max \cdot max, max \cdot min, min \cdot max, min \cdot min)$
 
 ---
 
-## <Scaling class="inline-block mr-2" /> 5. 复杂度与边界总结
+## <Scaling class="solknow-inline solknow-mr-2" /> 5. 复杂度与边界总结
 
 | 优化技术 | 适用场景 | 复杂度 | 核心判定 |
 | :--- | :--- | :--- | :--- |

@@ -3,11 +3,11 @@ title: 2-SAT 问题
 ---
 
 
-# <GitMerge class="inline-block mr-2 mb-1 text-blue-500" /> 2-SAT 问题
+# <GitMerge class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 2-SAT 问题
 
 2-SAT (2-Satisfiability) 是布尔方程可满足性问题（SAT）的一个特殊子集，它要求在每个约束条件仅涉及两个变量的情况下，寻找一组变量赋值使得所有约束成立。
 
-## 一、 <Activity class="inline-block mr-2 mb-1 text-blue-400" /> 问题定义
+## 一、 <Activity class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 问题定义
 
 给定 $n$ 个布尔变量 $x_1, x_2, \dots, x_n$ 以及 $m$ 个约束条件。每个约束形如：
 $$(x_i \text{ is } A) \lor (x_j \text{ is } B)$$

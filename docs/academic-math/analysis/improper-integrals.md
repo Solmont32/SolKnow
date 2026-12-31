@@ -33,7 +33,7 @@ $$\left| \int_{A_1}^{A_2} f(x) dx \right| < \epsilon$$
 
 ### 2. 变号函数的判别法
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="solknow-grid solknow-gap-4">
   <KnowledgeCard type="info" title="Dirichlet 判别法">
 
     1. $\int_a^A f(x)dx$ 有界；<br/>2. $g(x)$ 单调且 $g(x) \to 0$。

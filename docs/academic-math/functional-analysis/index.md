@@ -12,38 +12,38 @@ description: 系统梳理泛函分析核心理论，涵盖 Banach 空间三大�
 
 ## 核心板块概览
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-  <div class="p-4 border border-blue-200 rounded-lg bg-blue-50/30">
-    <div class="flex items-center gap-2 mb-2">
-      <Infinity class="text-blue-500" size="24" />
-      <h3 class="m-0 text-blue-700">Banach 空间</h3>
+<div class="solknow-grid solknow-gap-4">
+  <div class="solknow-p-4 solknow-border solknow-border-blue solknow-round solknow-bg-blue-soft">
+    <div class="solknow-flex solknow-items-center solknow-gap-2 solknow-mb">
+      <Infinity class="solknow-blue" size="24" />
+      <h3 class="solknow-m-0 solknow-blue">Banach 空间</h3>
     </div>
-    <p class="text-sm text-gray-600 mb-0">
+    <p class="solknow-text-sm solknow-muted solknow-mb-0">
       探讨完备赋范线性空间的拓扑性质。涵盖 Baire 纲定理、对偶空间与三大核心支柱。
     </p>
-    <a href="./banach-spaces" class="text-sm font-semibold text-blue-600 hover:underline">进入学习 →</a>
+    <a href="./banach-spaces" class="solknow-text-sm solknow-semibold solknow-blue solknow-hover-underline">进入学习 →</a>
   </div>
 
-  <div class="p-4 border border-purple-200 rounded-lg bg-purple-50/30">
-    <div class="flex items-center gap-2 mb-2">
-      <Target class="text-purple-500" size="24" />
-      <h3 class="m-0 text-purple-700">Hilbert 空间</h3>
+  <div class="solknow-p-4 solknow-border solknow-border-purple solknow-round solknow-bg-purple-soft">
+    <div class="solknow-flex solknow-items-center solknow-gap-2 solknow-mb">
+      <Target class="solknow-purple" size="24" />
+      <h3 class="solknow-m-0 solknow-purple">Hilbert 空间</h3>
     </div>
-    <p class="text-sm text-gray-600 mb-0">
+    <p class="solknow-text-sm solknow-muted solknow-mb-0">
       引入内积结构，研究正交性、Riesz 表示定理及伴随算子。为物理提供标准数学框架。
     </p>
-    <a href="./hilbert-spaces" class="text-sm font-semibold text-purple-600 hover:underline">进入学习 →</a>
+    <a href="./hilbert-spaces" class="solknow-text-sm solknow-semibold solknow-purple solknow-hover-underline">进入学习 →</a>
   </div>
 
-  <div class="p-4 border border-amber-200 rounded-lg bg-amber-50/30">
-    <div class="flex items-center gap-2 mb-2">
-      <Layers class="text-amber-500" size="24" />
-      <h3 class="m-0 text-amber-700">谱理论与分解</h3>
+  <div class="solknow-p-4 solknow-border solknow-border-amber solknow-round solknow-bg-amber-soft">
+    <div class="solknow-flex solknow-items-center solknow-gap-2 solknow-mb">
+      <Layers class="solknow-amber" size="24" />
+      <h3 class="solknow-m-0 solknow-amber">谱理论与分解</h3>
     </div>
-    <p class="text-sm text-gray-600 mb-0">
+    <p class="solknow-text-sm solknow-muted solknow-mb-0">
       研究线性算子的谱结构与自伴算子的对角化表示。深入理解无限维空间的动力学。
     </p>
-    <a href="./spectral-theory" class="text-sm font-semibold text-amber-600 hover:underline">进入学习 →</a>
+    <a href="./spectral-theory" class="solknow-text-sm solknow-semibold solknow-amber solknow-hover-underline">进入学习 →</a>
   </div>
 </div>
 
@@ -74,7 +74,7 @@ description: 系统梳理泛函分析核心理论，涵盖 Banach 空间三大�
 
 ---
 
-## 计算验证：C++ 数值泛函（积分算子离散化） <Code2 class="inline-block ml-1" />
+## 计算验证：C++ 数值泛函（积分算子离散化） <Code2 class="solknow-inline solknow-ml-1" />
 
 泛函分析中的线性算子（如 Fredholm 积分算子）可以通过离散化转化为矩阵运算。
 
@@ -119,7 +119,7 @@ int main() {
 
 ---
 
-## 跨领域映射 <Layers class="inline-block ml-1" />
+## 跨领域映射 <Layers class="solknow-inline solknow-ml-1" />
 
 | 领域                 | 对应概念      | 说明                                                |
 | :------------------- | :------------ | :-------------------------------------------------- |

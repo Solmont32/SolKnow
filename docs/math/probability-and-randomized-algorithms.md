@@ -275,7 +275,7 @@ void solve() {
 
 
 
-<Infinity class="text-purple-500 mb-2" />
+<Infinity class="solknow-purple solknow-mb" />
 **大师寄语**：在不确定性的迷雾中，期望是我们唯一的罗盘。只要步数足够多，大数定律终将让随机回归必然。
 
 

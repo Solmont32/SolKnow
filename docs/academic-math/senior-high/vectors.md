@@ -5,13 +5,13 @@ sidebar_label: 向量工具
 
 
 
-# <MoveUpRight class="inline-block mr-2 mb-1" size="32" /> 平面向量 (Planar Vectors)
+# <MoveUpRight class="solknow-inline solknow-mr-2 solknow-mb-1" size="32" /> 平面向量 (Planar Vectors)
 
 向量（Vector）是既有大小又有方向的量。作为高中数学中连接几何与代数的“桥梁”，向量不仅可以用于代数运算，还能通过线性组合刻画几何图形的本质属性。
 
 ## 1. 向量的线性运算
 
-### <Grid3X3 class="inline-block mr-1 mb-1" size="24" /> 1.1 加法与数乘
+### <Grid3X3 class="solknow-inline solknow-icon solknow-mb-1" size="24" /> 1.1 加法与数乘
 
 1. **加法法则**：遵循三角形法则或平行四边形法则。
    - **几何性质**：$\vec{a} + \vec{b} = \vec{c}$。
@@ -26,7 +26,7 @@ $$\vec{a} = \lambda_1 \vec{e_1} + \lambda_2 \vec{e_2}$$
 
 ## 2. 数量积 (Scalar Product)
 
-### <Ruler class="inline-block mr-1 mb-1" size="24" /> 2.1 定义与运算
+### <Ruler class="solknow-inline solknow-icon solknow-mb-1" size="24" /> 2.1 定义与运算
 
 设向量 $\vec{a}, \vec{b}$ 的夹角为 $\theta$，则其数量积定义为：
 $$\vec{a} \cdot \vec{b} = |\vec{a}| |\vec{b}| \cos \theta$$
@@ -57,7 +57,7 @@ $$\vec{a} \cdot \vec{b} = x_1 x_2 + y_1 y_2$$
 
 ## 4. 深度挑战题
 
-### <PenTool class="inline-block mr-1 mb-1" size="24" /> 练习：三点共线性质
+### <PenTool class="solknow-inline solknow-icon solknow-mb-1" size="24" /> 练习：三点共线性质
 
 已知 $O$ 为 $\triangle ABC$ 外一点，且满足 $\vec{OP} = \lambda \vec{OA} + \mu \vec{OB}$，其中 $\lambda + \mu = 1$。证明：点 $P, A, B$ 三点共线。
 

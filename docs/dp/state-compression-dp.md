@@ -9,7 +9,7 @@ title: 状压 DP
 
 ---
 
-## <Microscope class="inline-block mr-2" /> 1. 数理建模：映射与验证
+## <Microscope class="solknow-inline solknow-mr-2" /> 1. 数理建模：映射与验证
 
 ### 1.1 集合状态的封闭性与映射 (Mapping)
 
@@ -25,8 +25,8 @@ title: 状压 DP
 
 **验证命题**：在处理当前集合 $S$ 时，最优解仅取决于 $S$ 内元素的组合属性，而与这些元素被加入集合的先后顺序无关。
 
-<div class="bg-blue-50 border-l-4 border-blue-500 p-4 my-4">
-  <p class="font-bold flex items-center"><CheckCircle2 class="mr-2 text-blue-500" /> 验证实例：TSP (旅行商问题)</p>
+<div class="solknow-bg-blue-soft solknow-border-left solknow-border-blue solknow-p-4 solknow-my-4">
+  <p class="solknow-strong solknow-flex solknow-items-center"><CheckCircle2 class="solknow-mr-2 solknow-blue" /> 验证实例：TSP (旅行商问题)</p>
   <p>在 TSP 中，$dp[S][i]$ 表示已访问城市集合为 $S$ 及当前处于城市 $i$ 的最小代价。只要 $S$ 和 $i$ 确定，后续访问剩余城市的代价仅取决于 $U \setminus S$，而与历史路径无关。这满足无后效性。</p>
 </div>
 
@@ -41,7 +41,7 @@ title: 状压 DP
 
 ---
 
-## <Layers class="inline-block mr-2" /> 2. 状态转移方程的导出与证明
+## <Layers class="solknow-inline solknow-mr-2" /> 2. 状态转移方程的导出与证明
 
 状压 DP 的演进本质上是**集合规模的递增**或**阶段的线性推进**。
 
@@ -53,7 +53,7 @@ title: 状压 DP
 
 ---
 
-## <ShieldCheck class="inline-block mr-2" /> 3. 教材化典型例题
+## <ShieldCheck class="solknow-inline solknow-mr-2" /> 3. 教材化典型例题
 
 ### 例题 1：最短 Hamilton 路径
 
@@ -112,7 +112,7 @@ $f[i][j]$ 表示前 $i-1$ 列已满，且从第 $i-1$ 列向第 $i$ 列伸出的
 
 ---
 
-## <Code2 class="inline-block mr-2" /> 4. 课后强化练习
+## <Code2 class="solknow-inline solknow-mr-2" /> 4. 课后强化练习
 
 ### 练习 1：愤怒的小鸟 (Angry Birds - 子集优化)
 给出 $N$ 个点的坐标，求最少发射多少条过原点的抛物线能覆盖所有点。$N \le 18$。
@@ -173,7 +173,7 @@ void solve() {
 
 ---
 
-## <Scaling class="inline-block mr-2" /> 5. 时空优化与位运算技巧
+## <Scaling class="solknow-inline solknow-mr-2" /> 5. 时空优化与位运算技巧
 
 | 技巧 | 实现 | 效果 |
 | :--- | :--- | :--- |

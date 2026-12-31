@@ -455,7 +455,7 @@ void solve() {
 
 
 
-<FlaskConical class="text-amber-500 mb-2" />
+<FlaskConical class="solknow-amber solknow-mb" />
 **大师寄语**：数论不仅仅是处理数字，更是处理结构。当你能通过 Dirichlet 卷积看穿函数的相互作用时，你便掌握了调和级数背后的规律。
 
 

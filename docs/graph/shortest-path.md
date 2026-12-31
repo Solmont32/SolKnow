@@ -3,13 +3,13 @@ title: 最短路理论体系：松弛、对偶与代数拓扑证明
 ---
 
 
-# <Compass class="inline-block mr-2 mb-1 text-blue-600" /> 最短路理论 (Shortest Path Theory)
+# <Compass class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 最短路理论 (Shortest Path Theory)
 
 最短路问题不仅是离散数学的经典课题，更是**对偶理论**与**路径代数 (Path Algebra)** 在图结构上的完美体现。本章将从形式化松弛理论出发，建立路径拓扑的代数证明体系，并深入探讨从 Dijkstra 的贪心收敛到 Johnson 算法的势能变换。
 
 ---
 
-## 一、 <Sigma class="inline-block mr-2 mb-1 text-blue-500" /> 路径代数与拓扑证明 (Algebraic Topology of Paths)
+## 一、 <Sigma class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 路径代数与拓扑证明 (Algebraic Topology of Paths)
 
 为了建立系统化的证明，我们引入 **(min, +) 半环 (Tropical Semiring)**。
 
@@ -48,7 +48,7 @@ $$d[v] = \min(d[v], d[u] + w(u, v))$$
 
 ---
 
-## 二、 <Workflow class="inline-block mr-2 mb-1 text-purple-500" /> 核心算法深度分析与收敛性
+## 二、 <Workflow class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-purple" /> 核心算法深度分析与收敛性
 
 ### 1. Dijkstra 算法：贪心收敛性证明
 Dijkstra 算法本质上是在非负权图上维护一个**已确定集合 $S$**。每次选取 $V \setminus S$ 中 $d[u]$ 最小的点，其贪心选择的正确性由非负权带来的“距离单调递增性”保证。
@@ -81,7 +81,7 @@ $$w'(u, v) = w(u, v) + h(u) - h(v)$$
 
 ---
 
-## 三、 <Activity class="inline-block mr-2 mb-1 text-green-500" /> 建模进阶：差分约束系统
+## 三、 <Activity class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-emerald" /> 建模进阶：差分约束系统
 
 差分约束系统是将逻辑约束转化为路径拓扑一致性校验的标准模型。
 
@@ -124,7 +124,7 @@ bool spfa(int s, int n, vector<long long>& dist) {
 
 ---
 
-## 五 <Target class="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
+## 五 <Target class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-red" /> 精选练习与解析
 
 ### 练习 1：最短路计数 (Modulo $10^9+7$)
 给定无向图，求 $1$ 到各点的最短路条数。

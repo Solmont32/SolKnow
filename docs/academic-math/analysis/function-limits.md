@@ -4,13 +4,13 @@ description: 深入探讨函数极限的 ε-δ 定义、性质、判别准则及
 ---
 
 
-# <Code2 class="inline-block mr-2 mb-1" /> 第三章 函数极限：连续与突变的边界
+# <Code2 class="solknow-inline solknow-mr-2 solknow-mb-1" /> 第三章 函数极限：连续与突变的边界
 
 如果说数列极限研究的是离散点集的终极趋势，那么函数极限则将我们的视野拉宽到了整个实数连续统。它是研究函数连续性、导数以及积分的先决条件。本章将以严密的逻辑和极具挑战性的实战，带你彻底征服函数极限。
 
 ---
 
-## <Target class="inline-block mr-2 mb-1" /> 一、 函数极限的严格理论框架
+## <Target class="solknow-inline solknow-mr-2 solknow-mb-1" /> 一、 函数极限的严格理论框架
 
 在分析学中，精确性优于直觉。我们需要将“趋近”这个动态过程转化为静态的不等式语言。
 
@@ -47,7 +47,7 @@ $$|f(x) - A| < \epsilon$$
 
 ---
 
-## <Layers class="inline-block mr-2 mb-1" /> 二、 函数极限的性质 (Basic Properties)
+## <Layers class="solknow-inline solknow-mr-2 solknow-mb-1" /> 二、 函数极限的性质 (Basic Properties)
 
 理解极限的内在性质，是进行复杂证明和计算的基石。
 
@@ -85,7 +85,7 @@ $$|f(x) - A| < \epsilon$$
 
 ---
 
-## <Sigma class="inline-block mr-2 mb-1" /> 三、 极限存在的深度判别准则
+## <Sigma class="solknow-inline solknow-mr-2 solknow-mb-1" /> 三、 极限存在的深度判别准则
 
 ### 1. 海涅定理 (Heine's Theorem) - 归结原则
 
@@ -103,7 +103,7 @@ $$|f(x_1) - f(x_2)| < \epsilon$$
 
 ---
 
-## <Zap class="inline-block mr-2 mb-1" /> 四、 极限计算的高阶武器库
+## <Zap class="solknow-inline solknow-mr-2 solknow-mb-1" /> 四、 极限计算的高阶武器库
 
 ### 1. 无穷小的阶与等价替换
 
@@ -129,7 +129,7 @@ $$|f(x_1) - f(x_2)| < \epsilon$$
 
 ---
 
-## <HelpCircle class="inline-block mr-2 mb-1" /> 五、 深度例题精讲 (Textbook Examples)
+## <HelpCircle class="solknow-inline solknow-mr-2 solknow-mb-1" /> 五、 深度例题精讲 (Textbook Examples)
 
 ### 练习 1：$\epsilon-\delta$ 语言的严密证明
 
@@ -213,7 +213,7 @@ _注意：本题中分子主项是 $x^2$，而分母是 $x^4$，故极限为无�
 
 ---
 
-## <Sigma class="inline-block mr-2 mb-1" /> 六、 计算机科学链接：渐近复杂度 (CS Link)
+## <Sigma class="solknow-inline solknow-mr-2 solknow-mb-1" /> 六、 计算机科学链接：渐近复杂度 (CS Link)
 
 在算法分析中，我们经常使用 **大 O 符号 (Big-O)** 来描述算法的复杂度。这本质上是函数极限的应用：
 

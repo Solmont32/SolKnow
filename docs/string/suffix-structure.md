@@ -5,10 +5,10 @@ title: 后缀结构：SAM 与 SA
 
 # 后缀结构：后缀自动机与后缀数组
 
-<div class="flex gap-2 mb-6">
-  <span class="badge badge--primary"><Layers size="14" class="mr-1" /> Suffix Structure</span>
-  <span class="badge badge--success"><ShieldCheck size="14" class="mr-1" /> $O(N)$ Construction</span>
-  <span class="badge badge--info"><Activity size="14" class="mr-1" /> Endpos Theory</span>
+<div class="solknow-flex solknow-gap-2 solknow-mb-6">
+  <span class="solknow-badge solknow-blue"><Layers size="14" class="solknow-icon" /> Suffix Structure</span>
+  <span class="solknow-badge solknow-emerald"><ShieldCheck size="14" class="solknow-icon" /> $O(N)$ Construction</span>
+  <span class="solknow-badge solknow-sky"><Activity size="14" class="solknow-icon" /> Endpos Theory</span>
 </div>
 
 后缀结构是字符串算法的巅峰。本章深入探讨**后缀自动机 (SAM)** 与 **后缀数组 (SA)**，它们能在 $O(N)$ 时间内提取字符串的全局子串拓扑与序信息。

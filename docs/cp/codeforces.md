@@ -131,7 +131,7 @@ struct Matrix {
 3.  **阅读代码**：关注顶级选手（如 Tourist, Benq）对复杂模拟题的处理方式。
 
 <div style="text-align: center; margin-top: 2rem">
-  <a class="button button--primary button--lg" href="https://codeforces.com" target="_blank">
+  <a class="VPButton brand big" href="https://codeforces.com" target="_blank">
     前往 Codeforces 战场 <Trophy size="20" style="margin-left: 8px" />
   </a>
 </div>

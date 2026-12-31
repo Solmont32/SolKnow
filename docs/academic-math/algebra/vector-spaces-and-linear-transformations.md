@@ -236,7 +236,7 @@ $$
 
 ---
 
-## 7. 计算验证：线性变换复合模拟 <Code2 class="inline-block ml-1" />
+## 7. 计算验证：线性变换复合模拟 <Code2 class="solknow-inline solknow-ml-1" />
 
 在程序中，线性变换的复合对应于矩阵乘法。
 

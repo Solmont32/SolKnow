@@ -22,7 +22,7 @@ title: 背包问题
 
 ---
 
-## <Microscope class="inline-block mr-2" /> 1. 核心理论：最优子结构证明
+## <Microscope class="solknow-inline solknow-mr-2" /> 1. 核心理论：最优子结构证明
 
 **定理**：0/1 背包问题满足最优子结构。
 
@@ -33,7 +33,7 @@ title: 背包问题
 
 ---
 
-## <Layers class="inline-block mr-2" /> 2. 状态转移与空间优化推导
+## <Layers class="solknow-inline solknow-mr-2" /> 2. 状态转移与空间优化推导
 
 ### 2.1 0/1 背包：逆序遍历的必然性
 
@@ -47,7 +47,7 @@ title: 背包问题
 
 ---
 
-## <Zap class="inline-block mr-2" /> 3. 进阶模型：多重背包优化
+## <Zap class="solknow-inline solknow-mr-2" /> 3. 进阶模型：多重背包优化
 
 ### 3.1 二进制拆分 ($O(NW \log C)$)
 
@@ -59,7 +59,7 @@ title: 背包问题
 
 ---
 
-## <ShieldCheck class="inline-block mr-2" /> 4. 综合练习与强化
+## <ShieldCheck class="solknow-inline solknow-mr-2" /> 4. 综合练习与强化
 
 ### 练习 1：0/1 背包 (经典)
 

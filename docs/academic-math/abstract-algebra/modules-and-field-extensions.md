@@ -3,11 +3,11 @@ title: 模与域扩张 (Modules and Field Extensions)
 ---
 
 
-# <Microscope class="inline-block mr-2 mb-1" /> 模与域扩张
+# <Microscope class="solknow-inline solknow-mr-2 solknow-mb-1" /> 模与域扩张
 
 本章探讨模论 (Module Theory) 与域扩张 (Field Extensions)。模是向量空间的推广，而域扩张则是研究代数方程与对称性的核心工具。
 
-## 1. 模论基础 (Module Theory) <Layers class="inline-block ml-1" />
+## 1. 模论基础 (Module Theory) <Layers class="solknow-inline solknow-ml-1" />
 
 ### 1.1 定义
 
@@ -34,7 +34,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 
 </KnowledgeCard>
 
-## 2. 域扩张基础 (Field Extensions) <Microscope class="inline-block ml-1" />
+## 2. 域扩张基础 (Field Extensions) <Microscope class="solknow-inline solknow-ml-1" />
 
 ### 2.1 定义与扩张次数
 
@@ -47,7 +47,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 
 由单个元素 $\alpha$ 生成的扩张 $F(\alpha)$。若 $\alpha$ 是代数元且最小多项式次数为 $n$，则 $[F(\alpha):F] = n$，且 $\{1, \alpha, \dots, \alpha^{n-1}\}$ 是其一组基。
 
-## 3. 分裂域与正规扩张 <Binary class="inline-block ml-1" />
+## 3. 分裂域与正规扩张 <Binary class="solknow-inline solknow-ml-1" />
 
 ### 3.1 分裂域 (Splitting Field)
 
@@ -57,7 +57,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 
 若代数扩张 $K/F$ 使得 $K$ 中任何不可约多项式只要有一个根在 $K$ 中，则其所有根都在 $K$ 中，称 $K/F$ 为正规扩张。
 
-## 4. 可分扩张与 Galois 扩张 <Zap class="inline-block ml-1" />
+## 4. 可分扩张与 Galois 扩张 <Zap class="solknow-inline solknow-ml-1" />
 
 ### 4.1 可分扩张 (Separable Extension)
 
@@ -67,7 +67,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 
 若有限扩张 $K/F$ 既是正规的又是可分的，则称其为 **Galois 扩张**。
 
-## 5. Galois 理论基本定理 <Share2 class="inline-block ml-1" />
+## 5. Galois 理论基本定理 <Share2 class="solknow-inline solknow-ml-1" />
 
 设 $K/F$ 是 Galois 扩张，$G = \operatorname{Gal}(K/F)$ 是其 Galois 群（即所有保持 $F$ 不变的 $K$ 的自同构构成的群）。
 
@@ -79,7 +79,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 3. 扩张次数关系: $[K:E] = |H|$，$[E:F] = [G:H]$。
 4. **正规性**: $E/F$ 是正规扩张 $\iff \operatorname{Gal}(K/E) \trianglelefteq G$。
 
-## 6. 有限域构造 (Finite Fields) <Binary class="inline-block ml-1" />
+## 6. 有限域构造 (Finite Fields) <Binary class="solknow-inline solknow-ml-1" />
 
 ### 6.1 有限域的结构
 

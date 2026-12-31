@@ -16,48 +16,48 @@ title: 全阶学术数学专题 (Academic Mathematics)
 
 ## 🗺️ 知识架构 (Knowledge Architecture)
 
-<div class="math-grid" style="display: grid; grid-template-columns: repeat(auto-fit; gap: 1.5rem; margin-bottom: 3rem">
+<div class="solknow-grid" style="margin-bottom: 3rem">
 
   <KnowledgeCard type="info" title="1. 基础与竞赛 (K-12 & Olympiad)">
 
-    <Sigma class="mb-2" size="32" color="#3b82f6" />
+    <Sigma class="solknow-mb" size="32" color="#3b82f6" />
     从小学奥数的逻辑推理，到高中竞赛的初等数论、组合恒等式与解析几何。
-    <br /><a href="./competition/senior/" class="mt-2 block">进入竞赛模块 →</a>
+    <br /><a href="./competition/senior/" class="solknow-mt solknow-block">进入竞赛模块 →</a>
   </KnowledgeCard>
 
   <KnowledgeCard type="success" title="2. 数学分析 (Analysis)">
 
-    <Infinity class="mb-2" size="32" color="#8b5cf6" />
+    <Infinity class="solknow-mb" size="32" color="#8b5cf6" />
     对标华东师大第五版，涵盖一元/多元微积分、级数论、实数完备性与反常积分。
-    <br /><a href="./analysis/" class="mt-2 block">探索分析学 →</a>
+    <br /><a href="./analysis/" class="solknow-mt solknow-block">探索分析学 →</a>
   </KnowledgeCard>
 
   <KnowledgeCard type="warning" title="3. 代数结构 (Algebra)">
 
-    <Layers class="mb-2" size="32" color="#f59e0b" />
+    <Layers class="solknow-mb" size="32" color="#f59e0b" />
     高等代数（线性空间、Jordan 标准型）与抽象代数（群、环、域、Galois 理论）。
-    <br /><a href="./algebra/" class="mt-2 block">深入代数结构 →</a>
+    <br /><a href="./algebra/" class="solknow-mt solknow-block">深入代数结构 →</a>
   </KnowledgeCard>
 
   <KnowledgeCard type="error" title="4. 离散与逻辑 (Discrete)">
 
-    <Binary class="mb-2" size="32" color="#ef4444" />
+    <Binary class="solknow-mb" size="32" color="#ef4444" />
     命题逻辑、图论基础、格论与布尔代数。计算机科学的数学底座。
-    <br /><a href="./discrete-math/" class="mt-2 block">研究离散结构 →</a>
+    <br /><a href="./discrete-math/" class="solknow-mt solknow-block">研究离散结构 →</a>
   </KnowledgeCard>
 
   <KnowledgeCard type="tip" title="5. 高级分析 (Advanced)">
 
-    <Box class="mb-2" size="32" color="#06b6d4" />
+    <Box class="solknow-mb" size="32" color="#06b6d4" />
     复变函数（留数定理）、实变函数（测度论）、泛函分析（Hilbert 空间）与拓扑学。
-    <br /><a href="./complex-analysis/" class="mt-2 block">进阶现代数学 →</a>
+    <br /><a href="./complex-analysis/" class="solknow-mt solknow-block">进阶现代数学 →</a>
   </KnowledgeCard>
 
   <KnowledgeCard type="contest" title="6. 计算与概率 (Applied)">
 
-    <Target class="mb-2" size="32" color="#10b981" />
+    <Target class="solknow-mb" size="32" color="#10b981" />
     数值分析（插值、迭代）、概率论与数理统计（大数定律、极大似然估计）。
-    <br /><a href="./numerical-analysis/" class="mt-2 block">应用数学实战 →</a>
+    <br /><a href="./numerical-analysis/" class="solknow-mt solknow-block">应用数学实战 →</a>
   </KnowledgeCard>
 
 </div>

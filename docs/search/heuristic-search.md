@@ -3,13 +3,13 @@ title: 搜索算法精要：从启发式搜索到 A* 与 IDA*
 ---
 
 
-# <Target class="inline-block mr-2 mb-1 text-purple-500" /> 搜索算法精要 (Search Essentials)
+# <Target class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-purple" /> 搜索算法精要 (Search Essentials)
 
 > **导语**：搜索 (Search) 是计算科学中处理“NP-Hard”问题的最后一道防线。从初等的 BFS/DFS 到启发式引导的 A*，再到处理海量状态空间的 IDA*，其核心在于通过**数学约束**压缩搜索树的宽度与深度。
 
 ---
 
-## 零、 <Layers class="inline-block mr-2 mb-1 text-blue-400" /> 状态空间建模与复杂度
+## 零、 <Layers class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 状态空间建模与复杂度
 
 ### 1. 形式化定义：五元组模型 $\mathcal{M}$
 一个搜索问题可严格定义为 $\mathcal{M} = \langle S, A, T, s_0, G \rangle$：
@@ -31,7 +31,7 @@ $$N = 1 + b^* + (b^*)^2 + \dots + (b^*)^d$$
 
 ---
 
-## 一、 <ShieldCheck class="inline-block mr-2 mb-1 text-green-500" /> 剪枝策略：形式化逻辑与安全性证明
+## 一、 <ShieldCheck class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-emerald" /> 剪枝策略：形式化逻辑与安全性证明
 
 剪枝的本质是根据已知信息，证明搜索树的某个子树中不包含最优解（或任何可行解）。
 
@@ -82,7 +82,7 @@ bool dfs(int cnt, int cur, int last) {
 
 ---
 
-## 二、 <Target class="inline-block mr-2 mb-1 text-red-500" /> A* 算法：一致性分析与单调性
+## 二、 <Target class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-red" /> A* 算法：一致性分析与单调性
 
 ### 1. 可接受性 vs. 一致性
 - **可接受性 (Admissibility)**：$h(n) \le h^*(n)$。保证找到最优解。
@@ -104,7 +104,7 @@ $\therefore f(n') \ge g(n) + h(n) = f(n)$。
 
 ---
 
-## 三、 <Zap class="inline-block mr-2 mb-1 text-yellow-500" /> IDA* 与迭代加深收敛验证
+## 三、 <Zap class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-amber" /> IDA* 与迭代加深收敛验证
 
 IDA* (Iterative Deepening A*) 将 DFS 的空间优势与 A* 的启发式引导结合。
 
@@ -155,7 +155,7 @@ int solve(int dep, int limit, int prev) {
 
 ---
 
-## 四、 <Microscope class="inline-block mr-2 mb-1 text-blue-500" /> 高级课题：双向搜索与状态压缩
+## 四、 <Microscope class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 高级课题：双向搜索与状态压缩
 
 ### 1. 双向 A* (Bidirectional A*)
 同时从 $s_0 \to G$ 和 $G \to s_0$ 搜索。当两个前沿相遇时停止。

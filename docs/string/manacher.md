@@ -5,10 +5,10 @@ title: Manacher 算法
 
 # Manacher 算法：线性回文提取
 
-<div class="flex gap-2 mb-6">
-  <span class="badge badge--primary"><Zap size="14" class="mr-1" /> $O(n)$ Time</span>
-  <span class="badge badge--success"><ShieldCheck size="14" class="mr-1" /> Radius Symmetry</span>
-  <span class="badge badge--info"><Layers size="14" class="mr-1" /> Space $O(n)$</span>
+<div class="solknow-flex solknow-gap-2 solknow-mb-6">
+  <span class="solknow-badge solknow-blue"><Zap size="14" class="solknow-icon" /> $O(n)$ Time</span>
+  <span class="solknow-badge solknow-emerald"><ShieldCheck size="14" class="solknow-icon" /> Radius Symmetry</span>
+  <span class="solknow-badge solknow-sky"><Layers size="14" class="solknow-icon" /> Space $O(n)$</span>
 </div>
 
 Manacher 算法（马拉车算法）是解决最长回文子串问题的最优线性算法。它通过预处理消除字符串长度的奇偶差异，并利用已知的对称性信息跳过冗余计算。

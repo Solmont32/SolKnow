@@ -3,18 +3,18 @@ title: 搜索与启发式算法 (Search & Heuristics)
 ---
 
 
-# <Search class="inline-block mr-2 mb-1 text-blue-500" /> 搜索与启发式算法
+# <Search class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 搜索与启发式算法
 
 搜索是解决复杂决策、最优化以及路径寻找问题的通用方法。本章从严密的状态空间建模出发，进阶到复杂的剪枝优化，最后深入现代启发式搜索（A*, IDA*）、搜索树收敛分析与状态压缩技巧。
 
 ## 核心内容
 
-- **<Layers class="inline-block mr-2 mb-1 text-blue-400" /> [状态空间建模](heuristic-search#零-状态空间建模与拓扑分析)**：理解 $S, A, T$ 形式化定义、搜索树复杂度与收敛性。
-- **<ShieldCheck class="inline-block mr-2 mb-1 text-blue-400" /> [搜索优化与剪枝](heuristic-search#一-剪枝策略逻辑断言与状态剪减)**：掌握可行性与最优性剪枝的逻辑断言与代价下界判定。
-- **<Target class="inline-block mr-2 mb-1 text-blue-400" /> [启发式搜索 (A*)](heuristic-search#二-启发式搜索-a-算法与估价函数证明)**：深入理解估价函数的可接受性、一致性证明及其最优性。
-- **<Zap class="inline-block mr-2 mb-1 text-blue-400" /> [IDA* 算法](heuristic-search#三-ida-限深-dfs-与启发式融合)**：掌握限深 DFS 与启发式融合，处理大规模状态空间（如 15-Puzzle）。
-- **<Microscope class="inline-block mr-2 mb-1 text-blue-400" /> [收敛性与 $b^*$ 分析](heuristic-search#四-搜索树收敛分析有效分支因子-b)**：通过有效分支因子 $b^*$ 量化评估启发式函数的性能。
-- **<Binary class="inline-block mr-2 mb-1 text-blue-400" /> [状态压缩与对称性](heuristic-search#五-状态空间压缩与对称性)**：利用哈希表、记忆化与对称性破缺优化搜索效率。
+- **<Layers class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> [状态空间建模](heuristic-search#零-状态空间建模与拓扑分析)**：理解 $S, A, T$ 形式化定义、搜索树复杂度与收敛性。
+- **<ShieldCheck class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> [搜索优化与剪枝](heuristic-search#一-剪枝策略逻辑断言与状态剪减)**：掌握可行性与最优性剪枝的逻辑断言与代价下界判定。
+- **<Target class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> [启发式搜索 (A*)](heuristic-search#二-启发式搜索-a-算法与估价函数证明)**：深入理解估价函数的可接受性、一致性证明及其最优性。
+- **<Zap class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> [IDA* 算法](heuristic-search#三-ida-限深-dfs-与启发式融合)**：掌握限深 DFS 与启发式融合，处理大规模状态空间（如 15-Puzzle）。
+- **<Microscope class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> [收敛性与 $b^*$ 分析](heuristic-search#四-搜索树收敛分析有效分支因子-b)**：通过有效分支因子 $b^*$ 量化评估启发式函数的性能。
+- **<Binary class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> [状态压缩与对称性](heuristic-search#五-状态空间压缩与对称性)**：利用哈希表、记忆化与对称性破缺优化搜索效率。
 
 ## 学习路径
 

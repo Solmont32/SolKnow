@@ -3,7 +3,7 @@ title: 自然语言处理 (NLP)：从统计语言模型到大语言模型
 ---
 
 
-# <Languages class="inline-block mr-2 mb-1" /> 自然语言处理 (NLP)
+# <Languages class="solknow-inline solknow-mr-2 solknow-mb-1" /> 自然语言处理 (NLP)
 
 > **“NLP 的核心是将离散的符号转换为连续的概率空间。”** 本章节系统化梳理了从统计方法到现代大模型（LLM）的演进逻辑。
 

@@ -61,7 +61,7 @@ description: 命题逻辑、形式证明系统（希尔伯特系统、自然推�
 
 ---
 
-## 5. 计算验证：C++ 真值表生成器 <Code2 class="inline-block ml-1" />
+## 5. 计算验证：C++ 真值表生成器 <Code2 class="solknow-inline solknow-ml-1" />
 
 逻辑公式可以通过程序进行穷举验证。以下是一个简单的 C++ 示例，用于生成蕴含式 $(p \to q)$ 的真值表。
 
@@ -97,7 +97,7 @@ int main() {
 
 ---
 
-## 6. 跨领域映射 <Layers class="inline-block ml-1" />
+## 6. 跨领域映射 <Layers class="solknow-inline solknow-ml-1" />
 
 | 领域               | 对应概念                    | 说明                                      |
 | :----------------- | :-------------------------- | :---------------------------------------- |

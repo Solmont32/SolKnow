@@ -3,13 +3,13 @@ title: 二分图匹配：博弈论、匹配定理与对偶性证明
 ---
 
 
-# <GitBranch class="inline-block mr-2 mb-1 text-blue-500" /> 二分图匹配 (Bipartite Matching)
+# <GitBranch class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 二分图匹配 (Bipartite Matching)
 
 二分图匹配是组合数学中最具优雅特性的领域之一。本章将从 Berge 增广路定理出发，建立 Hall 婚姻定理的严密证明，并深入探讨二分图下的各种覆盖与独立集对偶性质。
 
 ---
 
-## 一、 <Sigma class="inline-block mr-2 mb-1 text-blue-500" /> 核心定理与形式化证明
+## 一、 <Sigma class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 核心定理与形式化证明
 
 ### 1. Berge 增广路定理 (Berge's Lemma)
 **定理**：匹配 $M$ 是图 $G$ 的最大匹配，当且仅当 $G$ 中不存在关于 $M$ 的增广路径。
@@ -34,7 +34,7 @@ title: 二分图匹配：博弈论、匹配定理与对偶性证明
 
 ---
 
-## 二、 <Layers class="inline-block mr-2 mb-1 text-purple-500" /> 对偶性体系 (Kőnig's Theorem)
+## 二、 <Layers class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-purple" /> 对偶性体系 (Kőnig's Theorem)
 
 在二分图中，几个核心指标存在完美的对偶关系：
 
@@ -83,7 +83,7 @@ int max_match(int n_left) {
 
 ---
 
-## 四、 <Target class="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
+## 四、 <Target class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-red" /> 精选练习与解析
 
 ### 练习 1：棋盘覆盖 - 骨牌铺满
 给定 $N \times M$ 的棋盘，某些格子有障碍。求最多能放多少块 $1 \times 2$ 的骨牌。

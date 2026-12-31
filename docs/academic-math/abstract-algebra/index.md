@@ -14,7 +14,7 @@ description: 群、环、域与模的现代代数结构理论
 
 ## 核心代数结构
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="solknow-grid solknow-gap-4">
 
 <KnowledgeCard type="info" title="群 (Group)">
 

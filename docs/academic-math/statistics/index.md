@@ -12,7 +12,7 @@ description: 统计推断的核心理论，涵盖抽样分布、参数估计、�
 
 ## 知识架构
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="solknow-grid solknow-gap-4">
 
 <KnowledgeCard type="info" title="抽样分布">
 

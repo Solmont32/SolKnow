@@ -3,13 +3,13 @@ title: 图的存储与状态建模
 ---
 
 
-# <Database class="inline-block mr-2 mb-1 text-blue-500" /> 图的存储与状态建模 (Representation & Modeling)
+# <Database class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 图的存储与状态建模 (Representation & Modeling)
 
 图论算法的效率不仅取决于算法逻辑，更取决于如何高效地在计算机内存中表达图 $G=(V, E)$，以及如何将具体业务逻辑映射为图的节点与边。
 
 ---
 
-## 一、 <Sigma class="inline-block mr-2 mb-1 text-blue-500" /> 形式化定义
+## 一、 <Sigma class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 形式化定义
 
 一个**有向带权图**定义为五元组 $G = (V, E, w, s, t)$，其中：
 - $V = \{v_1, v_2, \dots, v_n\}$ 是有限非空节点集。
@@ -19,7 +19,7 @@ title: 图的存储与状态建模
 
 ---
 
-## 二、 <Layers class="inline-block mr-2 mb-1 text-blue-400" /> 核心存储方案
+## 二、 <Layers class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-blue" /> 核心存储方案
 
 ### 1. 邻接矩阵 (Adjacency Matrix)
 使用二维数组 $A \in \mathbb{R}^{n \times n}$，其中 $A_{ij} = w(v_i, v_j)$。若无边则 $A_{ij} = \infty$。
@@ -44,7 +44,7 @@ void add(int u, int v, int w) {
 
 ---
 
-## 三、 <GitBranch class="inline-block mr-2 mb-1 text-purple-500" /> 状态空间建模：节点分裂与隐式图
+## 三、 <GitBranch class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-purple" /> 状态空间建模：节点分裂与隐式图
 
 高级图论问题的难点往往在于“如何构图”。
 
@@ -64,7 +64,7 @@ void add(int u, int v, int w) {
 
 ---
 
-## 四、 <Zap class="inline-block mr-2 mb-1 text-amber-500" /> 工业级建模案例
+## 四、 <Zap class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-amber" /> 工业级建模案例
 
 ### 案例 1：网格图向有向图的转化
 给定 $N \times M$ 的网格，某些格子不可达。
@@ -79,7 +79,7 @@ void add(int u, int v, int w) {
 
 ---
 
-## 五、 <Sigma class="inline-block mr-2 mb-1 text-red-500" /> 课后练习 (折叠解答)
+## 五、 <Sigma class="solknow-inline solknow-mr-2 solknow-mb-1 solknow-red" /> 课后练习 (折叠解答)
 
 ### 练习 1：动态加边与查询
 如果图是动态加边的，且需要查询两点是否连通，邻接矩阵和并查集哪个更优？

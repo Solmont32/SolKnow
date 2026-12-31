@@ -129,7 +129,7 @@ void fwit_xor(vector<mint>& a, bool inv) {
 3.  **专注 ABC/ARC**：ABC 提升手速，ARC 训练思维深度。
 
 <div style="text-align: center; margin-top: 2rem">
-  <a class="button button--primary button--lg" href="https://atcoder.jp" target="_blank">
+  <a class="VPButton brand big" href="https://atcoder.jp" target="_blank">
     开启 AtCoder 之旅 <Trophy size="20" style="margin-left: 8px" />
   </a>
 </div>

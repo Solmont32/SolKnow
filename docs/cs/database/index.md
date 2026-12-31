@@ -7,7 +7,7 @@ title: 数据库系统 (Database Systems)
 
 数据库系统是计算机科学中管理数据的核心技术，涵盖从数据建模、存储到查询优化的完整技术栈。
 
-<div class="flex flex-wrap gap-2 mb-6">
+<div class="solknow-flex solknow-wrap solknow-gap-2 solknow-mb-6">
   <KnowledgeCard title="关系模型" description="基于集合论的数据组织方式" />
   <KnowledgeCard title="事务ACID" description="原子性、一致性、隔离性、持久性" />
   <KnowledgeCard title="查询优化" description="基于代价模型的执行计划选择" />

@@ -3,7 +3,7 @@ title: 人工智能精要：从机器学习、深度学习到大模型架构与�
 ---
 
 
-# <Brain class="inline-block mr-2 mb-1" /> 人工智能精要 (AI Essentials)
+# <Brain class="solknow-inline solknow-mr-2 solknow-mb-1" /> 人工智能精要 (AI Essentials)
 
 > **“智能的本质是高维空间的非线性映射、流形解缠与信息压缩。”** 本章节致力于建立从基础机器学习、深度学习原语到现代大模型（LLM）架构的严密教材化体系，确保理论推导、一致性证明与工程实现的闭环。
 

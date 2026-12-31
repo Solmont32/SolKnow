@@ -19,7 +19,7 @@ title: DP 优化技术
 
 ---
 
-## <Microscope class="inline-block mr-2" /> 1. 四边形不等式与决策单调性证明
+## <Microscope class="solknow-inline solknow-mr-2" /> 1. 四边形不等式与决策单调性证明
 
 决策单调性的优越性源于代价函数 $w(i, j)$ 的特殊代数性质。
 
@@ -47,7 +47,7 @@ $$f[k] + w(k, i') \le f[j] + w(j, i')$$
 
 ---
 
-## <LineChart class="inline-block mr-2" /> 2. 斜率优化 (Convex Hull Trick)
+## <LineChart class="solknow-inline solknow-mr-2" /> 2. 斜率优化 (Convex Hull Trick)
 
 斜率优化本质上是将 DP 转移方程转化为平面几何中的**直线截距极值问题**。
 
@@ -65,7 +65,7 @@ $$f[j] + d_j = (-a_i) \cdot b_j + (f[i] - c_i)$$
 
 ---
 
-## <GitMerge class="inline-block mr-2" /> 3. 分治优化 (Divide and Conquer Optimization)
+## <GitMerge class="solknow-inline solknow-mr-2" /> 3. 分治优化 (Divide and Conquer Optimization)
 
 **适用场景**：$f[i][j] = \min_{k < j} \{ f[i-1][k] + w(k, j) \}$，且 $w$ 满足决策单调性。
 
@@ -79,7 +79,7 @@ $$f[j] + d_j = (-a_i) \cdot b_j + (f[i] - c_i)$$
 
 ---
 
-## <ShieldCheck class="inline-block mr-2" /> 4. 教材化典型例题
+## <ShieldCheck class="solknow-inline solknow-mr-2" /> 4. 教材化典型例题
 
 ### 例题 1：[HNOI2008] 玩具装箱 (斜率优化入门)
 
@@ -137,7 +137,7 @@ int main() {
 
 ---
 
-## <Code2 class="inline-block mr-2" /> 5. 课后强化练习
+## <Code2 class="solknow-inline solknow-mr-2" /> 5. 课后强化练习
 
 ### 练习 1：再探邮局 (分治优化)
 使用分治优化将邮局问题的时间复杂度从 $O(N^2)$ 优化到 $O(K N \log N)$（当 $K$ 较小时更优）。

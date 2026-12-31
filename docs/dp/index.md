@@ -9,11 +9,11 @@ title: 动态规划 (Dynamic Programming)
 
 ---
 
-## <Microscope class="inline-block mr-2" /> 1. DP 的公理化基础 (Axiomatic Foundations)
+## <Microscope class="solknow-inline solknow-mr-2" /> 1. DP 的公理化基础 (Axiomatic Foundations)
 
 一个问题能否使用动态规划求解，取决于其是否满足以下三个核心性质。我们将这些性质视为 DP 的“三要素”：
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="solknow-grid solknow-gap-4">
   <KnowledgeCard type="info" title="最优子结构">
 
     问题的最优解包含其子问题的最优解。即全局最优解可以通过局部最优解构造而成。
@@ -30,7 +30,7 @@ title: 动态规划 (Dynamic Programming)
 
 ---
 
-## <BookOpen class="inline-block mr-2" /> 2. 教材化建模范式 (Textbook Modeling Paradigm)
+## <BookOpen class="solknow-inline solknow-mr-2" /> 2. 教材化建模范式 (Textbook Modeling Paradigm)
 
 在 SolKnow 体系中，我们遵循严密的 **"State-Transition-Initialization" (STI)** 建模流程：
 
@@ -45,7 +45,7 @@ title: 动态规划 (Dynamic Programming)
 
 ---
 
-## <Workflow class="inline-block mr-2" /> 3. 知识架构 (Knowledge Architecture)
+## <Workflow class="solknow-inline solknow-mr-2" /> 3. 知识架构 (Knowledge Architecture)
 
 我们将 DP 划分为以下核心模块，每个模块均配备严密的数学推导与 C++ 工业级实现：
 
@@ -61,7 +61,7 @@ title: 动态规划 (Dynamic Programming)
 
 ---
 
-## <Calculator class="inline-block mr-2" /> 4. 从数学到工程的跨越
+## <Calculator class="solknow-inline solknow-mr-2" /> 4. 从数学到工程的跨越
 
 > "DP 的精髓不在于背诵方程，而在于**对问题阶段的深刻拆解**。"
 

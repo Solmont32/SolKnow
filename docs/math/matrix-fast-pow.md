@@ -123,7 +123,7 @@ $$ \begin{bmatrix} f*{u,0} \\ f*{u,1} \end{bmatrix} = \begin{bmatrix} g*{u,0} & 
 
 </details>
 
- <Zap class="text-amber-500 mb-2" />
+ <Zap class="solknow-amber solknow-mb" />
 > **大师寄语**：矩阵是高维空间的华尔兹。当你把递推式写成矩阵的那一刻，时间复杂度已经完成了从线性到对数的跨越。
 
 
