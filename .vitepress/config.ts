@@ -7,24 +7,20 @@ export default defineConfig({
   description: '计算机与数学交叉领域的集成式零基础学习系统',
   base: '/SolKnow/',
 
-  // 站点栏目在仓库根目录下，因此 markdown 直接保留在 docs/ 与 blog/，
-  // 这样 /docs/xxx 与 /blog/xxx 路由与迁移前的 Docusaurus 站点保持一致。
+  // 站点内容位于仓库根目录下的 docs/ 与 blog/，路由分别为 /docs/xxx 与 /blog/xxx。
+  // srcExclude 用于排除仓库根目录中仅作说明、不参与站点渲染的 Markdown。
   srcExclude: [
-    'ADVICES.md',
     'Auto_Run.md',
     'AUTOMATION_LOG.md',
     'ERROR_LOG.md',
     'GEMINI.md',
     'Model_Change.md',
-    'OPTIMIZATION_REPORT.md',
-    'PROJECT_ANALYSIS.md',
     'PROJECT_STRUCTURE.md',
     'README.md',
     'TASKS.md',
-    'src/**',
   ],
 
-  // 与迁移前 Docusaurus 的 onBrokenLinks: 'warn' 行为保持一致
+  // 失效链接仅告警，不中断构建
   ignoreDeadLinks: true,
 
   lastUpdated: true,

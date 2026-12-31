@@ -1,8 +1,7 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 
 /**
- * 滚动进入视口时触发一次性的淡入上移动画。
- * 对应原 Docusaurus 版本 framer-motion 的 whileInView 行为。
+ * 滚动进入视口时触发一次性的淡入上移动画（基于 IntersectionObserver）。
  */
 export function useReveal() {
   const el = ref<HTMLElement | null>(null);

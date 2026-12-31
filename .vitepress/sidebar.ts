@@ -1,4 +1,4 @@
-// 由 scripts/gen-sidebar.mjs 自动生成，请勿手动修改。
+// SolKnow 侧边栏定义（手动维护）：导出 DefaultTheme.Sidebar 供 config.ts 使用。
 import type { DefaultTheme } from 'vitepress';
 
 type SidebarItem = DefaultTheme.SidebarItem;

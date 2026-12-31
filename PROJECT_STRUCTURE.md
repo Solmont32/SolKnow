@@ -4,7 +4,7 @@
 >
 > **统计口径**：基于 2026-12-31 当前工作区内容统计。
 >
-> **迁移说明**：本站点已由 Docusaurus 3 全量迁移至 VitePress 1.6，React/MDX 内容改写为 Vue 3 单文件组件与纯 Markdown。
+> **技术说明**：本站点基于 VitePress 1.6（Vite 5）与 Vue 3 构建，内容为纯 Markdown 与 Vue 单文件组件。
 
 ---
 
@@ -18,7 +18,7 @@
 | 数学公式 | `markdown-it-mathjax3`（VitePress `markdown.math`） |
 | 本地搜索 | VitePress 内置 `local` provider（MiniSearch） |
 | 代码高亮 | VitePress 内置 Shiki |
-| 内容格式 | 纯 Markdown（无需 MDX） |
+| 内容格式 | 纯 Markdown + Vue 单文件组件 |
 | 脚本工具 | `cross-env`（跨平台设置 `NODE_OPTIONS`） |
 | 自动化部署 | GitHub Actions → GitHub Pages |
 | 运行环境 | Node.js >= 20 |
@@ -34,7 +34,7 @@ SolKnow/
 │   ├── sidebar.ts              # 全部侧边栏定义（TypeScript 模块）
 │   └── theme/
 │       ├── index.ts            # 主题入口：全局注册组件与图标
-│       ├── style.css           # 全局样式（由原 Docusaurus custom.css 迁移）
+│       ├── style.css           # 全局样式（VitePress 设计令牌覆盖）
 │       ├── components/         # Vue 单文件组件
 │       │   ├── KnowledgeCard.vue
 │       │   ├── CodeCollapse.vue
@@ -43,7 +43,7 @@ SolKnow/
 │       │   ├── EpsilonDeltaVisualizer.vue
 │       │   ├── HomePage.vue    # 首页
 │       │   ├── VideosPage.vue  # 视频页
-│       │   └── icons.ts        # 60 个 lucide 图标统一导出
+│       │   └── icons.ts        # 59 个 lucide 图标统一导出
 │       └── composables/
 │           └── useReveal.ts    # 滚动进入视口的淡入上移动画
 ├── docs/                       # 知识库核心（326 篇 .md）
@@ -67,7 +67,7 @@ SolKnow/
 ├── blog/                       # 博客文章（2 篇正文 + index.md 索引页）
 ├── index.md                    # 站点首页（挂载 HomePage 组件）
 ├── videos.md                   # 视频页（挂载 VideosPage 组件）
-├── public/                     # 静态资源（原 static/，构建时原样拷贝）
+├── public/                     # 静态资源（构建时原样拷贝到站点根）
 │   ├── .nojekyll               # GitHub Pages 所需
 │   └── img/                    # favicon.ico、logo.svg
 ├── textbook/                   # PDF 教材（数学分析上下册）
@@ -75,21 +75,24 @@ SolKnow/
 ├── .vitepress/cache/           # 构建缓存（git 忽略）
 ├── node_modules/               # 依赖目录（git 忽略）
 ├── .github/workflows/          # GitHub Actions 部署工作流
-├── .claude/                    # Claude Code 本地设置
+├── .claude/                    # Claude Code 本地设置（git 忽略）
 ├── .gemini/                    # Gemini 工具设置
-├── har_and_cookies/            # 自动化工具的会话与密钥数据
+├── .workbuddy-ai/              # 协作工具本地记忆（未提交）
+├── har_and_cookies/            # 自动化工具会话与密钥数据（git 忽略）
 ├── package.json                # 依赖与脚本
 ├── tsconfig.json               # TypeScript 配置（编辑器体验）
 ├── .prettierrc                 # Prettier 配置
-├── build_output.log            # 构建输出的重定向日志
+├── build_output.log            # 构建输出日志（git 忽略）
 ├── infinite_runner.ps1         # 自动化任务循环脚本
 ├── runner_config.json          # 自动化运行参数
-├── ADVICES.md / GEMINI.md      # 项目风格与规范指引
-├── TASKS.md / AUTOMATION_LOG.md# 自动化任务清单与日志
-└── PROJECT_ANALYSIS.md         # 早期项目分析报告（已过时）
+├── GEMINI.md / Model_Change.md # AI 工具规范与模型变更记录
+├── Auto_Run.md                 # 自动化启动命令
+├── TASKS.md                    # 自动化任务清单
+├── AUTOMATION_LOG.md           # 自动化运行日志
+└── ERROR_LOG.md                # 自动化错误日志
 ```
 
-> VitePress 的站点根目录为仓库根目录，因此 `docs/`、`blog/` 保留原目录名，路由 `/docs/xxx`、`/blog/xxx` 与迁移前保持一致。
+> VitePress 的站点根目录为仓库根目录，`docs/`、`blog/` 直接映射为 `/docs/xxx`、`/blog/xxx` 路由。
 
 ---
 
@@ -99,11 +102,11 @@ SolKnow/
 |------|------|
 | `.vitepress/config.ts` | 站点标题、`base: '/SolKnow/'`、导航栏（知识库/资源导航/博客/视频）、页脚、本地搜索、`markdown.math` 与容器标签、`srcExclude` 排除仓库根目录的说明类 Markdown |
 | `.vitepress/sidebar.ts` | 全部侧边栏分组与排序（TypeScript 模块，导出 `sidebar`） |
-| `.vitepress/theme/index.ts` | 主题入口：继承默认主题，`enhanceApp` 中注册 6 个业务组件与 60 个图标组件 |
+| `.vitepress/theme/index.ts` | 主题入口：继承默认主题，`enhanceApp` 中注册 7 个业务组件与 59 个图标组件 |
 | `package.json` | 依赖清单与 npm 脚本（`dev`/`start`/`build`/`preview`） |
 | `tsconfig.json` | TypeScript 编译配置（仅用于编辑器体验，`noEmit`） |
 | `.prettierrc` | 代码格式化规则（单引号、分号、2 空格、printWidth 100） |
-| `.gitignore` | 忽略 `node_modules`、`.vitepress/dist`、`.vitepress/cache`、`*.log`、`.claude/` 等 |
+| `.gitignore` | 忽略 `node_modules`、`.vitepress/dist`、`.vitepress/cache`、`*.log`、`.claude/`、`har_and_cookies/` 等 |
 | `runner_config.json` | 自动化脚本参数：检查间隔 60s、同步冷却 10s、日志/任务文件、重试策略（3 次 / 5s） |
 
 ---
@@ -197,7 +200,7 @@ docs/cs/
 | `EpsilonDeltaVisualizer.vue` | ε-δ 语言交互可视化 |
 | `HomePage.vue` | 首页（特性网格 + 学习路线，滚动入场动画） |
 | `VideosPage.vue` | 视频页（复用 `BilibiliEmbed`） |
-| `icons.ts` | 统一导出 60 个 `lucide-vue-next` 图标，供正文内联使用 |
+| `icons.ts` | 统一导出 59 个 `lucide-vue-next` 图标，供正文内联使用 |
 
 > 组件在 `theme/index.ts` 的 `enhanceApp` 中全局注册，文档内直接书写 `<KnowledgeCard>…</KnowledgeCard>` 即可，无需逐文件 `import`。
 
@@ -227,8 +230,8 @@ docs/cs/
 
 - `infinite_runner.ps1`：PowerShell 自动化循环脚本，读取 `runner_config.json`。
 - `TASKS.md`：任务清单；`AUTOMATION_LOG.md`：运行日志；`ERROR_LOG.md`：错误记录；`Auto_Run.md`：启动命令。
-- `har_and_cookies/`：自动化工具会话数据（含 `private_key.pem` / `public_key.pem`，不应提交到公开仓库）。
-- `.claude/settings.local.json`、`.gemini/settings.json`：各 AI 工具的项目级设置（`.claude/` 已被 `.gitignore` 忽略）。
+- `har_and_cookies/`：自动化工具会话与密钥数据，已加入 `.gitignore` 并取消 git 跟踪（历史提交中仍含密钥，建议轮换作废）。
+- `.claude/settings.local.json`、`.gemini/settings.json`：各 AI 工具的项目级设置（`.claude/`、`har_and_cookies/` 已被 `.gitignore` 忽略）。
 
 ---
 
@@ -268,10 +271,8 @@ npm run preview  # 本地预览构建产物
 
 ## 10. 已知结构性问题（供后续治理参考）
 
-1. **部分文档未挂载到侧边栏**：`academic-math/probability/`、`academic-math/statistics/`、`academic-math/numerical-analysis/` 及部分 `basic/`、`math/`、`ds/`、`string/` 文档，用户无法从导航到达。
+1. **部分文档未挂载到侧边栏**：`academic-math/probability/`、`academic-math/statistics/`、`academic-math/numerical-analysis/` 及部分 `basic/`、`math/`、`ds/`、`string/` 文档，用户无法从导航到达（`sidebar.ts` 需手动补充条目）。
 2. **`ds/scanning-line.md` 与 `geometry/scanning-line.md` 主题重复**，且前者未在侧边栏出现。
-3. **`sidebar.ts` 头部注释声明“由 `scripts/gen-sidebar.mjs` 自动生成”，但仓库中不存在该脚本**，侧边栏实际需手动维护。
-4. **组件内 Markdown 的缩进陷阱**：VitePress 中，自定义组件的 Slot 内容若在空行后缩进 ≥ 4 个空格，会被 Markdown 解析为缩进代码块，导致组件闭合标签被吞入代码块。修改 `KnowledgeCard` 等组件的书写格式时需保持缩进 < 4 空格。
-5. **敏感文件目录 `har_and_cookies/` 未在 `.gitignore` 中**，包含密钥文件，存在误提交风险。
-6. **`VideosPage.vue` 中 `bvid` 为占位值**（`BV1xxxxxxxx`），视频页尚无真实视频。
-7. **`PROJECT_ANALYSIS.md` 已过时**（仍描述 Docusaurus / React 结构）。
+3. **组件内 Markdown 的缩进陷阱**：VitePress 中，自定义组件的 Slot 内容若在空行后缩进 ≥ 4 个空格，会被 Markdown 解析为缩进代码块，导致组件闭合标签被吞入代码块。修改 `KnowledgeCard` 等组件的书写格式时需保持缩进 < 4 空格。
+4. **`VideosPage.vue` 中 `bvid` 为占位值**（`BV1xxxxxxxx`），视频页尚无真实视频。
+5. **`har_and_cookies/` 曾包含 `private_key.pem` / `public_key.pem` 且已进入 git 历史**：现已取消跟踪并加入 `.gitignore`，但历史提交中的密钥仍需轮换作废。

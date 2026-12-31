@@ -19,3 +19,5 @@ yarn-error.log*
 *.log
 .gemini/tmp/
 .claude/
+/.workbuddy-ai/
+/har_and_cookies/

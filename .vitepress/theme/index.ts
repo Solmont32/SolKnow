@@ -22,7 +22,7 @@ export default {
     app.component('HomePage', HomePage);
     app.component('VideosPage', VideosPage);
 
-    // 正文内联使用的 lucide 图标（原 Docusaurus 由各文件 import 提供）
+    // 正文内联使用的 lucide 图标组件
     for (const [name, component] of Object.entries(icons)) {
       app.component(name, component);
     }

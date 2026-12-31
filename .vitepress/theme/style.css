@@ -1,6 +1,6 @@
 /**
  * SolKnow 全局样式
- * 由原 Docusaurus src/css/custom.css 迁移而来，改用 VitePress 设计令牌。
+ * 基于 VitePress 设计令牌覆盖默认主题配色与字体。
  */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');

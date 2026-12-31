@@ -1,8 +1,7 @@
 /**
  * lucide 图标全局注册表
  * 文档正文中大量使用 <Zap size="20" class="..." /> 这类内联图标，
- * 原 Docusaurus 版本在每个文件顶部 import，VitePress 版本改为在此统一注册。
- * 仅显式导入实际用到的图标，保证 tree-shaking。
+ * 在此统一注册为全局组件，仅显式导入实际用到的图标以保证 tree-shaking。
  */
 import {
   Activity,
