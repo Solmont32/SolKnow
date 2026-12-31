@@ -47,7 +47,7 @@ Linux 的系统能力可分为四层，自底向上逐层建立：
     <h3><Terminal class="solknow-icon" /> 维度 I：命令行与 Shell 语义</h3>
     <p>掌握 POSIX Shell 的求值顺序：命令替换、重定向、管道与退出码，构建可脚本化的自动化能力。</p>
     <ul>
-      <li>[Linux 基础命令](./basic-commands)</li>
+      <li><a href="./basic-commands">Linux 基础命令</a></li>
       <li>重定向与管道 (<code>&gt;</code>, <code>|</code>, <code>2&gt;&amp;1</code>)</li>
       <li>退出码与 <code>&amp;&amp;</code> / <code>||</code> 短路逻辑</li>
     </ul>
@@ -56,7 +56,7 @@ Linux 的系统能力可分为四层，自底向上逐层建立：
     <h3><ShieldCheck class="solknow-icon" /> 维度 II：权限与访问控制</h3>
     <p>从 rwx 位掩码到 UGO 模型，推导 <code>chmod</code> 八进制与 <code>umask</code> 的位运算本质。</p>
     <ul>
-      <li>[Linux 权限管理](./permissions)</li>
+      <li><a href="./permissions">Linux 权限管理</a></li>
       <li>属主/属组/其他 (UGO) 三元组</li>
       <li>特殊位：SUID / SGID / Sticky</li>
     </ul>
@@ -68,7 +68,7 @@ Linux 的系统能力可分为四层，自底向上逐层建立：
     <h3><TreeDeciduous class="solknow-icon" /> 维度 III：文件系统与 FHS</h3>
     <p>理解 inode、目录项 (dentry) 与挂载点，掌握硬链接与软链接在数据结构层面的差异。</p>
     <ul>
-      <li>[Linux 文件系统 (FHS)](./file-system)</li>
+      <li><a href="./file-system">Linux 文件系统 (FHS)</a></li>
       <li>inode 与数据块索引</li>
       <li>硬链接 / 软链接 / 挂载</li>
     </ul>

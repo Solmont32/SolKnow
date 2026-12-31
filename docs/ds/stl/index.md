@@ -81,18 +81,18 @@ for (auto it = v.begin(); it != v.end(); ++it) {
   <div class="solknow-col">
     <h3><Layers class="solknow-icon" /> 序列容器 (Sequence)</h3>
     <ul>
-      <li>`vector`：动态数组，随机访问 $O(1)$，尾插均摊 $O(1)$</li>
-      <li>`array`：定长数组，零开销封装</li>
-      <li>`deque`：双端队列，两端 $O(1)$</li>
-      <li>`list` / `forward_list`：链表，中间插删 $O(1)$</li>
+      <li><code>vector</code>：动态数组，随机访问 $O(1)$，尾插均摊 $O(1)$</li>
+      <li><code>array</code>：定长数组，零开销封装</li>
+      <li><code>deque</code>：双端队列，两端 $O(1)$</li>
+      <li><code>list</code> / <code>forward_list</code>：链表，中间插删 $O(1)$</li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><TreeDeciduous class="solknow-icon" /> 关联容器 (Associative)</h3>
     <ul>
-      <li>`map` / `set`：红黑树，有序，$O(\log n)$</li>
-      <li>`multimap` / `multiset`：允许重复键</li>
-      <li>`unordered_map` / `unordered_set`：哈希表，均摊 $O(1)$</li>
+      <li><code>map</code> / <code>set</code>：红黑树，有序，$O(\log n)$</li>
+      <li><code>multimap</code> / <code>multiset</code>：允许重复键</li>
+      <li><code>unordered_map</code> / <code>unordered_set</code>：哈希表，均摊 $O(1)$</li>
     </ul>
   </div>
 </div>

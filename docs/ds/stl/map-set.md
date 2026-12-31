@@ -130,20 +130,20 @@ std::unordered_set<Point, PointHash> pts;
   <div class="solknow-col">
     <h3><Search class="solknow-icon" /> 查询与访问</h3>
     <ul>
-      <li>`find(k)`：返回迭代器或 `end()`，$O(\log n)$ / 均摊 $O(1)$</li>
-      <li>`count(k)`：返回 0/1（`multi` 为个数）</li>
-      <li>`contains(k)`（C++20）：布尔判定</li>
-      <li>`at(k)`：越界抛 `out_of_range`</li>
-      <li>`lower_bound / upper_bound`：仅有序容器，$O(\log n)$</li>
+      <li><code>find(k)</code>：返回迭代器或 <code>end()</code>，$O(\log n)$ / 均摊 $O(1)$</li>
+      <li><code>count(k)</code>：返回 0/1（<code>multi</code> 为个数）</li>
+      <li><code>contains(k)</code>（C++20）：布尔判定</li>
+      <li><code>at(k)</code>：越界抛 <code>out_of_range</code></li>
+      <li><code>lower_bound / upper_bound</code>：仅有序容器，$O(\log n)$</li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><PenTool class="solknow-icon" /> 修改与维护</h3>
     <ul>
-      <li>`insert({k, v})` / `emplace(args...)`：就地构造</li>
-      <li>`erase(it)` / `erase(k)`：按键或迭代器删除</li>
-      <li>`operator[](k)`：不存在则默认插入（仅 `map`）</li>
-      <li>`reserve(n)` / `max_load_factor(f)`：仅无序容器</li>
+      <li><code>insert({k, v})</code> / <code>emplace(args...)</code>：就地构造</li>
+      <li><code>erase(it)</code> / <code>erase(k)</code>：按键或迭代器删除</li>
+      <li><code>operator[](k)</code>：不存在则默认插入（仅 <code>map</code>）</li>
+      <li><code>reserve(n)</code> / <code>max_load_factor(f)</code>：仅无序容器</li>
     </ul>
   </div>
 </div>

@@ -35,15 +35,15 @@ description: 从面向对象、泛型编程到异常安全、内存模型与并�
     <h3><Box class="solknow-icon" /> 维度 I：对象模型与多态机制</h3>
     <p>从类与对象的内存布局出发，推导 <code>this</code> 指针、构造 / 析构顺序、拷贝控制（Rule of Three / Five / Zero）与 RAII 语义，进而深入虚函数表 (vtable) 与动态绑定的实现。</p>
     <ul>
-      <li>[面向对象基础](./oop-basics)</li>
-      <li>[继承与多态](./inheritance-polymorphism)</li>
+      <li><a href="./oop-basics">面向对象基础</a></li>
+      <li><a href="./inheritance-polymorphism">继承与多态</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Code2 class="solknow-icon" /> 维度 II：泛型与编译期计算</h3>
     <p>以模板为泛型编程的核心原语，覆盖函数 / 类模板推导、模板特化与偏特化、可变参数模板与折叠表达式、SFINAE 与 concepts、CRTP 以及模板元编程的编译期计算。</p>
     <ul>
-      <li>[模板与泛型编程](./templates)</li>
+      <li><a href="./templates">模板与泛型编程</a></li>
     </ul>
   </div>
 </div>
@@ -53,16 +53,16 @@ description: 从面向对象、泛型编程到异常安全、内存模型与并�
     <h3><Layers class="solknow-icon" /> 维度 III：标准库与并发内存模型</h3>
     <p>剖析 STL 容器的底层数据结构与复杂度保证，掌握迭代器失效规则与 Erase-Remove 惯用法；进而建立 C++11 内存模型，理解原子操作与内存序的 happens-before 关系。</p>
     <ul>
-      <li>[STL 容器与算法详解](./stl-basics)</li>
-      <li>[C++ 内存模型与并发](./memory-model)</li>
+      <li><a href="./stl-basics">STL 容器与算法详解</a></li>
+      <li><a href="./memory-model">C++ 内存模型与并发</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Rocket class="solknow-icon" /> 维度 IV：现代特性与异常安全</h3>
     <p>掌握移动语义、完美转发、智能指针与 <code>constexpr</code> 等现代语言特性，并以异常安全等级与栈展开 (Stack Unwinding) 为核心，构建强异常安全的工程代码。</p>
     <ul>
-      <li>[现代 C++ 特性](./modern-cpp)</li>
-      <li>[异常处理](./exceptions)</li>
+      <li><a href="./modern-cpp">现代 C++ 特性</a></li>
+      <li><a href="./exceptions">异常处理</a></li>
     </ul>
   </div>
 </div>

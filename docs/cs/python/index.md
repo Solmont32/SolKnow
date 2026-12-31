@@ -22,14 +22,14 @@ description: 从 CPython 对象模型、内建容器到函数式封装、协议�
     <h3><Box class="solknow-icon" /> 维度 I：对象模型与内建容器</h3>
     <p>建立“名字 → 对象”的引用语义，剖析 list/tuple/dict/set 的底层布局与均摊复杂度。</p>
     <ul>
-      <li>[Python 基础与容器 (Basics)](./basics)</li>
+      <li><a href="./basics">Python 基础与容器 (Basics)</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Workflow class="solknow-icon" /> 维度 II：函数与模块化</h3>
     <p>把函数视为一等公民，掌握作用域 LEGB、闭包、装饰器与生成器，并工程化组织模块与依赖。</p>
     <ul>
-      <li>[函数与模块化 (Functions & Modules)](./functions-modules)</li>
+      <li><a href="./functions-modules">函数与模块化 (Functions &amp; Modules)</a></li>
     </ul>
   </div>
 </div>
@@ -39,15 +39,15 @@ description: 从 CPython 对象模型、内建容器到函数式封装、协议�
     <h3><Rocket class="solknow-icon" /> 维度 III：进阶特性与协议</h3>
     <p>以协议驱动设计：迭代器协议、上下文管理器、描述符与元类，配合 dataclass 与 typing 构建可维护的类型友好代码。</p>
     <ul>
-      <li>[Python 进阶特性 (Advanced Features)](./advanced)</li>
+      <li><a href="./advanced">Python 进阶特性 (Advanced Features)</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Zap class="solknow-icon" /> 维度 IV：并发与性能工程</h3>
     <p>理解 GIL 的本质约束，在 asyncio 事件循环、多线程与多进程之间做出量化选型，并用 cProfile / timeit 定位与消除瓶颈。</p>
     <ul>
-      <li>[迭代器协议与上下文管理器](./advanced)</li>
-      <li>[asyncio 并发与性能剖析](./advanced)</li>
+      <li><a href="./advanced">迭代器协议与上下文管理器</a></li>
+      <li><a href="./advanced">asyncio 并发与性能剖析</a></li>
     </ul>
   </div>
 </div>
@@ -129,17 +129,17 @@ print(nums)                 # [1, 3]
   <div class="solknow-col">
     <h3><Layers class="solknow-icon" /> 横向关联</h3>
     <ul>
-      <li>[数据结构（理论篇）](/docs/cs/ds/index)：对照 Python 内建容器的 ADT 定义</li>
-      <li>[STL 概览](/docs/ds/stl/index)：比较 C++ 与 Python 的容器设计取舍</li>
-      <li>[人工智能知识库](/docs/ai/index)：Python 作为 AI 工程的主力语言</li>
+      <li><a href="/docs/cs/ds/index">数据结构（理论篇）</a>：对照 Python 内建容器的 ADT 定义</li>
+      <li><a href="/docs/ds/stl/index">STL 概览</a>：比较 C++ 与 Python 的容器设计取舍</li>
+      <li><a href="/docs/ai/index">人工智能知识库</a>：Python 作为 AI 工程的主力语言</li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Target class="solknow-icon" /> 纵向进阶</h3>
     <ul>
-      <li>[算法竞赛](/docs/cp/index)：用 Python 快速验证算法原型</li>
-      <li>[基础算法](/docs/basic/index)：复杂度分析是两者共同的语言</li>
-      <li>[计算机系统精要](/docs/cs/computer-system-essentials)：理解解释器之下的机器</li>
+      <li><a href="/docs/cp/index">算法竞赛</a>：用 Python 快速验证算法原型</li>
+      <li><a href="/docs/basic/index">基础算法</a>：复杂度分析是两者共同的语言</li>
+      <li><a href="/docs/cs/computer-system-essentials">计算机系统精要</a>：理解解释器之下的机器</li>
     </ul>
   </div>
 </div>

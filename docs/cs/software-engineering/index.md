@@ -22,18 +22,18 @@ description: 从分布式版本控制、协作流到设计原则与 GoF 二十�
     <h3><GitBranch class="solknow-icon" /> 维度 I：版本控制内核</h3>
     <p>以内容寻址的 DAG 对象模型为基础，理解提交、分支与引用的本质。</p>
     <ul>
-      <li>[Git 基础 (Git Basics)](./git-basics)</li>
-      <li>[DAG 对象模型与 SHA-1 寻址](./git-basics#1-分布式版本控制的对象模型)</li>
-      <li>[三区语义与 reset 对比](./git-basics#3-三区语义与-reset-对比)</li>
+      <li><a href="./git-basics">Git 基础 (Git Basics)</a></li>
+      <li><a href="./git-basics#1-分布式版本控制的对象模型">DAG 对象模型与 SHA-1 寻址</a></li>
+      <li><a href="./git-basics#3-三区语义与-reset-对比">三区语义与 reset 对比</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><GitMerge class="solknow-icon" /> 维度 II：协作流与发布</h3>
     <p>从引用同步语义出发，比较主流分支策略与提交历史整形技术。</p>
     <ul>
-      <li>[Git 协作流 (Git Workflow)](./git-workflow)</li>
-      <li>[rebase 与 merge 的提交图差异](./git-workflow#2-rebase-与-merge-的提交图语义)</li>
-      <li>[Conventional Commits 与 SemVer](./git-workflow#4-提交规范与语义化版本)</li>
+      <li><a href="./git-workflow">Git 协作流 (Git Workflow)</a></li>
+      <li><a href="./git-workflow#2-rebase-与-merge-的提交图语义">rebase 与 merge 的提交图差异</a></li>
+      <li><a href="./git-workflow#4-提交规范与语义化版本">Conventional Commits 与 SemVer</a></li>
     </ul>
   </div>
 </div>
@@ -43,18 +43,18 @@ description: 从分布式版本控制、协作流到设计原则与 GoF 二十�
     <h3><Scale class="solknow-icon" /> 维度 III：设计原则与契约</h3>
     <p>用形式化的前置/后置条件刻画可替换性，建立可维护性的度量标尺。</p>
     <ul>
-      <li>[设计原则与 SOLID (Design Principles)](./design-principles)</li>
-      <li>[里氏替换的形式化契约](./design-principles#3-l-里氏替换原则的形式化契约)</li>
-      <li>[圈复杂度与可维护性度量](./design-principles#5-耦合内聚与复杂度度量)</li>
+      <li><a href="./design-principles">设计原则与 SOLID (Design Principles)</a></li>
+      <li><a href="./design-principles#3-l-里氏替换原则的形式化契约">里氏替换的形式化契约</a></li>
+      <li><a href="./design-principles#5-耦合内聚与复杂度度量">圈复杂度与可维护性度量</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Box class="solknow-icon" /> 维度 IV：创建型模式</h3>
     <p>解耦「对象创建」与「对象使用」，控制实例化时机、数量与家族一致性。</p>
     <ul>
-      <li>[创建型模式 (Creational Patterns)](./creational-patterns)</li>
-      <li>[单例与内存序](./creational-patterns#1-单例模式-singleton)</li>
-      <li>[建造者与原型](./creational-patterns#4-建造者模式-builder)</li>
+      <li><a href="./creational-patterns">创建型模式 (Creational Patterns)</a></li>
+      <li><a href="./creational-patterns#1-单例模式-singleton">单例与内存序</a></li>
+      <li><a href="./creational-patterns#4-建造者模式-builder">建造者与原型</a></li>
     </ul>
   </div>
 </div>
@@ -64,18 +64,18 @@ description: 从分布式版本控制、协作流到设计原则与 GoF 二十�
     <h3><Layers class="solknow-icon" /> 维度 V：结构型模式</h3>
     <p>以组合、委托与包装的方式，在不改动既有类型的前提下重组对象结构。</p>
     <ul>
-      <li>[结构型模式 (Structural Patterns)](./structural-patterns)</li>
-      <li>[装饰器 vs 继承](./structural-patterns#4-装饰器模式-decorator)</li>
-      <li>[享元与内存复用](./structural-patterns#6-享元模式-flyweight)</li>
+      <li><a href="./structural-patterns">结构型模式 (Structural Patterns)</a></li>
+      <li><a href="./structural-patterns#4-装饰器模式-decorator">装饰器 vs 继承</a></li>
+      <li><a href="./structural-patterns#6-享元模式-flyweight">享元与内存复用</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Workflow class="solknow-icon" /> 维度 VI：行为型模式</h3>
     <p>刻画对象间的职责分配与通信协议，管理算法、状态与事件的动态变化。</p>
     <ul>
-      <li>[行为型模式 (Behavioral Patterns)](./behavioral-patterns)</li>
-      <li>[观察者的发布—订阅与松耦合](./behavioral-patterns#6-观察者模式-observer)</li>
-      <li>[访问者与双重分派](./behavioral-patterns#10-访问者模式-visitor)</li>
+      <li><a href="./behavioral-patterns">行为型模式 (Behavioral Patterns)</a></li>
+      <li><a href="./behavioral-patterns#6-观察者模式-observer">观察者的发布—订阅与松耦合</a></li>
+      <li><a href="./behavioral-patterns#10-访问者模式-visitor">访问者与双重分派</a></li>
     </ul>
   </div>
 </div>

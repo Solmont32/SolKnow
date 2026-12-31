@@ -23,16 +23,16 @@ description: 从关系代数、SQL、范式设计到事务、索引、存储引�
     <h3><Database class="solknow-icon" /> 维度 I：关系模型与查询语言</h3>
     <p>以集合论与一阶谓词逻辑为基座，建立声明式查询与过程式代数的等价桥梁。</p>
     <ul>
-      <li>[关系型数据库理论](./relational-theory)</li>
-      <li>[SQL 语言详解](./sql-basics)</li>
-      <li>[数据库设计与范式](./design-normalization)</li>
+      <li><a href="./relational-theory">关系型数据库理论</a></li>
+      <li><a href="./sql-basics">SQL 语言详解</a></li>
+      <li><a href="./design-normalization">数据库设计与范式</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Lock class="solknow-icon" /> 维度 II：事务与并发控制</h3>
     <p>以可串行化为正确性判据，量化隔离级别的异常现象与恢复算法的正确性。</p>
     <ul>
-      <li>[事务与并发控制](./transactions)</li>
+      <li><a href="./transactions">事务与并发控制</a></li>
     </ul>
   </div>
 </div>
@@ -42,15 +42,15 @@ description: 从关系代数、SQL、范式设计到事务、索引、存储引�
     <h3><TreeDeciduous class="solknow-icon" /> 维度 III：索引与存储引擎</h3>
     <p>从 B+ 树高度上界到 LSM-Tree 读写放大权衡，剖析数据的物理组织。</p>
     <ul>
-      <li>[索引与查询优化](./indexing-optimization)</li>
-      <li>[存储引擎原理](./storage-engines)</li>
+      <li><a href="./indexing-optimization">索引与查询优化</a></li>
+      <li><a href="./storage-engines">存储引擎原理</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Globe class="solknow-icon" /> 维度 IV：分布式与 NoSQL</h3>
     <p>在 CAP/PACELC 约束下，权衡一致性、可用性与分区容忍度。</p>
     <ul>
-      <li>[NoSQL 数据库](./nosql)</li>
+      <li><a href="./nosql">NoSQL 数据库</a></li>
     </ul>
   </div>
 </div>

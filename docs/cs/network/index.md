@@ -43,7 +43,7 @@ description: 从 OSI/TCP-IP 分层模型、链路层、网络层路由到传输�
     <h3><Waypoints class="solknow-icon" /> 维度 III：传输层与可靠传输</h3>
     <p>在不可靠的 IP 之上构造进程到进程的可靠字节流，并实现拥塞控制。</p>
     <ul>
-      <li>[传输层 (Transport Layer)](./transport-layer)</li>
+      <li><a href="./transport-layer">传输层 (Transport Layer)</a></li>
       <li>端口、多路复用/分用、UDP 与 TCP</li>
       <li>三次握手、滑动窗口与拥塞控制</li>
     </ul>

@@ -48,7 +48,7 @@ C 的运行时没有"对象元数据"。一个 `int`、一个 `struct`、一个�
     <h3><Code2 class="solknow-icon" /> 维度 I：类型系统与控制流</h3>
     <p>理解整型提升、隐式转换与运算符求值顺序，写出可预测的表达式。</p>
     <ul>
-      <li>[C 语言基础语法](./basic-syntax)</li>
+      <li><a href="./basic-syntax">C 语言基础语法</a></li>
       <li>整型提升与有符号/无符号混用</li>
       <li>三元、短路与序列点</li>
     </ul>
@@ -57,7 +57,7 @@ C 的运行时没有"对象元数据"。一个 `int`、一个 `struct`、一个�
     <h3><Target class="solknow-icon" /> 维度 II：指针与内存模型</h3>
     <p>以虚拟地址空间为背景，剖析指针算术、数组退化与多级指针。</p>
     <ul>
-      <li>[内存模型与指针深度剖析](./pointers)</li>
+      <li><a href="./pointers">内存模型与指针深度剖析</a></li>
       <li>栈/堆/静态区/常量区布局</li>
       <li>字节序与类型双关</li>
     </ul>
@@ -69,7 +69,7 @@ C 的运行时没有"对象元数据"。一个 `int`、一个 `struct`、一个�
     <h3><Database class="solknow-icon" /> 维度 III：动态内存管理</h3>
     <p>掌握 malloc/free 语义、内存泄漏与悬垂指针的成因与检测。</p>
     <ul>
-      <li>[内存管理](./memory-management)</li>
+      <li><a href="./memory-management">内存管理</a></li>
       <li>堆分配器与碎片</li>
       <li>RAII 思想的 C 表达</li>
     </ul>
@@ -78,7 +78,7 @@ C 的运行时没有"对象元数据"。一个 `int`、一个 `struct`、一个�
     <h3><Box class="solknow-icon" /> 维度 IV：自定义类型与布局</h3>
     <p>结构体对齐、padding、位域与联合体的类型双关。</p>
     <ul>
-      <li>[结构体与联合体](./structures-unions)</li>
+      <li><a href="./structures-unions">结构体与联合体</a></li>
       <li>内存对齐规则与 DMA</li>
       <li>位域与端序</li>
     </ul>
@@ -90,7 +90,7 @@ C 的运行时没有"对象元数据"。一个 `int`、一个 `struct`、一个�
     <h3><Repeat class="solknow-icon" /> 维度 V：预处理与宏</h3>
     <p>文本替换层面的元编程：宏、条件编译与头文件保护。</p>
     <ul>
-      <li>[预处理器与宏](./preprocessor)</li>
+      <li><a href="./preprocessor">预处理器与宏</a></li>
       <li>带副作用的宏陷阱</li>
       <li>include guard 与 inline</li>
     </ul>
@@ -99,8 +99,8 @@ C 的运行时没有"对象元数据"。一个 `int`、一个 `struct`、一个�
     <h3><Terminal class="solknow-icon" /> 维度 VI：I/O 与标准库</h3>
     <p>缓冲 I/O 模型、二进制读写与标准库函数族。</p>
     <ul>
-      <li>[文件 I/O 操作](./file-io)</li>
-      <li>[C 标准库详解](./stdlib)</li>
+      <li><a href="./file-io">文件 I/O 操作</a></li>
+      <li><a href="./stdlib">C 标准库详解</a></li>
       <li>string.h / stdlib.h / stdio.h</li>
     </ul>
   </div>

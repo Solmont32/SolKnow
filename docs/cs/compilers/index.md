@@ -22,14 +22,14 @@ description: 从词法/语法/语义分析到中间代码、优化与目标代�
     <h3><Binary class="solknow-icon" /> 维度 I：词法分析</h3>
     <p>以正则语言刻画单词结构，通过 Thompson 构造与子集构造自动生成确定有限自动机。</p>
     <ul>
-      <li>[词法分析 (Lexical Analysis)](./lexical-analysis)</li>
+      <li><a href="./lexical-analysis">词法分析 (Lexical Analysis)</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Code2 class="solknow-icon" /> 维度 II：语法分析</h3>
     <p>用上下文无关文法描述句型结构，在 LL(1) 与 LR 家族间权衡移进-归约决策。</p>
     <ul>
-      <li>[语法分析 (Syntax Analysis)](./syntax-analysis)</li>
+      <li><a href="./syntax-analysis">语法分析 (Syntax Analysis)</a></li>
     </ul>
   </div>
 </div>
@@ -39,14 +39,14 @@ description: 从词法/语法/语义分析到中间代码、优化与目标代�
     <h3><Layers class="solknow-icon" /> 维度 III：语义分析与中间代码</h3>
     <p>以属性文法驱动语法制导翻译，构建类型系统并降至三地址码与 SSA 形式。</p>
     <ul>
-      <li>[语义分析与中间代码 (Semantic Analysis & IR)](./semantic-analysis)</li>
+      <li><a href="./semantic-analysis">语义分析与中间代码 (Semantic Analysis &amp; IR)</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><GitBranch class="solknow-icon" /> 维度 IV：代码优化</h3>
     <p>以数据流分析的不动点理论为骨架，做常量传播、循环优化与死代码消除。</p>
     <ul>
-      <li>[代码优化 (Code Optimization)](./code-optimization)</li>
+      <li><a href="./code-optimization">代码优化 (Code Optimization)</a></li>
     </ul>
   </div>
 </div>
@@ -56,7 +56,7 @@ description: 从词法/语法/语义分析到中间代码、优化与目标代�
     <h3><Cpu class="solknow-icon" /> 维度 V：代码生成</h3>
     <p>完成指令选择、图着色寄存器分配与指令调度，落地系统调用约定。</p>
     <ul>
-      <li>[代码生成 (Code Generation)](./code-generation)</li>
+      <li><a href="./code-generation">代码生成 (Code Generation)</a></li>
     </ul>
   </div>
   <div class="solknow-col">
