@@ -15,7 +15,7 @@ description: 从现代密码学、Web 安全到二进制漏洞利用与防御架
   </KnowledgeCard>
 
 
-## 知识图谱与核心维度 (Core Dimensions)
+## 核心维度 (Core Dimensions)
 
 <div class="row">
   <div class="col col--6">

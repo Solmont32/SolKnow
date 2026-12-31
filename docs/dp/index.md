@@ -45,7 +45,7 @@ title: 动态规划 (Dynamic Programming)
 
 ---
 
-## <Workflow class="inline-block mr-2" /> 3. 知识版图 (Knowledge Map)
+## <Workflow class="inline-block mr-2" /> 3. 知识架构 (Knowledge Architecture)
 
 我们将 DP 划分为以下核心模块，每个模块均配备严密的数学推导与 C++ 工业级实现：
 

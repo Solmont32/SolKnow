@@ -4,7 +4,7 @@
 >
 > **统计口径**：基于 2026-12-31 当前工作区内容统计。
 >
-> **迁移说明**：本站点已由 Docusaurus 3 全量迁移至 VitePress 1.6，React/MDX 内容改写为 Vue 3 单文件组件与纯 Markdown，知识图谱（Knowledge Graph）相关页面与数据已移除。
+> **迁移说明**：本站点已由 Docusaurus 3 全量迁移至 VitePress 1.6，React/MDX 内容改写为 Vue 3 单文件组件与纯 Markdown。
 
 ---
 

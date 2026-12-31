@@ -29,9 +29,9 @@
 
 ### 1.3 代码质量问题 (部分修复)
 
-- 修复了 `KnowledgeGraph.tsx` 中的变量名冲突问题：
+- 修复了全站可视化组件中的变量名冲突问题：
   - 将 `Infinity` 图标导入重命名为 `InfinityIcon`，避免与全局 `Infinity` 属性冲突
-- 修复了 `KnowledgeGraph.tsx` 和 `index.tsx` 中的 `any` 类型警告：
+- 修复了全站可视化组件与首页中的 `any` 类型警告：
   - 为 `fgRef` 定义了 `ForceGraph2DInstance` 接口
   - 为 `Link` 和 `Node` 添加了正确的类型注解
   - 修复了 `style` 属性的类型定义
@@ -46,7 +46,7 @@
 
 ### 1.5 TypeScript类型错误修复 (已修复)
 
-- 修复了 `KnowledgeGraph.tsx` 中的TypeScript编译错误：
+- 修复了全站可视化组件中的TypeScript编译错误：
   - 修复 `Link` 接口，支持 `source` 和 `target` 为字符串或 `Node` 类型
   - 修复 `fgRef` 类型定义，添加 `ForceGraph2DInstance` 接口
   - 修复 `linkDirectionalParticleSpeed` 回调函数类型注解
@@ -59,7 +59,7 @@
 运行 `npm run lint` 检测到以下警告已全部修复：
 
 1. **`any` 类型警告**：
-   - `KnowledgeGraph.tsx`: 7处 `any` 类型已替换为具体类型
+   - 全站可视化组件: 7处 `any` 类型已替换为具体类型
    - `index.tsx`: 1处 `any` 类型已替换为 `React.CSSProperties & Record<string, string>`
 
 2. **未使用的变量和导入**：

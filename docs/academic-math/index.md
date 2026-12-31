@@ -14,7 +14,7 @@ title: 全阶学术数学专题 (Academic Mathematics)
 
 ---
 
-## 🗺️ 知识版图 (Knowledge Map)
+## 🗺️ 知识架构 (Knowledge Architecture)
 
 <div class="math-grid" style="display: grid; grid-template-columns: repeat(auto-fit; gap: 1.5rem; margin-bottom: 3rem">
 
