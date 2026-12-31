@@ -22,7 +22,8 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
     <h3><Cpu class="solknow-icon" /> 维度 I：进程、线程与调度</h3>
     <p>理解进程的地址空间抽象、上下文切换的真实开销，以及调度器如何在吞吐与响应间取舍。</p>
     <ul>
-      <li>进程 vs 线程、PCB 与地址空间</li>
+      <li><a href="./processes-threads">进程与线程 (Processes &amp; Threads)</a></li>
+      <li><a href="./cpu-scheduling">处理器调度 (CPU Scheduling)</a></li>
       <li>上下文切换的成本构成</li>
       <li>调度算法：FCFS / SJF / RR / 优先级 / CFS</li>
     </ul>
@@ -31,7 +32,7 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
     <h3><Lock class="solknow-icon" /> 维度 II：同步、互斥与死锁</h3>
     <p>在多道程序并发下保护共享资源，并系统性地识别与避免死锁。</p>
     <ul>
-      <li>临界区、Peterson 算法、原子指令</li>
+      <li><a href="./synchronization">同步与死锁 (Synchronization &amp; Deadlock)</a></li>
       <li>信号量、管程与条件变量</li>
       <li>死锁四条件与银行家算法</li>
     </ul>
@@ -43,7 +44,7 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
     <h3><Layers class="solknow-icon" /> 维度 III：内存管理与虚拟内存</h3>
     <p>用页表把离散物理内存虚拟成连续地址空间，并处理缺页与置换。</p>
     <ul>
-      <li>分页、分段、多级页表</li>
+      <li><a href="./memory-management">内存管理 (Memory Management)</a></li>
       <li>缺页中断、TLB 与局部性</li>
       <li>置换算法：FIFO / LRU / Clock、工作集与抖动</li>
     </ul>
@@ -59,6 +60,20 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
   </div>
 </div>
 
+<KnowledgeCard type="tip" title="推荐学习顺序 (Learning Path)">
+
+按「资源抽象 → 策略选择 → 并发控制 → 地址空间 → 持久化」的顺序学习，五篇专题页依次为：
+
+<ol>
+  <li><a href="./processes-threads">进程与线程 (Processes &amp; Threads)</a>：先建立进程/线程、上下文切换与并发语义的底座</li>
+  <li><a href="./cpu-scheduling">处理器调度 (CPU Scheduling)</a>：在就绪实体之间分配 CPU 的策略与量化指标</li>
+  <li><a href="./synchronization">同步与死锁 (Synchronization &amp; Deadlock)</a>：共享状态下的互斥、信号量、管程与死锁处理</li>
+  <li><a href="./memory-management">内存管理 (Memory Management)</a>：地址空间、页表、缺页与页面置换</li>
+  <li><a href="./file-systems">文件系统原理 (File Systems)</a>：inode、块分配、日志一致性与持久化</li>
+</ol>
+
+</KnowledgeCard>
+
 ---
 
 ## 系统调用与特权级 (System Calls & Privilege)
@@ -72,7 +87,7 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
 
 **系统调用 (System Call)** 是用户程序请求内核服务的唯一正规入口。其典型路径为：
 
-```
+```text
 用户程序调用 read()
    └─► 触发 trap/syscall 指令（保存现场、切换到 Ring 0）
         └─► 内核按系统调用号分派到处理函数
@@ -88,19 +103,19 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
 
 <KnowledgeCard type="success" title="维度 I：调度是「资源的再分配」">
 
-**上下文切换**并非零成本：它需要保存/恢复寄存器、切换页表（可能刷新 TLB）、扰动 Cache 局部性。因此现代调度器（如 Linux **CFS**）用「虚拟运行时间」在红黑树上选出最该上 CPU 的进程，兼顾公平与吞吐，而实时场景则用 FIFO/RR 保证确定性。
+**上下文切换**并非零成本：它需要保存/恢复寄存器、切换页表（可能刷新 TLB）、扰动 Cache 局部性。因此现代调度器（如 Linux **CFS**）用「虚拟运行时间」在红黑树上选出最该上 CPU 的进程，兼顾公平与吞吐，而实时场景则用 FIFO/RR 保证确定性。完整推导见 **[进程与线程](./processes-threads)** 与 **[处理器调度](./cpu-scheduling)** 专页。
 
 </KnowledgeCard>
 
 <KnowledgeCard type="warning" title="维度 II：并发的全部难点在「共享可变状态」">
 
-一旦多个执行流共享可写数据，就必须处理**竞态 (Race Condition)** 与**可见性/有序性**。临界区必须满足**互斥、前进、有限等待**三条件。信号量以 `P/V` 原子操作提供同步；管程用语言级封装降低出错概率；死锁的四个必要条件（互斥、占有并等待、非抢占、循环等待）是分析一切死锁问题的通用框架。
+一旦多个执行流共享可写数据，就必须处理**竞态 (Race Condition)** 与**可见性/有序性**。临界区必须满足**互斥、前进、有限等待**三条件。信号量以 `P/V` 原子操作提供同步；管程用语言级封装降低出错概率；死锁的四个必要条件（互斥、占有并等待、非抢占、循环等待）是分析一切死锁问题的通用框架。完整推导见 **[同步与死锁](./synchronization)** 专页。
 
 </KnowledgeCard>
 
 <KnowledgeCard type="tip" title="维度 III：虚拟内存是「以空间换抽象」">
 
-虚拟内存让每个进程以为自己独占连续内存，其代价是**地址翻译**（TLB + 多级页表）与**缺页处理**。置换算法的目标是逼近 OPT（Belady 最优），实践中 **LRU 的近似（Clock）** 兼顾效果与实现成本。当驻留集小于工作集时，系统陷入**抖动 (Thrashing)**，CPU 利用率反而下降。
+虚拟内存让每个进程以为自己独占连续内存，其代价是**地址翻译**（TLB + 多级页表）与**缺页处理**。置换算法的目标是逼近 OPT（Belady 最优），实践中 **LRU 的近似（Clock）** 兼顾效果与实现成本。当驻留集小于工作集时，系统陷入**抖动 (Thrashing)**，CPU 利用率反而下降。完整推导见 **[内存管理](./memory-management)** 专页。
 
 </KnowledgeCard>
 
@@ -168,7 +183,7 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
 
 ### 一次缺页中断的处理流程
 
-```
+```text
 访问虚拟地址 → MMU 查页表 → 有效位为 0
    └─► 触发缺页中断 (Page Fault)
         └─► 内核：判断访问合法性（非法则 SIGSEGV）
@@ -204,7 +219,7 @@ cat /proc/meminfo     # 查看内存与页缓存、交换区状态
 4. **实验驱动**：用 `strace`、`/proc`、`perf` 观察真实系统的行为并验证理论。
 
 <div class="solknow-center">
-  <a class="VPButton big brand" href="./file-systems">开始学习</a>
+  <a class="VPButton big brand" href="./processes-threads">开始学习</a>
 </div>
 
 ---

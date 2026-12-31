@@ -1,326 +1,228 @@
 ---
 title: 计算机组成原理 (Computer Organization)
-description: 从冯诺依曼体系、数据表示、组合/时序逻辑到流水线、存储层次与性能量化的系统化教材
+description: 从布尔逻辑、数据表示、流水线与存储层次到性能量化的系统化导览
 ---
 
-# 计算机组成原理：从布尔逻辑到流水线体系
+# 计算机组成原理：从布尔逻辑到存储层次
 
-> **教材化导言**：计算机组成原理研究「数字电路如何被组织成一台能执行程序的机器」。它以**布尔代数**为逻辑基础，以**冯诺依曼存储程序**为架构基座，向上承接操作系统与编译器，向下扎根于晶体管与门电路。学习本主题的目标是：能够把任意一段程序还原为**取指—译码—执行—访存—写回**的时钟级事件，并用 CPI、AMAT、命中率等**量化指标**解释其性能。
+> **教材化导言**：计算机组成原理研究「数字电路如何被组织成一台能执行程序的机器」。它以**布尔代数**为逻辑基础，以**冯诺依曼存储程序**为架构基座，向上承接操作系统与编译器，向下扎根于晶体管与门电路。本模块的学习目标是：把任意一段程序还原为**取指—译码—执行—访存—写回**的时钟级事件，并用 CPI、AMAT、加速比等**量化指标**解释其性能。前置知识：C 语言与二进制基础；建议按「数据表示 → 指令集与流水线 → 存储层次」的顺序学习。
 
-<KnowledgeCard type="info" title="核心定义（冯诺依曼体系与不变量）">
+<KnowledgeCard type="info" title="体系化标准">
 
-**冯诺依曼体系结构 (von Neumann Architecture)** 的五要素：运算器、控制器、存储器、输入设备、输出设备。其革命性思想是 **存储程序 (Stored-Program)**：指令与数据一样，以二进制形式存放在同一可随机访问的存储器中，由 **程序计数器 (PC)** 顺序驱动取指。
-
-由该定义直接导出三条不变量：
-
-1. **指令与数据同构**：二者共享地址空间，故「自修改代码」在原理上可行（现代系统通过写保护加以限制）。
-2. **串行取指**：任一时刻只有一个 PC，天然串行；流水线本质上是对该串行模型的「重叠加速」。
-3. **存储是瓶颈**：CPU 与存储器速度差距（Memory Wall）是层次化存储与 Cache 存在的根本原因。
+本模块以 **Hennessy & Patterson**《计算机组成与设计：硬件/软件接口》《计算机体系结构：量化研究方法》与 **MIT 6.004** 为参照，坚持「**先建立契约，再讨论实现，最后落到量化公式**」的三段式：ISA 是软硬件契约，微架构是契约的实现，CPI / AMAT / 加速比是把实现折算成时间的度量。三个专题页分别承载：位模式的代数（[数据表示与运算](/docs/cs/organization/data-representation)）、指令的执行时序（[指令集与流水线](/docs/cs/organization/isa-and-pipeline)）、数据搬运的层次（[存储层次与 Cache](/docs/cs/organization/memory-hierarchy)）。
 
 </KnowledgeCard>
 
 ---
 
-## 1. 定义与形式化推导 (Foundations)
+## 核心维度 (Core Dimensions)
 
-### 1.1 数据表示：补码定理
+<div class="solknow-grid">
+  <div class="solknow-col">
+    <h3><Binary class="solknow-icon" /> 维度 I：数据表示与运算</h3>
+    <p>硬件只存位，语义由解释赋予。理解补码、浮点与编码规则，才能解释溢出、精度与跨平台缺陷。</p>
+    <ul>
+      <li><a href="./data-representation">数据表示与运算 (Data Representation)</a></li>
+      <li>补码定理、CF 与 OF 的分离、移位与 Booth 乘法</li>
+      <li>IEEE 754 布局、舍入与 ULP、字节序与 UTF-8</li>
+      <li>位运算技巧：<code>n &amp; (n - 1)</code> 与 lowbit</li>
+    </ul>
+  </div>
+  <div class="solknow-col">
+    <h3><Workflow class="solknow-icon" /> 维度 II：指令集与流水线</h3>
+    <p>ISA 是软件可见的机器模型，流水线是在其上把串行执行改造成重叠执行的第一层工程手段。</p>
+    <ul>
+      <li><a href="./isa-and-pipeline">指令集与流水线 (ISA &amp; Pipeline)</a></li>
+      <li>寻址方式、RISC vs CISC、x86-64 语法与调用约定</li>
+      <li>五级流水线、三类冒险、转发与分支预测、超标量</li>
+      <li>流水线模拟器：统计冒险造成的停顿周期</li>
+    </ul>
+  </div>
+</div>
 
-计算机用固定位宽 $n$ 的二进制位模式表示整数。**无符号数** 的值域为 $[0, 2^n-1]$；**补码 (Two's Complement)** 的值域为 $[-2^{n-1}, 2^{n-1}-1]$。
+<div class="solknow-grid">
+  <div class="solknow-col">
+    <h3><Database class="solknow-icon" /> 维度 III：存储层次与 Cache</h3>
+    <p>用有限的容量去赌局部性成立，并让赌错的代价尽量小——这是存储系统的全部设计问题。</p>
+    <ul>
+      <li><a href="./memory-hierarchy">存储层次与 Cache (Memory Hierarchy)</a></li>
+      <li>地址划分、三种映射、LRU 与写策略、3C 缺失</li>
+      <li>AMAT 递推、TLB 与 VIPT、包含性与伪共享</li>
+      <li>组相联 Cache 模拟器：命中率与矩阵分块对比</li>
+    </ul>
+  </div>
+  <div class="solknow-col">
+    <h3><Activity class="solknow-icon" /> 维度 IV：性能量化与 Amdahl 定律</h3>
+    <p>把「快」翻译成可核算的公式：时间恒等式、CPI 分解、Amdahl 上界与木桶短板。</p>
+    <ul>
+      <li>时间恒等式与 CPI 的停顿分解</li>
+      <li>Amdahl 定律与加速比上限</li>
+      <li>贯穿三个专题页的量化练习</li>
+    </ul>
+  </div>
+</div>
 
-**定义**：对于位向量 $\mathbf{x}=(x_{n-1}\dots x_0)$，其补码值为
-$$B2T(\mathbf{x}) = -x_{n-1}\cdot 2^{n-1} + \sum_{i=0}^{n-2} x_i \cdot 2^i$$
+<KnowledgeCard type="tip" title="推荐学习顺序 (Learning Path)">
 
-**定理（补码加法闭合性）**：设 $x,y \in [-2^{n-1}, 2^{n-1}-1]$，则 $x+y$ 的补码逐位相加（丢弃最高进位）所得位模式，等价于 $(x+y) \bmod 2^n$ 的补码解释。
+按「位模式 → 指令 → 时序 → 存储 → 量化」的顺序推进，三篇专题页依次为：
 
-**证明要点**：记 $U2T(\mathbf{x}) = \sum_{i=0}^{n-1} x_i 2^i$。则有恒等式
-$$B2T(\mathbf{x}) = U2T(\mathbf{x}) - x_{n-1}\cdot 2^{n}$$
-逐位相加得到 $U2T(\mathbf{x})+U2T(\mathbf{y}) \equiv U2T(\mathbf{x+y}) \pmod{2^n}$，再对结果取补码解释，符号位贡献的 $-2^n$ 项与丢弃的进位相互抵消，故加法的**位级行为与符号无关**。$\blacksquare$
+<ol>
+  <li><a href="./data-representation">数据表示与运算 (Data Representation)</a>：补码、IEEE 754、字节序与位运算，建立「解释先于数值」的直觉</li>
+  <li><a href="./isa-and-pipeline">指令集与流水线 (ISA &amp; Pipeline)</a>：指令契约、寻址与五级流水线，学会用时间-空间图数气泡</li>
+  <li><a href="./memory-hierarchy">存储层次与 Cache (Memory Hierarchy)</a>：局部性、映射与 AMAT，把遍历顺序变成命中率</li>
+</ol>
 
-> **工程推论**：Overflow（溢出）只在「同号相加得异号」时发生，可用 $x_{n-1}=y_{n-1}$ 且 $s_{n-1}\ne x_{n-1}$ 检测，无需额外硬件。
+</KnowledgeCard>
 
-### 1.2 浮点表示：IEEE 754
+---
 
-单精度 (float32) 布局为 `[1 | 8 | 23]`（符号 / 阶码 / 尾数），其值为
-$$(-1)^s \times (1.m)_{2} \times 2^{E-127}$$
+## 冯诺依曼体系与三条不变量 (von Neumann)
 
-- **规格化数**：阶码 $1\le E \le 254$，隐含前导 1，提供约 $2^{-126}$ 到 $2^{127}$ 的范围与约 7 位十进制精度。
-- **非规格化数**：$E=0$，隐含前导 0，用于平滑逼近 0（Gradual Underflow）。
-- **特殊值**：$E=255$ 且尾数为 0 表示 $\pm\infty$，尾数非 0 表示 **NaN**。
-- **舍入**：默认「就近舍入、偶数优先 (Round to Nearest, Ties to Even)」，保证 $0.1+0.2 \ne 0.3$ 的经典现象。
+<KnowledgeCard type="info" title="存储程序与由此导出的不变量">
 
-### 1.3 字节序 (Endianness)
+**冯诺依曼体系结构 (von Neumann Architecture)** 的五要素：运算器、控制器、存储器、输入设备、输出设备。其革命性思想是 **存储程序 (Stored-Program)**：指令与数据一样以二进制形式存放在同一可随机访问的存储器中，由**程序计数器 (PC)** 顺序驱动取指。
 
-多字节数据在内存中的排列：**大端 (Big-Endian)** 高位字节在低地址（网络字节序）；**小端 (Little-Endian)** 低位字节在低地址（x86/ARM 默认）。
+由该定义直接导出三条不变量：
 
-```c
-#include <stdio.h>
-int main(void) {
-    unsigned int x = 0x01020304;
-    unsigned char *p = (unsigned char *)&x;
-    // 小端：p[0]=0x04, p[1]=0x03, p[2]=0x02, p[3]=0x01
-    printf("%02x %02x %02x %02x\n", p[0], p[1], p[2], p[3]);
-    return 0;
-}
+1. **指令与数据同构**：二者共享地址空间，故「自修改代码」在原理上可行（现代系统通过写保护予以限制，见 [存储层次与 Cache](/docs/cs/organization/memory-hierarchy) 中的 I/D 分离）。
+2. **串行取指**：任一时刻只有一个 PC，天然串行；**流水线**本质上是对该串行模型的「重叠加速」（见 [指令集与流水线](/docs/cs/organization/isa-and-pipeline)）。
+3. **存储是瓶颈**：CPU 与存储器速度差距（Memory Wall）是层次化存储与 Cache 存在的根本原因。
+
+</KnowledgeCard>
+
+**组合与时序逻辑是上述体系的物理底座**：全加器 $S = A\oplus B\oplus C_{in}$、$C_{out} = AB + C_{in}(A\oplus B)$ 串成行波进位加法器，超前进位把进位延迟从 $O(n)$ 降到 $O(\log n)$；D 触发器 $Q_{t+1}=D_t$ 组成寄存器与寄存器堆，成为流水线数据通路的存储部件。
+
+| 逻辑类型 | 输出取决于 | 代表部件 | 在本模块中的位置 |
+|----------|------------|----------|------------------|
+| 组合逻辑 | 当前输入 | 加法器、多路选择器、ALU、比较器 | 数据通路的「运算」部分 |
+| 时序逻辑 | 当前输入 + 历史状态 | D 触发器、寄存器堆、Cache 阵列 | 数据通路的「存储」部分 |
+
+**时钟周期的由来**：一条组合路径上最长延迟（关键路径）决定最小时钟周期 $T_{clk} \ge t_{cq} + t_{comb} + t_{setup}$，因此**流水线就是用流水线寄存器把长组合路径切成若干短段**，从而缩短 $T_{clk}$ 并提高 $f$。
+
+---
+
+## 量化指标体系 (Metrics)
+
+| 指标 | 公式 | 回答的问题 | 主要归属 |
+|------|------|------------|----------|
+| CPU 时间 | $T_{CPU} = \dfrac{N\times CPI}{f}$ | 程序究竟跑多久 | 编译器 / 微架构 / 电路 |
+| CPI | $CPI = 1 + s$（$s$ 为每条指令平均停顿） | 流水线有多「顺」 | 指令集与流水线 |
+| 命中率 / 缺失率 | $h = 1 - m$ | 层次结构赌对了多少 | 存储层次与 Cache |
+| AMAT | $AMAT = T_{hit} + m\times P_{miss}$ | 一次访存平均花几个周期 | 存储层次与 Cache |
+| 加速比 / 效率 | $S = \dfrac{T_{old}}{T_{new}}$，$E = S/k$ | 并行/流水化收益几何 | 流水线、多核 |
+| Amdahl 上界 | $S_{overall} = \dfrac{1}{(1-f) + f/s}$ | 天花板在哪里 | 全局 |
+
+**Amdahl 定律的工程含义**：设可加速部分占比 $f$、该部分加速比 $s$，则
+
+$$S_{overall} = \frac{1}{(1-f) + f/s} \xrightarrow{s\to\infty} \frac{1}{1-f}$$
+
+当 $s\to\infty$ 时加速比仍被 $1/(1-f)$ 锁死——这正是「打平长尾比极致优化热点更关键」的数学化表达，也是流水线加深、向量化、多核并行共同面对的上限。
+
+**CPI 的停顿分解**：$CPI = 1 + s_{data} + s_{control} + s_{struct}$，其中 $s_{data}$ 来自 load-use 与多周期运算，$s_{control}=\text{失败率}\times\text{惩罚}$，$s_{struct}$ 来自资源争用。任何微架构优化都只能改变这三项或频率 $f$，而 $N$ 由编译器与 ISA 决定。
+
+---
+
+## 各维度深度导读 (Dimension Deep Dive)
+
+<KnowledgeCard type="success" title="维度 I：位模式的语义是「解释」而非「数值」">
+
+补码把加减法统一为模 $2^n$ 加法，使一个加法器即可服务有符号与无符号两种解释，代价是必须用 $CF = C_{out}$ 与 $OF = C_{in}\oplus C_{out}$ 分别报告两种溢出。浮点是离散的二进制有理数集合：有 $\pm0$、$\pm\infty$、NaN，不满足结合律，比较需要容差。完整推导见 **[数据表示与运算](/docs/cs/organization/data-representation)** 专页。
+
+</KnowledgeCard>
+
+<KnowledgeCard type="warning" title="维度 II：ISA 是契约，流水线是实现">
+
+同一个程序在 RISC 与 CISC、在 5 级与 20 级流水线上产生相同的体系结构状态，但 CPI 与频率完全不同。流水线的代价是三类冒险：结构冒险靠分离 I/D Cache 与多端口寄存器堆解决；数据冒险靠转发与停顿解决；控制冒险靠分支预测与投机执行解决。流水线深度为 $k$ 时加速比上界为 $S \le k$，且被 $s>0$ 的停顿项持续侵蚀。完整推导见 **[指令集与流水线](/docs/cs/organization/isa-and-pipeline)** 专页。
+
+</KnowledgeCard>
+
+<KnowledgeCard type="tip" title="维度 III：局部性是一笔可量化的赌注">
+
+Cache 用容量换时间，赌的是时间局部性与空间局部性同时成立。一次访存的平均代价 $AMAT = T_{hit} + m\times P_{miss}$ 把「命中时间」与「缺失代价」分开计价：前者作用在全部访问上，后者只作用在少数访问上。矩阵遍历顺序的微小改变即可让命中率从 93.75% 掉到 0%，而循环分块能把它救回来。完整推导见 **[存储层次与 Cache](/docs/cs/organization/memory-hierarchy)** 专页。
+
+</KnowledgeCard>
+
+---
+
+## 知识架构总览 (Architecture Map)
+
+| 主题 | 核心问题 | 关键机制 / 公式 | 专题页 |
+|------|----------|-----------------|--------|
+| 数据表示与运算 | 位模式如何解释数值？溢出与误差如何量化？ | 补码 $[-x]_{\text{补}} = 2^n - x$，$OF = C_{in}\oplus C_{out}$，机器精度 $\varepsilon_{mach}=2^{-(p-1)}$ | [数据表示与运算](/docs/cs/organization/data-representation) |
+| 指令集与流水线 | 指令如何被编码、寻址与重叠执行？ | $CPI = 1 + s$，$T=(N+k-1+Ns)/f$，分支惩罚 = 失败率 × 惩罚 | [指令集与流水线](/docs/cs/organization/isa-and-pipeline) |
+| 存储层次与 Cache | 局部性如何变成命中率与更低的 AMAT？ | $S = C/(B\cdot W)$，$AMAT = T_{hit} + m P_{miss}$，多级递推 | [存储层次与 Cache](/docs/cs/organization/memory-hierarchy) |
+| 虚拟内存衔接 | 地址翻译如何与 Cache 协同？ | TLB、四级页表遍历、VIPT 的索引位约束 | 见存储层次专题 §2.4 |
+| 组合与时序逻辑 | 加法器与寄存器如何搭建数据通路？ | 全加器、超前进位、D 触发器 | 本导览概览 |
+| 总线、中断与 DMA | 外设与内存如何高效交换数据？ | 中断向量、DMA 控制器、总线分层 | 延伸至 [操作系统原理](/docs/cs/os/index) 专题 |
+
+---
+
+## 学习范式 (Pedagogy)
+
+1. **契约优先**：先分清「这是 ISA 规定的」还是「这是某个微架构的选择」。区分二者，才不会把工艺进步误当成体系结构原理。
+2. **画时间-空间图**：任何流水线与 Cache 问题，先在纸上把每条指令的 IF/ID/EX/MEM/WB 排成一列，再数气泡——它比背结论可靠得多。
+3. **量化到底**：每个结论都要能落到一个数上：CPI 是 $1.4$ 而不是「有点慢」；AMAT 是 $6.1$ 周期而不是「差不多」。
+4. **实验闭环**：用 `gcc -S`、`objdump -d` 看编译器生成的指令；用 `perf stat` 读取真实的 CPI、Cache 缺失率与分支预测失败率；自己写 Cache / 流水线模拟器做对照。
+5. **反向推导**：给定性能数字反推哪一层出了问题（高 CPI + 高分支失败率 → 预测器；高 AMAT + 高 LLC 缺失率 → 容量或遍历顺序）。
+
+---
+
+## 实验与观察工具箱 (Observability)
+
+```bash
+gcc -S -O2 demo.c           # 查看编译器生成的汇编（AT&T 语法）
+gcc -S -O2 -masm=intel demo.c  # 切换 Intel 语法便于对照
+objdump -d ./a.out | less   # 反汇编可执行文件，核对指令编码
+gcc -O2 -Wall -Wextra -Wsign-compare -Wconversion demo.c   # 捕获隐式转换陷阱
+perf stat -e cycles,instructions,cache-misses,branch-misses ./a.out
+perf c2c record ./a.out     # 检测多线程下的伪共享与缓存行争用
+lscpu | grep -i cache       # 查看本机各级 Cache 的容量与相联度
 ```
 
-### 1.4 布尔代数与组合逻辑
-
-布尔代数 $(\{0,1\}, +, \cdot, \bar{\phantom{x}})$ 满足交换、结合、分配与互补律。**德摩根定律** 是化简逻辑的门面：
-$$\overline{A \cdot B} = \bar{A} + \bar{B}, \qquad \overline{A + B} = \bar{A}\cdot\bar{B}$$
-
-**全加器 (Full Adder)** 是算术单元的基本构件，其和与进位为
-$$S = A \oplus B \oplus C_{in}, \qquad C_{out} = AB + C_{in}(A \oplus B)$$
-
-将 $n$ 个全加器串联即得 **行波进位加法器**，其进位延迟为 $O(n)$；**超前进位 (Carry-Lookahead)** 通过展开进位递推把延迟降到 $O(\log n)$，这是 ALU 高频率工作的关键。
-
-### 1.5 时序逻辑与寄存器
-
-组合逻辑的输出仅由当前输入决定；**时序逻辑** 引入状态与时钟。**D 触发器** 在时钟上升沿锁存输入：
-$$Q_{t+1} = D_t$$
-由 $n$ 个触发器并联即得 $n$ 位 **寄存器**，级联即得 **寄存器堆 (Register File)**，后者是流水线数据通路的核心存储部件。
+> **实践提示**：`perf stat` 给出的 `instructions` / `cycles` 之比就是实测 IPC，与理论 $IPC = 1/CPI$ 对照即可验证你的停顿模型是否高估或低估了真实开销。
 
 ---
 
-## 2. 机制、量化分析与复杂度 (Mechanisms & Metrics)
+## 常见认知误区 (Common Pitfalls)
 
-### 2.1 指令集架构：RISC vs CISC
-
-| 维度 | RISC（ARM/RISC-V） | CISC（x86） |
-|------|--------------------|-------------|
-| 指令长度 | 定长、规整 | 变长、复杂 |
-| 寻址模式 | 少而正交 | 多而强大 |
-| 访存模型 | Load/Store 分离 | 运算可直接访存 |
-| 指令条数 | 多（编译器负担） | 少（硬件微码负担） |
-| 实现哲学 | 硬件简单、利于流水线 | 向后兼容、利于代码密度 |
-
-现代 x86 内部会将 CISC 指令**解码为 RISC 风格的微操作 (μop)**，两种哲学在实践中走向融合。
-
-### 2.2 流水线与冒险
-
-经典五级流水线：`IF → ID → EX → MEM → WB`。理想情况下每周期完成一条指令。三类 **冒险 (Hazard)** 破坏该理想：
-
-- **结构冒险**：硬件资源冲突（如同一条存储器总线）。
-- **数据冒险**：后一条指令需要前一条尚未写回的结果。**转发 (Forwarding)** 可将 EX/MEM 结果旁路给下一条指令，消除大部分停顿；无法消除者插入 **气泡 (Bubble)**。
-- **控制冒险**：分支跳转导致取指不确定。解决手段：**分支预测**（静态/动态，如两级自适应、TAGE）、延迟槽、投机执行配合 **重排序缓冲 (ROB)**。
-
-### 2.3 存储层次与局部性
-
-层次结构：`寄存器 → L1 → L2 → L3 → 主存 → SSD/磁盘`。每层以更小容量、更高速度、更高单位成本换取对上层访问的服务能力，其有效性由 **时间局部性** 与 **空间局部性** 支撑。
-
-**平均访存时间 (AMAT)**：
-$$AMAT = T_{hit} + MissRate \times T_{miss}$$
-
-**Cache 映射方式**：
-
-- **直接映射**：地址 → 唯一行，冲突率高，硬件最简单。
-- **全相联**：任意块可入任意行，冲突最少，比较器开销 $O(N)$。
-- **组相联**：折中，$n$ 路组相联只需 $n$ 个并行比较器。
-
-**组相联地址划分**（按地址低位到高位）：`Tag | Index | Offset`。
-
-### 2.4 虚拟内存与 TLB
-
-分页机制下，虚拟地址经 **页表** 映射为物理地址。多级页表以时间换空间；**TLB** 缓存最近的页表项，命中时无需访问内存中的页表。一次「页表命中但 TLB 缺失」会引入 **页表遍历 (Page Walk)** 开销，故 TLB 与 Cache 共同决定实际访存延迟。
-
-### 2.5 总线、中断与 DMA
-
-- **中断**：外设以信号打断 CPU，CPU 保存现场后跳转中断服务例程。分为可屏蔽/不可屏蔽、向量中断。
-- **DMA**：由 DMA 控制器直接在设备与内存间搬运数据，CPU 只在传输完成时被通知，适合大块 I/O。
-- **总线**：地址、数据、控制三类信号共享物理通道，通常按层次组织（系统总线 / 存储总线 / I/O 总线）。
-
-### 2.6 性能量化：CPI 与 Amdahl 定律
-
-$$T_{CPU} = \frac{\text{指令数} \times CPI}{\text{时钟频率}}$$
-
-流水线可能因停顿使实际 $CPI > 1$。多核并行带来的加速受 **Amdahl 定律** 约束：
-$$S_{overall} = \frac{1}{(1-f) + f/s}$$
-其中 $f$ 为可加速部分占比，$s$ 为该部分加速比。当 $s\to\infty$ 时 $S_{overall}\to 1/(1-f)$——这才是「木桶短板」的数学化表达。
+| 误区 | 真相 |
+|------|------|
+| 「CPU 是按 C 语句顺序执行的」 | 编译器与乱序硬件会重排无关操作；只有数据依赖与可见性约束被保留 |
+| 「流水线越深越快」 | 分支惩罚随深度线性增长，CPI 恶化可能吃掉频率收益（见 [指令集与流水线](/docs/cs/organization/isa-and-pipeline) 例题 2） |
+| 「Cache 越大越快」 | 命中率上升但命中时间也上升，AMAT 未必改善；层的数量与缺失代价更关键 |
+| 「数组按什么顺序遍历都一样」 | 行列遍历的命中率可从 93.75% 掉到 0%（见 [存储层次与 Cache](/docs/cs/organization/memory-hierarchy) §2.5） |
+| 「浮点数就是近似的小数」 | 它是离散的二进制有理数集合：不满足结合律、有 ±0/±Inf/NaN、比较需容差 |
+| 「提高相联度可以消除所有缺失」 | 它只缓解冲突缺失；容量缺失必须靠分块或减少工作集 |
 
 ---
 
-## 3. 代码实现或模拟 (Simulation)
+## 自测清单 (Self-Check)
 
-下面用 C++ 模拟一个 **组相联 Cache**，统计给定访问序列的命中率与 AMAT，验证理论推导。
-
-```cpp
-#include <iostream>
-#include <vector>
-#include <list>
-#include <unordered_map>
-#include <iomanip>
-
-// 组相联 Cache 模拟：Sets 组，Ways 路，块大小 BlockSize 字节
-class SetAssociativeCache {
-public:
-    SetAssociativeCache(size_t sets, size_t ways, size_t blockSize)
-        : sets_(sets), ways_(ways), blockSize_(blockSize),
-          setsData_(sets), hits_(0), misses_(0) {}
-
-    void access(uint64_t addr) {
-        uint64_t block  = addr / blockSize_;      // 块号
-        size_t   setIdx = block % sets_;          // 索引
-        uint64_t tag    = block / sets_;          // 标记
-
-        auto &way = setsData_[setIdx];
-        for (auto it = way.begin(); it != way.end(); ++it) {
-            if (*it == tag) {                     // 命中：LRU 提到队首
-                way.erase(it);
-                way.push_front(tag);
-                ++hits_;
-                return;
-            }
-        }
-        // 缺失：若无空位则淘汰队尾（LRU）
-        ++misses_;
-        if (way.size() == ways_) way.pop_back();
-        way.push_front(tag);
-    }
-
-    double hitRate() const {
-        return (hits_ + misses_) ? double(hits_) / (hits_ + misses_) : 0.0;
-    }
-    // AMAT = Thit + MissRate * Tmiss（此处以周期为单位）
-    double amat(double hitCycles, double missCycles) const {
-        return hitCycles + (1.0 - hitRate()) * missCycles;
-    }
-
-private:
-    size_t sets_, ways_, blockSize_;
-    std::vector<std::list<uint64_t>> setsData_; // 每组一个 LRU 链表
-    uint64_t hits_, misses_;
-};
-
-int main() {
-    const size_t SETS = 64, WAYS = 4, BLOCK = 64;
-    SetAssociativeCache cache(SETS, WAYS, BLOCK);
-
-    // 顺序访问：空间局部性极好
-    for (uint64_t a = 0; a < BLOCK * 64; a += 4) cache.access(a);
-    std::cout << "Sequential hit rate = "
-              << std::fixed << std::setprecision(3) << cache.hitRate() << "\n";
-
-    // 跨步访问：步长恰为组数 * 块大小，制造同组冲突
-    SetAssociativeCache conflict(SETS, WAYS, BLOCK);
-    for (uint64_t i = 0; i < 1000; ++i)
-        conflict.access((i % (WAYS + 2)) * SETS * BLOCK);
-    std::cout << "Strided  hit rate = " << conflict.hitRate() << "\n";
-    std::cout << "AMAT (1 hit cycle, 50 miss cycles) = "
-              << cache.amat(1.0, 50.0) << "\n";
-    return 0;
-}
-```
-
-> **观察**：改变 `WAYS` 或访问步长，可复现「增加相联度能显著降低冲突缺失，但对容量缺失无效」的经典结论。
+- [ ] 为什么补码加法可以「无视符号」？$OF = C_{in}\oplus C_{out}$ 是如何推导出来的？
+- [ ] IEEE 754 单精度的偏置为什么是 127？非规格化数解决了什么问题？
+- [ ] 给定一个 32 位位模式，能否手工还原它的符号位、阶码、尾数与十进制值？
+- [ ] 为什么 `0.1 + 0.2 == 0.3` 为假？浮点比较应怎么写？
+- [ ] `n & (n - 1)` 与 `n & -n` 各自取出了什么信息？为什么？
+- [ ] 五级流水线中 load-use 为什么恰好停顿 1 个周期（在完整转发的假设下）？
+- [ ] 给定指令序列，能否标出 RAW 冒险并插入最少的 `nop`？
+- [ ] 32 KB、8 路、64 B 行、32 位地址的 Cache，三段位宽各是多少位？
+- [ ] 给定多级 Cache 参数，能否递推算出 AMAT 并解释优化方向？
+- [ ] 为什么矩阵乘法分块能显著提高命中率？分块大小受什么约束？
 
 ---
 
-## 4. 教材化例题与解析 (Worked Examples)
-
-### 例题 1：Cache 地址划分与命中率
-
-**题目**：某 32 位机器，Cache 容量 32 KB，块大小 64 B，采用 4 路组相联。求组数、Index 位宽与 Tag 位宽；若程序顺序遍历一个 64 KB 数组（每元素 4 字节，访问步长 4），估计命中率。
-
-<details>
-<summary>Check Solution</summary>
-
-**解析**：
-
-- 块数 $= 32\,\text{KB} / 64\,\text{B} = 512$；组数 $= 512 / 4 = 128$。
-- Index 位宽 $= \log_2 128 = 7$ 位；Offset 位宽 $= \log_2 64 = 6$ 位。
-- Tag 位宽 $= 32 - 7 - 6 = 19$ 位。
-
-顺序遍历时，每加载一个块（64 B = 16 个元素），随后的 15 次访问全部命中：
-
-$$\text{命中率} = \frac{15}{16} = 93.75\%$$
-
-</details>
-
-### 例题 2：Amdahl 定律与流水线加速
-
-**题目**：某程序中 60% 的指令可以并行（$f=0.6$）。分别计算这部分加速比 $s=4$ 与 $s\to\infty$ 时的整体加速比。
-
-<details>
-<summary>Check Solution</summary>
-
-**解析**：
-
-$$S_{s=4} = \frac{1}{0.4 + 0.6/4} = \frac{1}{0.55} \approx 1.82$$
-
-$$S_{s\to\infty} = \frac{1}{0.4} = 2.5$$
-
-**结论**：无论并行部分优化得多好，整体加速都不可能超过 2.5 倍，瓶颈在剩下的 40%。这也解释了为何「打平长尾」比「极致优化热点」更关键。
-
-</details>
-
-### 例题 3：补码溢出判定
-
-**题目**：在 8 位补码下计算 $-128 + (-1)$，说明结果的位模式与溢出情况。
-
-<details>
-<summary>Check Solution</summary>
-
-**解析**：
-
-- $-128$ 的补码：`1000 0000`；$-1$ 的补码：`1111 1111`。
-- 逐位相加：`1000 0000 + 1111 1111 = 1 0111 1111`，丢弃进位得 `0111 1111`，即 $+127$。
-- 两个负数相加却得到正数，说明发生 **溢出**，按 8 位补码该运算结果无意义（真实值为 $-129$，超出表示范围）。
-
-</details>
+<div class="solknow-center">
+  <a class="VPButton big brand" href="./data-representation">开始学习</a>
+</div>
 
 ---
 
-## 5. 练习库 (Exercises)
+## 推荐教材 (References)
 
-### 练习 1：浮点精度估算
-
-**题目**：解释为什么 `0.1 + 0.2 == 0.3` 在 IEEE 754 双精度下为 `false`，并用误差分析给出两者差值的量级。
-
-<details>
-<summary>Check Solution</summary>
-
-**解析**：
-
-- $0.1$ 与 $0.2$ 的二进制表示均为无限循环小数，存为双精度时各自引入不超过半个 ULP 的舍入误差。
-- 双精度（53 位尾数）的机器 epsilon 约为 $2^{-52}\approx 2.22\times10^{-16}$。
-- 二者相加后的舍入结果与 $0.3$ 的舍入结果相差约 $5.55\times10^{-17}$，落在精度极限内但非零，故恒等比较失败。
-- **工程建议**：货币计算使用整数或定点数；浮点比较使用容差 `fabs(a-b) < eps`。
-
-</details>
-
-### 练习 2：存储层次量化
-
-**题目**：L1 命中时间 1 周期，LLC 命中时间 12 周期，主存访问 200 周期。若 L1 缺失率为 5%，且缺失中有 20% 需访问主存，其余在 LLC 命中。求该层次的 AMAT。
-
-<details>
-<summary>Check Solution</summary>
-
-**解析**：
-
-按分层模型逐级计算缺失代价：
-
-$$T_{miss,L1} = 12 + 0.2\times(200-12) = 12 + 37.6 = 49.6$$
-
-$$AMAT = 1 + 0.05 \times 49.6 = 1 + 2.48 = 3.48\ \text{周期}$$
-
-**结论**：即便 L1 命中率高达 95%，平均访存时间仍是命中时间的 3.5 倍，说明 **缺失代价** 与 **缺失率** 同等重要。
-
-</details>
-
-### 练习 3：流水线停顿估算
-
-**题目**：某五级流水线中，30% 的指令是分支指令，分支预测准确率 90%，预测失败的惩罚为 3 个周期。忽略其他停顿，求该流水线的平均 CPI。
-
-<details>
-<summary>Check Solution</summary>
-
-**解析**：
-
-每条指令的平均停顿来自分支预测失败：
-
-$$\text{分支比例} \times \text{失败率} \times \text{惩罚} = 0.30 \times 0.10 \times 3 = 0.09$$
-
-故平均 $CPI = 1 + 0.09 = 1.09$。
-
-**延伸**：若把预测准确率提升到 98%，则停顿降至 $0.30\times0.02\times3 = 0.018$，CPI 降至约 1.018——这解释了现代 CPU 为何在分支预测器上投入巨大晶体管预算。
-
-</details>
+| 方向 | 经典教材 / 课程 |
+|------|-----------------|
+| 综合入门 | Hennessy & Patterson《计算机组成与设计：硬件/软件接口》 |
+| 量化进阶 | Hennessy & Patterson《计算机体系结构：量化研究方法》 |
+| 底层视角 | 《深入理解计算机系统》(CS:APP) |
+| 开放课程 | MIT 6.004 (Computation Structures)、CS:APP 配套实验 (Data Lab / Cache Lab) |
+| 参考手册 | Intel SDM、AMD64 ABI (System V) 文档 |

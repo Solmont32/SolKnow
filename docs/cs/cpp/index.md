@@ -55,6 +55,7 @@ description: 从面向对象、泛型编程到异常安全、内存模型与并�
     <ul>
       <li><a href="./stl-basics">STL 容器与算法详解</a></li>
       <li><a href="./memory-model">C++ 内存模型与并发</a></li>
+      <li><a href="./build-and-toolchain">编译、链接与工具链</a></li>
     </ul>
   </div>
   <div class="solknow-col">

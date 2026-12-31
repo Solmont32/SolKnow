@@ -30,6 +30,7 @@ description: 从 CPython 对象模型、内建容器到函数式封装、协议�
     <p>把函数视为一等公民，掌握作用域 LEGB、闭包、装饰器与生成器，并工程化组织模块与依赖。</p>
     <ul>
       <li><a href="./functions-modules">函数与模块化 (Functions &amp; Modules)</a></li>
+      <li><a href="./stdlib-and-engineering">标准库与工程化</a></li>
     </ul>
   </div>
 </div>

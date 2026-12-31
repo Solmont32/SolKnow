@@ -1119,6 +1119,18 @@ const cs: SidebarItem[] = [
           {
             "text": "Linux 文件系统 (FHS)",
             "link": "/docs/cs/linux/file-system"
+          },
+          {
+            "text": "进程与作业控制 (Process & Job Control)",
+            "link": "/docs/cs/linux/process-management"
+          },
+          {
+            "text": "网络工具与远程登录 (Network Tools & SSH)",
+            "link": "/docs/cs/linux/network-tools"
+          },
+          {
+            "text": "Shell 脚本编程 (Shell Scripting)",
+            "link": "/docs/cs/linux/shell-scripting"
           }
         ]
       },
@@ -1189,6 +1201,10 @@ const cs: SidebarItem[] = [
           {
             "text": "C++内存模型与并发 (Memory Model & Concurrency)",
             "link": "/docs/cs/cpp/memory-model"
+          },
+          {
+            "text": "编译、链接与工具链 (Build & Toolchain)",
+            "link": "/docs/cs/cpp/build-and-toolchain"
           }
         ]
       },
@@ -1208,24 +1224,72 @@ const cs: SidebarItem[] = [
           {
             "text": "Python 进阶特性 (Advanced Features)",
             "link": "/docs/cs/python/advanced"
+          },
+          {
+            "text": "标准库与工程化 (Stdlib & Engineering)",
+            "link": "/docs/cs/python/stdlib-and-engineering"
           }
         ]
       },
       {
         "text": "数据结构与算法(理论)",
         "collapsed": true,
-        "link": "/docs/cs/ds/index"
+        "link": "/docs/cs/ds/index",
+        "items": [
+          {
+            "text": "线性结构 (Linear Structures)",
+            "link": "/docs/cs/ds/linear-structures"
+          },
+          {
+            "text": "树与平衡树 (Trees & Balanced Trees)",
+            "link": "/docs/cs/ds/trees"
+          },
+          {
+            "text": "哈希表 (Hash Tables)",
+            "link": "/docs/cs/ds/hash-tables"
+          }
+        ]
       },
       {
         "text": "计算机组成原理",
         "collapsed": true,
-        "link": "/docs/cs/organization/index"
+        "link": "/docs/cs/organization/index",
+        "items": [
+          {
+            "text": "数据表示与运算 (Data Representation)",
+            "link": "/docs/cs/organization/data-representation"
+          },
+          {
+            "text": "指令集与流水线 (ISA & Pipeline)",
+            "link": "/docs/cs/organization/isa-and-pipeline"
+          },
+          {
+            "text": "存储层次与 Cache (Memory Hierarchy)",
+            "link": "/docs/cs/organization/memory-hierarchy"
+          }
+        ]
       },
       {
         "text": "操作系统",
         "collapsed": true,
         "link": "/docs/cs/os/index",
         "items": [
+          {
+            "text": "进程与线程 (Processes & Threads)",
+            "link": "/docs/cs/os/processes-threads"
+          },
+          {
+            "text": "处理器调度 (CPU Scheduling)",
+            "link": "/docs/cs/os/cpu-scheduling"
+          },
+          {
+            "text": "同步与死锁 (Synchronization & Deadlock)",
+            "link": "/docs/cs/os/synchronization"
+          },
+          {
+            "text": "内存管理 (Memory Management)",
+            "link": "/docs/cs/os/memory-management"
+          },
           {
             "text": "文件系统原理 (File Systems)",
             "link": "/docs/cs/os/file-systems"
@@ -1238,8 +1302,20 @@ const cs: SidebarItem[] = [
         "link": "/docs/cs/network/index",
         "items": [
           {
+            "text": "数据链路层 (Data Link Layer)",
+            "link": "/docs/cs/network/data-link-layer"
+          },
+          {
+            "text": "网络层 (Network Layer)",
+            "link": "/docs/cs/network/network-layer"
+          },
+          {
             "text": "传输层 (Transport Layer)",
             "link": "/docs/cs/network/transport-layer"
+          },
+          {
+            "text": "应用层与 Socket 编程 (Application Layer & Socket)",
+            "link": "/docs/cs/network/application-layer"
           }
         ]
       },

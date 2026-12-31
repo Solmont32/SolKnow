@@ -77,9 +77,31 @@ Linux 的系统能力可分为四层，自底向上逐层建立：
     <h3><Workflow class="solknow-icon" /> 维度 IV：进程与并发原语</h3>
     <p>剖析 <code>fork</code>/<code>exec</code> 语义、进程状态机、信号传递与管道 IPC 机制。</p>
     <ul>
+      <li><a href="./process-management">进程与作业控制</a></li>
       <li>进程生命周期与僵尸进程</li>
       <li>信号与 <code>kill</code> 的语义</li>
       <li>匿名管道与命名管道 (FIFO)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="solknow-grid">
+  <div class="solknow-col">
+    <h3><Network class="solknow-icon" /> 维度 V：网络与远程连接</h3>
+    <p>以四元组与分层视角组织排障工具链，并掌握 SSH 认证、配置与端口转发。</p>
+    <ul>
+      <li><a href="./network-tools">网络工具与远程登录</a></li>
+      <li><code>ip</code> / <code>ss</code> / <code>tcpdump</code> 排障链</li>
+      <li>SSH 免密登录与 <code>-L</code>/<code>-R</code>/<code>-D</code> 隧道</li>
+    </ul>
+  </div>
+  <div class="solknow-col">
+    <h3><Terminal class="solknow-icon" /> 维度 VI：Shell 脚本编程</h3>
+    <p>从 POSIX 求值模型出发，写出健壮、幂等、可静态检查的自动化脚本。</p>
+    <ul>
+      <li><a href="./shell-scripting">Shell 脚本编程</a></li>
+      <li>引号、展开与 <code>set -euo pipefail</code></li>
+      <li><code>awk</code> / <code>sed</code> / <code>grep</code> 文本流水线</li>
     </ul>
   </div>
 </div>
@@ -94,8 +116,8 @@ Linux 的系统能力可分为四层，自底向上逐层建立：
 | :--- | :--- | :--- | :--- |
 | 文件导航 | `ls` `cd` `pwd` `find` | `getdents`/`stat` | [基础命令](./basic-commands) |
 | 文本处理 | `grep` `sed` `awk` | 流式过滤 | [基础命令](./basic-commands) |
-| 进程管理 | `ps` `top` `kill` `pgrep` | `/proc` 伪文件 | [基础命令](./basic-commands) |
-| 网络诊断 | `ip` `ss` `curl` `dig` | netlink / socket | [基础命令](./basic-commands) |
+| 进程管理 | `ps` `top` `kill` `pgrep` | `/proc` 伪文件 | [基础命令](./basic-commands)、<a href="./process-management">进程与作业控制</a> |
+| 网络诊断 | `ip` `ss` `curl` `dig` | netlink / socket | [基础命令](./basic-commands)、<a href="./network-tools">网络工具与远程登录</a> |
 | 权限控制 | `chmod` `chown` `umask` | `st_mode` 位掩码 | [权限管理](./permissions) |
 | 链接与挂载 | `ln` `mount` `df` | inode / VFS | [文件系统](./file-system) |
 
@@ -124,6 +146,19 @@ Linux 的系统能力可分为四层，自底向上逐层建立：
 | 入门 | 熟记文件/文本/进程/网络四类命令 | 2~3 天 | 能写日志统计流水线 |
 | 进阶 | 掌握 inode、权限位、umask 推导 | 3~5 天 | 能解释 `df`/`du` 差异 |
 | 高阶 | 理解 `fork`/信号/管道语义 | 5~7 天 | 能用 `strace` 定位问题 |
+
+### 课程地图 (Course Map)
+
+按依赖关系依次推进，后一页默认假设前一页已掌握：
+
+<ol>
+  <li><a href="./basic-commands">Linux 基础命令</a> —— 求值语义、四类命令与自动化流水线</li>
+  <li><a href="./permissions">Linux 权限管理</a> —— UGO 位掩码、umask 与特殊权限位</li>
+  <li><a href="./file-system">Linux 文件系统 (FHS)</a> —— inode 索引、软硬链接与挂载</li>
+  <li><a href="./process-management">进程与作业控制</a> —— fork/exec、进程状态机、信号与作业控制</li>
+  <li><a href="./network-tools">网络工具与远程登录</a> —— 分层排障工具链与 SSH 认证、端口转发</li>
+  <li><a href="./shell-scripting">Shell 脚本编程</a> —— POSIX 求值模型与健壮脚本工程</li>
+</ol>
 
 ---
 

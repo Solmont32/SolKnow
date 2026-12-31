@@ -61,6 +61,34 @@ description: 以 ADT 形式化定义、不变量与操作契约为核心的数�
 
 ---
 
+## 核心维度 (Core Dimensions)
+
+<div class="solknow-grid">
+  <div class="solknow-col">
+    <h3><LayoutList class="solknow-icon" /> 维度 I：线性结构</h3>
+    <p>数组、链表、栈与队列的 ADT 契约、内存布局与均摊复杂度（势能法证明）。</p>
+    <ul>
+      <li><a href="./linear-structures">线性结构</a></li>
+    </ul>
+  </div>
+  <div class="solknow-col">
+    <h3><TreeDeciduous class="solknow-icon" /> 维度 II：树与平衡树</h3>
+    <p>二叉树遍历、BST 与 AVL / 红黑树 / B 树的平衡不变量与复杂度界，以及堆与并查集。</p>
+    <ul>
+      <li><a href="./trees">树与平衡树</a></li>
+    </ul>
+  </div>
+  <div class="solknow-col">
+    <h3><Hash class="solknow-icon" /> 维度 III：哈希表</h3>
+    <p>散列函数的性质、开放寻址与链地址法、装载因子与均摊分析。</p>
+    <ul>
+      <li><a href="./hash-tables">哈希表</a></li>
+    </ul>
+  </div>
+</div>
+
+---
+
 ## 1. ADT 的形式化定义
 
 <KnowledgeCard type="theorem" title="定义 1.1（抽象数据类型）">
