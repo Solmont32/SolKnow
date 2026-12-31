@@ -197,4 +197,4 @@ title: 奥数代数：巧算、数列与裂项
 
 ## 四、章节联动
 
-- 回到小学奥数总览：[/docs/academic-math/competition/elementary](/docs/academic-math/competition/elementary)
+- 回到小学奥数总览：[小学奥数](/docs/academic-math/competition/elementary/index)

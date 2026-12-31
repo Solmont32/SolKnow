@@ -115,5 +115,5 @@ $$\text{Max Drawdown} = \max_{t} \frac{Peak_t - Valley_t}{Peak_t}$$
 ## 延伸阅读
 
 - [数学基础：时间序列分析](/docs/quant/math/time-series)
-- [编程基础：Python 量化生态](/docs/quant/programming/python-ecosystem)
+- 编程基础：Python 量化生态
 - [策略入门：经典动量策略](/docs/quant/strategy/momentum)

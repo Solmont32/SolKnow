@@ -285,5 +285,5 @@ def calculate_spread_cost(turnover, avg_spread_pct):
 ## 延伸阅读
 
 - [交易机制与订单类型](trading-mechanism)
-- [市场微观结构](market-microstructure)
+- 市场微观结构
 - [量化数学：时间序列分析](/docs/quant/math/time-series)

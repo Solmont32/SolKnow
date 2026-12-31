@@ -258,5 +258,5 @@ class RiskMonitor:
 ## 延伸阅读
 
 - [统计方法](/docs/academic-math/statistics/) — 假设检验、极值理论
-- [优化理论](/docs/quant/math/optimization) — 组合优化算法
-- [行为金融学](/docs/quant/basics/behavioral) — 理解市场非理性
+- 优化理论 — 组合优化算法
+- 行为金融学 — 理解市场非理性

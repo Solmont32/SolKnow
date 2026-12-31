@@ -281,6 +281,6 @@ npv = npf.npv(0.1, cash_flows)  # 折现率10%
 
 ## 延伸阅读
 
-- [Python 量化生态详解](/docs/quant/programming/python-ecosystem)
-- [实盘部署](/docs/quant/practice/deployment)
-- [性能优化](/docs/quant/programming/optimization)
+- Python 量化生态详解
+- 实盘部署
+- 性能优化

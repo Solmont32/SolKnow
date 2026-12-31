@@ -522,5 +522,5 @@ def survival_bias_warning():
 ## 延伸阅读
 
 - [事件驱动回测](event-driven) — 精细回测方法
-- [回测陷阱](common-pitfalls) — 避免常见错误
-- [交易成本建模](transaction-costs) — 滑点与手续费详解
+- 回测陷阱 — 避免常见错误
+- 交易成本建模 — 滑点与手续费详解

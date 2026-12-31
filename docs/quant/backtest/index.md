@@ -217,4 +217,4 @@ signal = close.shift(1) > ma20.shift(1)
 
 - [策略开发](/docs/quant/strategy/) — 策略设计原则
 - [风险管理](/docs/quant/risk/) — 控制回撤
-- [实盘部署](/docs/quant/practice/deployment) — 从回测到实盘
+- 实盘部署 — 从回测到实盘

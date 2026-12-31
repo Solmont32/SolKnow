@@ -202,6 +202,6 @@ def optimize_gas_timing():
 
 ## 延伸阅读
 
-- [现货策略](spot-strategies) — 趋势与均值回归
-- [期货策略](perpetual-strategies) — 基差与资金费套利
+- 现货策略 — 趋势与均值回归
+- 期货策略 — 基差与资金费套利
 - [DeFi策略](defi-strategies) — 流动性挖矿与收益聚合

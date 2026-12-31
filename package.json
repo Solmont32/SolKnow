@@ -5,10 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev",
-    "start": "vitepress dev",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=6144 vitepress build",
-    "preview": "vitepress preview",
-    "clean-build": "npm run build"
+    "preview": "vitepress preview"
   },
   "devDependencies": {
     "cross-env": "^10.1.0",

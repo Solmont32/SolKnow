@@ -1,57 +1,101 @@
-# SolKnow (知岛) 🚀
+# SolKnow（知岛）
 
-> **集成式零基础学习系统 (Integrated Zero-Foundation Learning System)**：致力于打造计算机科学、系统数学及其交叉领域的全链条认知闭环。
+> 计算机与数学交叉领域的集成式学习系统 —— 从零基础到系统级理解。
 
----
+SolKnow 是一个基于 [VitePress](https://vitepress.dev/) 构建的中文知识库站点，用**教材化**的方式组织计算机科学、系统数学、算法竞赛、人工智能、信息安全、量化交易与金融等七大知识板块，强调「定义 → 证明 → 代码 → 例题 → 练习」的完整闭环。
 
-## 🏗️ 项目使命 (Our Mission)
-
-SolKnow 不仅仅是一个文档库，它是一个**知识路由器**。我们旨在为初学者（零基础）提供一条从数学底层逻辑到计算机工业应用的平滑曲线。通过结构化的导航、深度互动的组件与工业级的代码规范，将枯燥的定义转化为可感知的直觉。
-
-### 核心板块 (Core Pillars)
-
-- **💻 计算机科学 (CS)**: 从二进制到分布式系统，涵盖 C/C++、OS、网络与架构。
-- **🔢 系统数学 (Math)**: 数学分析、高等代数、离散数学、概率论（学术级/竞赛级并重）。
-- **⚡ 交叉领域 (Intersect)**: 人工智能、信息安全、算法竞赛 (CP)，探索数机结合的终极奥义。
-- **📈 量化交易 (Quant)**: 从基础概念到实盘部署，涵盖策略开发、回测系统、风险管理。
-- **🎥 视频引擎**: 深度集成 Bilibili 原生教学，实现”文字+视频+交互”的立体化学习。
+在线站点：<https://solmont32.github.io/SolKnow/>
 
 ---
 
-## 🎨 工程与审美标准
+## 内容概览
 
-- **结构化导航**: 基于侧边栏分组与本地全文搜索的层级化浏览体验。
-- **现代化视觉**: 玻璃拟态 UI、滚动入场动画、Lucide 线性图标。
-- **工业级交付**: 基于 Vue 3 单文件组件与 TypeScript 的类型友好实现。
+| 板块 | 入口 | 篇数 | 主要内容 |
+|------|------|-----:|----------|
+| 计算机科学 | [`docs/cs/`](docs/cs/index.md) | 53 | Linux、C、C++、Python、数据结构理论、组成原理、操作系统、计算机网络、数据库、编译原理、软件工程 |
+| 系统数学 | [`docs/academic-math/`](docs/academic-math/index.md) | 154 | 数学分析、高等代数、抽象代数、拓扑、实变/复变/泛函、概率统计、数值分析、K-12 与奥数 |
+| 算法竞赛 | [`docs/cp/`](docs/cp/index.md) | 8 | 训练指南、代码模板、竞赛策略、在线评测平台 |
+| 算法专题 | [`docs/basic/`](docs/basic/index.md) 等 | 61 | 基础算法、搜索、数据结构、图论、动态规划、字符串、计算几何、数学算法 |
+| 人工智能 | [`docs/ai/`](docs/ai/index.md) | 7 | 机器学习、深度学习、NLP、LLM 架构、高数在 AI 中的应用 |
+| 信息安全 | [`docs/infosec/`](docs/infosec/index.md) | 4 | 密码学、Web 安全、二进制安全（PWN） |
+| 量化交易 | [`docs/quant/`](docs/quant/index.md) | 27 | 量化基础、数学、策略、回测、风险、区块链与加密市场 |
+| 金融 | [`docs/finance/`](docs/finance/index.md) | 10 | 金融基础、投资学、公司金融、固收、权益、衍生品 |
+| 导览与资源 | [`docs/intro.md`](docs/intro.md) | 2 | 知识库导览、资源导航 |
 
----
-
-## 📊 量化交易知识库 (Quant)
-
-量化交易模块提供系统化的量化投资学习路径：
-
-| 模块 | 内容 | 难度 |
-|------|------|------|
-| **基础入门** | 金融市场、交易机制、微观结构 | ⭐⭐ |
-| **量化数学** | 时间序列、随机过程、优化理论 | ⭐⭐⭐ |
-| **策略开发** | 动量、均值回归、配对交易、因子投资 | ⭐⭐⭐ |
-| **编程工具** | Python/C++生态、数据源、数据库 | ⭐⭐ |
-| **机器学习** | 特征工程、深度学习、强化学习 | ⭐⭐⭐⭐ |
-| **回测系统** | 向量化/事件驱动回测、成本建模 | ⭐⭐⭐ |
-| **风险管理** | 仓位管理、止损、组合风险 | ⭐⭐⭐ |
-| **实战案例** | 完整策略、实盘部署、面试准备 | ⭐⭐⭐⭐ |
-
-## 🛠️ 技术架构 (Stack)
-
-- **SSG**: [VitePress 1.x](https://vitepress.dev/) (基于 Vite)
-- **UI**: Vue 3 单文件组件 + Vanilla CSS
-- **Interaction**: IntersectionObserver 滚动入场 + CSS 过渡
-- **Icons**: [Lucide Vue Next](https://lucide.dev/)
-- **Math**: MathJax（`markdown-it-mathjax3` 公式渲染）
-- **CI/CD**: GitHub Actions 自动构建并部署至 GitHub Pages
+合计 **326 篇** 文档（约 6.7 万行 Markdown）。
 
 ---
 
-## 🤝 贡献与致谢
+## 技术栈
 
-_Built with ❤️ and Precision by Solmont32_
+| 层面 | 选型 |
+|------|------|
+| 静态站点 | VitePress 1.6（内置 Vite 5） |
+| 组件 | Vue 3 单文件组件 + TypeScript |
+| 样式 | 原生 CSS，`solknow-*` 命名空间工具类（未使用 Tailwind / Infima） |
+| 图标 | `lucide-vue-next`（59 个图标经 `icons.ts` 全局注册） |
+| 数学公式 | `markdown-it-mathjax3`（`markdown.math: true`） |
+| 动效 | `IntersectionObserver` + CSS 过渡（`useReveal`） |
+| 部署 | GitHub Actions → GitHub Pages |
+
+---
+
+## 快速开始
+
+```bash
+npm install        # 安装依赖
+npm run dev        # 本地开发（http://localhost:5173/SolKnow/）
+npm run build      # 生产构建（输出 .vitepress/dist）
+npm run preview    # 预览构建产物
+```
+
+要求 Node.js ≥ 20。
+
+---
+
+## 目录结构
+
+```text
+SolKnow/
+├── docs/                 # 知识库正文（326 篇），映射为 /docs/xxx 路由
+├── blog/                 # 博客（2 篇正文 + 索引页）
+├── index.md              # 首页（挂载 HomePage 组件）
+├── videos.md             # 视频讲解中心（挂载 VideosPage 组件）
+├── public/               # 静态资源（logo.svg、favicon.ico、.nojekyll）
+├── .vitepress/
+│   ├── config.ts         # 站点配置：导航、搜索、数学、构建期死链检查
+│   ├── sidebar.ts        # 侧边栏（覆盖全部 326 篇文档）
+│   └── theme/            # 主题：index.ts、style.css、7 个业务组件、图标表
+├── PROJECT_STRUCTURE.md  # 完整项目结构文档
+└── .github/workflows/    # GitHub Actions 部署工作流
+```
+
+更详细的模块划分、样式规范与内容统计见 [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)。
+
+---
+
+## 写作与排版约定
+
+- 每篇文档含 YAML frontmatter（`title` / `description`）。
+- 数学公式使用 MathJax：行内 `$...$`，块级 `$$...$$`。
+- 例题与练习的答案统一用原生 `<details><summary>Check Solution</summary>` 折叠。
+- 组件与图标已全局注册，正文直接使用 `<KnowledgeCard />`、`<CodeCollapse />`、`<BilibiliEmbed />` 等标签，无需 import。
+- 样式类统一使用 `solknow-*`；按钮使用 VitePress 内建 `VPButton big brand`。
+- 原生 HTML 内的链接请写成 `<a href="./relative-path">`（相对路径，避免与站点 `base` 前缀冲突）。
+- 术语统一使用「知识体系 / 知识架构」，不使用「知识图谱」。
+
+---
+
+## 部署
+
+推送到 `main` 分支即触发 `.github/workflows/deploy.yml`：
+
+1. `actions/checkout` → `actions/setup-node`（Node 24，启用 npm 缓存）
+2. `npm ci` → `npm run build`
+3. 上传 `.vitepress/dist` 并以 `actions/deploy-pages` 发布到 GitHub Pages
+
+> 构建期 `ignoreDeadLinks: false`，存在失效内部链接时构建会直接失败，从而拦截死链上线。
+
+---
+
+_Built with VitePress by Solmont32._

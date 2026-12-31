@@ -11,8 +11,8 @@ export default defineConfig({
   // srcExclude 用于排除仓库根目录中仅作说明、不参与站点渲染的 Markdown。
   srcExclude: ['PROJECT_STRUCTURE.md', 'README.md'],
 
-  // 失效链接仅告警，不中断构建
-  ignoreDeadLinks: true,
+  // 失效内部链接在构建期报错，防止死链进入线上
+  ignoreDeadLinks: false,
 
   lastUpdated: true,
 

@@ -1,294 +1,258 @@
-# SolKnow（知岛）项目结构文档
+# SolKnow 项目结构文档
 
-> **项目定位**：基于 VitePress（Vite）构建的集成式零基础学习系统，覆盖计算机科学、系统数学及其交叉领域（算法竞赛、人工智能、信息安全、量化交易、金融）。
->
-> **统计口径**：基于 2027-01-01 当前工作区内容统计。
->
-> **技术说明**：本站点基于 VitePress 1.6（Vite 5）与 Vue 3 构建，内容为纯 Markdown 与 Vue 单文件组件。
+> 本文档描述 SolKnow（知岛）站点的目录组织、模块职责、样式与写作规范、构建部署流程及维护指引，内容与当前仓库状态保持同步。
 
----
-
-## 1. 技术栈总览
-
-| 类别 | 选型 |
-|------|------|
-| 站点框架 | VitePress 1.6.x（内置 Vite 5） |
-| UI | Vue 3.5 单文件组件（SFC）+ TypeScript + Vanilla CSS |
-| 动效与图标 | IntersectionObserver 滚动入场、CSS 过渡、`lucide-vue-next` |
-| 数学公式 | `markdown-it-mathjax3`（VitePress `markdown.math`） |
-| 本地搜索 | VitePress 内置 `local` provider（MiniSearch） |
-| 代码高亮 | VitePress 内置 Shiki |
-| 内容格式 | 纯 Markdown + Vue 单文件组件 |
-| 脚本工具 | `cross-env`（跨平台设置 `NODE_OPTIONS`） |
-| 自动化部署 | GitHub Actions → GitHub Pages |
-| 运行环境 | Node.js >= 20 |
+- 站点名称：SolKnow（知岛）
+- 站点地址：<https://solmont32.github.io/SolKnow/>
+- 仓库地址：<https://github.com/Solmont32/SolKnow>
+- 技术栈：VitePress 1.6（Vite 5）+ Vue 3 SFC + TypeScript + 原生 CSS
+- 文档规模：326 篇（约 67,000 行 Markdown）
 
 ---
 
-## 2. 目录结构总览
+## 1. 目录总览
 
 ```text
 SolKnow/
-├── .vitepress/                 # VitePress 站点配置与主题
-│   ├── config.ts               # 站点主配置（导航、页脚、搜索、Markdown 选项）
-│   ├── sidebar.ts              # 全部侧边栏定义（TypeScript 模块）
+├── .github/
+│   └── workflows/deploy.yml        # GitHub Actions：构建并发布到 GitHub Pages
+├── .vitepress/
+│   ├── config.ts                   # 站点配置（导航、搜索、数学、死链检查、页脚）
+│   ├── sidebar.ts                  # 侧边栏定义，覆盖全部 326 篇文档
 │   └── theme/
-│       ├── index.ts            # 主题入口：全局注册组件与图标
-│       ├── style.css           # 全局样式（VitePress 设计令牌覆盖）
-│       ├── components/         # Vue 单文件组件
-│       │   ├── KnowledgeCard.vue
-│       │   ├── CodeCollapse.vue
-│       │   ├── ComplexityAnalysis.vue
-│       │   ├── BilibiliEmbed.vue
-│       │   ├── EpsilonDeltaVisualizer.vue
-│       │   ├── HomePage.vue    # 首页
-│       │   ├── VideosPage.vue  # 视频页
-│       │   └── icons.ts        # 59 个 lucide 图标统一导出
-│       └── composables/
-│           └── useReveal.ts    # 滚动进入视口的淡入上移动画
-├── docs/                       # 知识库核心（326 篇 .md）
-│   ├── intro.md                # 知识库总入口
-│   ├── academic-math/          # 系统数学（154 篇）
-│   ├── cs/                     # 计算机科学（53 篇）
-│   ├── quant/                  # 量化交易（27 篇）
-│   ├── ds/                     # 数据结构（13 篇）
-│   ├── basic/                  # 基础算法（10 篇）
-│   ├── finance/                # 金融（10 篇）
-│   ├── graph/                  # 图论（10 篇）
-│   ├── dp/                     # 动态规划（9 篇）
-│   ├── cp/                     # 算法竞赛平台与模板（8 篇）
-│   ├── ai/                     # 人工智能（7 篇）
-│   ├── math/                   # 数学算法（6 篇）
-│   ├── string/                 # 字符串算法（6 篇）
-│   ├── geometry/               # 计算几何（5 篇）
-│   ├── infosec/                # 信息安全（4 篇）
-│   ├── search/                 # 搜索与启发式（2 篇）
-│   └── resources/              # 资源导航（1 篇）
-├── blog/                       # 博客文章（2 篇正文 + index.md 索引页）
-├── index.md                    # 站点首页（挂载 HomePage 组件）
-├── videos.md                   # 视频页（挂载 VideosPage 组件）
-├── public/                     # 静态资源（构建时原样拷贝到站点根）
-│   ├── .nojekyll               # GitHub Pages 所需
-│   └── img/                    # favicon.ico、logo.svg
-├── .vitepress/dist/            # 生产构建产物（git 忽略）
-├── .vitepress/cache/           # 构建缓存（git 忽略）
-├── node_modules/               # 依赖目录（git 忽略）
-├── .github/workflows/          # GitHub Actions 部署工作流
-├── .workbuddy-ai/              # 协作工具本地记忆（未提交）
-├── har_and_cookies/            # 自动化工具会话与密钥数据（git 忽略）
-├── package.json                # 依赖与脚本
-├── tsconfig.json               # TypeScript 配置（编辑器体验）
-├── .prettierrc                 # Prettier 配置
-├── README.md                   # 项目说明（不参与站点渲染）
-└── PROJECT_STRUCTURE.md        # 本文件：项目结构文档（不参与站点渲染）
+│       ├── index.ts                # 主题入口：继承默认主题 + 全局注册组件与图标
+│       ├── style.css               # 全局样式与 solknow-* 工具类（423 行）
+│       ├── composables/
+│       │   └── useReveal.ts        # IntersectionObserver 滚动入场动画
+│       └── components/
+│           ├── HomePage.vue            # 首页主体
+│           ├── VideosPage.vue          # 视频讲解中心
+│           ├── KnowledgeCard.vue       # 知识卡片（12 种语义类型）
+│           ├── CodeCollapse.vue        # 可折叠代码块
+│           ├── ComplexityAnalysis.vue  # 复杂度分析卡片
+│           ├── EpsilonDeltaVisualizer.vue # ε-δ 极限可视化
+│           ├── BilibiliEmbed.vue       # B 站视频嵌入
+│           └── icons.ts                # lucide 图标注册表（59 个）
+├── docs/                           # 知识库正文（326 篇）
+├── blog/                           # 博客（2 篇正文 + index.md 索引页）
+├── public/                         # 静态资源，构建时原样拷贝至站点根
+│   ├── .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
+│   └── img/                        # logo.svg（品牌图标）、favicon.ico（64×64）
+├── index.md                        # 首页（layout: page + <HomePage />）
+├── videos.md                       # 视频页（layout: page + <VideosPage />）
+├── package.json / package-lock.json# 依赖与脚本
+├── tsconfig.json                   # TypeScript 编辑器支持（noEmit）
+├── .prettierrc                     # 格式化规则（单引号、分号、2 空格、行宽 100）
+├── .gitignore                      # 忽略依赖、构建产物、缓存与本地工具数据
+├── README.md                       # 项目说明（不参与站点渲染）
+└── PROJECT_STRUCTURE.md            # 本文档（不参与站点渲染）
 ```
 
-> VitePress 的站点根目录为仓库根目录，`docs/`、`blog/` 直接映射为 `/docs/xxx`、`/blog/xxx` 路由。
+> VitePress 以仓库根目录为站点根：`docs/`、`blog/` 直接映射为 `/docs/xxx`、`/blog/xxx` 路由；`index.md`、`videos.md` 渲染为 `/` 与 `/videos`。`config.ts` 的 `srcExclude` 排除了 `README.md` 与 `PROJECT_STRUCTURE.md`。
 
 ---
 
-## 3. 核心配置文件
+## 2. 核心配置文件
 
-| 文件 | 作用 |
+| 文件 | 职责 |
 |------|------|
-| `.vitepress/config.ts` | 站点标题、`base: '/SolKnow/'`、导航栏（知识库/资源导航/博客/视频）、页脚、本地搜索、`markdown.math` 与容器标签、`srcExclude` 排除仓库根目录的说明类 Markdown |
-| `.vitepress/sidebar.ts` | 全部侧边栏分组与排序（TypeScript 模块，导出 `sidebar`） |
-| `.vitepress/theme/index.ts` | 主题入口：继承默认主题，`enhanceApp` 中注册 7 个业务组件与 59 个图标组件 |
-| `package.json` | 依赖清单与 npm 脚本（`dev`/`start`/`build`/`preview`） |
-| `tsconfig.json` | TypeScript 编译配置（仅用于编辑器体验，`noEmit`） |
-| `.prettierrc` | 代码格式化规则（单引号、分号、2 空格、printWidth 100） |
-| `.gitignore` | 忽略 `node_modules`、`.vitepress/dist`、`.vitepress/cache`、`*.log`、`har_and_cookies/` 等 |
+| `.vitepress/config.ts` | `lang`/`title`/`description`、`base: '/SolKnow/'`、`srcExclude`、`ignoreDeadLinks: false`（构建期死链即报错）、`lastUpdated`、`head`（favicon 与主题色 meta）、`markdown.math` 与容器中文标签、`themeConfig`（导航、侧边栏、本页目录、本地搜索、编辑链接、页脚、社交链接） |
+| `.vitepress/sidebar.ts` | 导出 `DefaultTheme.Sidebar`，按路径前缀分派 8 组侧边栏（`algo`、`math`、`ai`、`infosec`、`cs`、`resources`、`quant`、`finance`），共 327 个链接，覆盖全部文档 |
+| `.vitepress/theme/index.ts` | `extends: DefaultTheme`；`enhanceApp` 注册 7 个业务组件 + 59 个图标组件，并引入 `style.css` |
+| `package.json` | 脚本：`dev` / `build`（`NODE_OPTIONS=--max-old-space-size=6144`）/ `preview`；依赖：`vitepress`、`vue`、`lucide-vue-next`、`markdown-it-mathjax3`、`cross-env` |
+| `tsconfig.json` | 仅用于编辑器类型提示（`noEmit: true`、`strict: true`） |
+| `.prettierrc` | `semi`、`singleQuote`、`trailingComma: all`、`printWidth: 100`、`tabWidth: 2` |
+| `.gitignore` | 忽略 `node_modules`、`.vitepress/dist`、`.vitepress/cache`、`*.log`、`.screenshots/`、本地环境文件与工具数据目录 |
+| `.github/workflows/deploy.yml` | 推送 `main` 或手动触发：checkout → setup-node 24（npm 缓存）→ `npm ci` → `npm run build` → `upload-pages-artifact` → `deploy-pages`，并发组 `pages` 且 `cancel-in-progress` |
 
 ---
 
-## 4. `docs/` 知识库详解
+## 3. 文档内容体系（`docs/`）
 
-### 4.1 计算机科学 `docs/cs/`（53 篇）
+### 3.1 规模统计
+
+| 目录 | 篇数 | 说明 |
+|------|-----:|------|
+| `docs/academic-math/` | 154 | 系统数学（数学分析、代数、拓扑、概率统计、数值分析、K-12 与竞赛数学） |
+| `docs/cs/` | 53 | 计算机科学（12 个子领域，见 3.2） |
+| `docs/quant/` | 27 | 量化交易（基础、数学、策略、机器学习、回测、风险、区块链、实战） |
+| `docs/ds/` | 13 | 数据结构（11 篇 + `stl/` 2 篇） |
+| `docs/basic/` | 10 | 基础算法 |
+| `docs/finance/` | 10 | 金融（9 个子领域 + 总览） |
+| `docs/graph/` | 10 | 图论 |
+| `docs/dp/` | 9 | 动态规划 |
+| `docs/cp/` | 8 | 算法竞赛（训练指南、模板、策略、OJ 平台） |
+| `docs/ai/` | 7 | 人工智能 |
+| `docs/math/` | 6 | 数学与算法竞赛交叉专题 |
+| `docs/string/` | 6 | 字符串算法 |
+| `docs/geometry/` | 5 | 计算几何 |
+| `docs/infosec/` | 4 | 信息安全 |
+| `docs/search/` | 2 | 搜索与启发式算法 |
+| `docs/resources/` | 1 | 资源导航 |
+| `docs/intro.md` | 1 | 知识库导览（`/docs/intro`） |
+| **合计** | **326** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 3 篇参与渲染 |
+
+### 3.2 计算机科学板块 `docs/cs/`（53 篇）
 
 ```text
 docs/cs/
-├── index.md                        # CS 总览
+├── index.md                        # 板块总览（核心维度导航）
 ├── computer-system-essentials.md   # 计算机系统与 C++ 深度精要
-├── c/                              # C 语言（8 篇：语法、指针、内存、预处理、标准库、文件 I/O、结构体）
-├── cpp/                            # C++（8 篇：OOP、继承多态、模板、STL、现代 C++、异常、内存模型）
-├── compilers/                      # 编译原理（6 篇：词法、语法、语义、优化、代码生成）
-├── database/                       # 数据库（8 篇：SQL、关系理论、范式、事务、索引、存储引擎、NoSQL）
-├── ds/                             # 数据结构概览（1 篇）
-├── linux/                          # Linux（4 篇：基础命令、文件系统、权限）
-├── network/                        # 计算机网络（2 篇：总览、传输层）
-├── organization/                   # 计算机组成（1 篇）
-├── os/                             # 操作系统（2 篇：总览、文件系统）
-├── python/                         # Python（4 篇：基础、函数模块、进阶）
-└── software-engineering/           # 软件工程（7 篇：设计原则、创建型/结构型/行为型模式、Git）
+├── linux/          (4)             # 总览、基础命令、权限管理、文件系统 FHS
+├── c/              (8)             # 总览、基础语法、指针与内存模型、内存管理、结构体与联合体、预处理器、文件 I/O、标准库
+├── cpp/            (8)             # 总览、OOP 基础、继承与多态、模板、STL、现代 C++、异常、内存模型与并发
+├── python/         (4)             # 总览、基础与容器、函数与模块化、进阶特性
+├── ds/             (1)             # 数据结构（理论篇）总览
+├── organization/   (1)             # 计算机组成原理
+├── os/             (2)             # 总览、文件系统原理
+├── network/        (2)             # 总览、传输层
+├── database/       (8)             # 总览、关系理论、SQL、设计与范式、事务与并发、索引与优化、存储引擎、NoSQL
+├── compilers/      (6)             # 总览、词法、语法、语义与 IR、代码优化、代码生成
+└── software-engineering/ (7)       # 总览、Git 基础、Git 协作流、设计原则与 SOLID、创建型/结构型/行为型模式
 ```
 
-### 4.2 系统数学 `docs/academic-math/`（154 篇）
+### 3.3 其他板块明细
 
-| 子领域 | 篇数 | 说明 |
-|--------|-----:|------|
-| `analysis/` | 31 | 数学分析（实数、极限、连续、导数、中值定理、Taylor、积分、级数等，按章节组织） |
-| `competition/` | 25 | 数学竞赛（`elementary` 7 / `junior` 8 / `senior` 8） |
-| `algebra/` | 13 | 高等代数（多项式、行列式、线性空间、特征值、SVD、二次型、张量积等） |
-| `discrete-math/` | 11 | 离散数学（逻辑、集合、关系闭包、布尔代数、图论、组合、生成函数） |
-| `probability/` | 9 | 概率论（事件公理化、连续/离散随机变量、极限定理、特征函数） |
-| `topology/` | 9 | 点集拓扑（度量空间、拓扑空间、分离公理、紧致性、同伦与同调） |
-| `senior-high/` | 8 | 高中数学（集合、函数、三角、向量、圆锥曲线、统计、微积分初步） |
-| `numerical-analysis/` | 7 | 数值分析（插值、拟合、数值积分、线性方程组、非线性方程、常微分方程） |
-| `abstract-algebra/` | 6 | 抽象代数（群、群作用与 Sylow、环、模与域扩张、格） |
-| `elementary/` | 6 | 小学数学（算术、几何基础、分数、组合、应用题） |
-| `junior-high/` | 6 | 初中数学（实数、线性方程、代数式、平面几何、函数初步） |
-| `complex-analysis/` | 5 | 复变函数（解析性、全纯性质、级数展开、留数、共形映射） |
-| `statistics/` | 5 | 数理统计（估计、假设检验、回归、抽样） |
-| `real-analysis/` | 4 | 实变函数学习路径（Lebesgue 测度、积分、L^p 空间） |
-| `functional-analysis/` | 4 | 泛函分析（Banach 空间、Hilbert 空间、谱理论） |
-| `special/` | 3 | 数学专题（Eisenstein 判别法、Vieta–Newton、Burnside 引理） |
-| 根级文件 | 2 | `index.md`（学术数学总览）、`modern-synthesis.md`（现代数学综合） |
-
-> 注：`academic-math/index.md` 与 `modern-synthesis.md` 计入 154 篇总数。
-
-### 4.3 算法竞赛与基础算法
-
-- `cp/`：竞赛训练指南、代码模板、竞赛策略，以及在线评测平台（Codeforces、AtCoder、洛谷、LeetCode）。
-- `basic/`：复杂度、IO、二分、排序、前缀和、贪心、双指针、离散化、分治。
-- `search/`：搜索与启发式算法。
-- `ds/`：数据结构（含 `stl/` 子目录）。
-- `graph/`：图论算法（最短路、最小生成树、拓扑排序、Tarjan、2-SAT、网络流、二分图匹配等）。
-- `dp/`：动态规划（线性、背包、区间、树形、数位、插头、状压、优化）。
-- `string/`：字符串算法（KMP、哈希、Manacher、AC 自动机、后缀结构）。
-- `geometry/`：计算几何（凸包、旋转卡壳、半平面交、扫描线）。
-- `math/`：数学算法（数论、组合与博弈、概率与随机化、矩阵快速幂、取模整数、总览）。
-
-### 4.4 交叉与专业领域
-
-- `ai/`（7 篇）：AI 基础、机器学习、深度学习、NLP、LLM 架构、高数在 AI 中的应用。
-- `infosec/`（4 篇）：总览、Web 安全、密码学、二进制安全（PWN）。
-- `quant/`（27 篇）：量化交易，含 `basics/`、`math/`、`strategy/`、`backtest/`、`risk/`、`programming/`、`ml/`、`tools/`、`blockchain/`、`practice/`。
-- `finance/`（10 篇）：金融，含 `basics/`、`markets/`、`investment/`、`equity/`、`fixed-income/`、`derivatives/`、`corporate/`、`behavioral/`、`math/`。
-- `resources/`（1 篇）：资源导航。
+| 板块 | 子目录（篇数） |
+|------|----------------|
+| `docs/academic-math/` | `analysis` 31、`competition` 25、`algebra` 13、`discrete-math` 11、`probability` 9、`topology` 9、`senior-high` 8、`numerical-analysis` 7、`abstract-algebra` 6、`elementary` 6、`junior-high` 6、`complex-analysis` 5、`statistics` 5、`real-analysis` 4、`functional-analysis` 4、`special` 3，另 `index.md`、`modern-synthesis.md` |
+| `docs/quant/` | `blockchain` 8、`strategy` 4、`backtest` 3、`basics` 3、`math` 2、`risk` 2、`ml` 1、`programming` 1、`tools` 1、`practice` 1，另 `index.md` |
+| `docs/finance/` | `basics`、`investment`、`corporate`、`markets`、`math`、`behavioral`、`fixed-income`、`equity`、`derivatives` 各 1，另 `index.md` |
+| `docs/ds/` | 根级 11 篇（含 `index.md`）+ `stl/`（`index.md`、`map-set.md`） |
 
 ---
 
-## 5. `.vitepress/` 站点源码
+## 4. 侧边栏组织（`.vitepress/sidebar.ts`）
 
-### 5.1 页面
+按路径前缀分派，同一数组可复用于多个前缀：
 
-| 文件 | 路由 | 说明 |
-|------|------|------|
-| `index.md` | `/` | 站点首页，`layout: page`，挂载 `<HomePage />` |
-| `videos.md` | `/videos` | 视频专栏汇总页，挂载 `<VideosPage />` |
-| `blog/index.md` | `/blog/` | 博客索引页 |
-| `docs/**/*.md` | `/docs/...` | 知识库文档（由 `sidebar.ts` 组织导航） |
+| 前缀 | 使用数组 | 覆盖内容 |
+|------|----------|----------|
+| `/docs/cs/` | `cs` | 计算机科学 12 个分组 |
+| `/docs/academic-math/`、`/docs/math/` | `math` | 学术数学总览、数学专题、数学竞赛、K-12、大学数学（分析/代数/拓扑/概率统计/数值分析等） |
+| `/docs/ai/` | `ai` | 人工智能 6 篇 |
+| `/docs/infosec/` | `infosec` | 信息安全 4 篇 |
+| `/docs/quant/` | `quant` | 量化交易 10 个分组 |
+| `/docs/finance/` | `finance` | 金融 9 个分组 |
+| `/docs/resources/` | `resources` | 资源导航 |
+| `/docs/cp/`、`/docs/basic/`、`/docs/search/`、`/docs/ds/`、`/docs/graph/`、`/docs/dp/`、`/docs/string/`、`/docs/geometry/`、`/docs/` | `algo` | 算法竞赛全链路（导览、竞赛、基础算法、搜索、数据结构、图论、DP、字符串、几何） |
 
-### 5.2 组件 `.vitepress/theme/components/`
-
-| 组件 | 说明 |
-|------|------|
-| `KnowledgeCard.vue` | 知识卡片（`type`/`title`/`collapsible`/`defaultOpen`），全站最高频组件 |
-| `CodeCollapse.vue` | 可折叠代码块 |
-| `ComplexityAnalysis.vue` | 复杂度分析展示 |
-| `BilibiliEmbed.vue` | 嵌入 B 站视频（`bvid`） |
-| `EpsilonDeltaVisualizer.vue` | ε-δ 语言交互可视化 |
-| `HomePage.vue` | 首页（特性网格 + 学习路线，滚动入场动画） |
-| `VideosPage.vue` | 视频页（复用 `BilibiliEmbed`） |
-| `icons.ts` | 统一导出 59 个 `lucide-vue-next` 图标，供正文内联使用 |
-
-> 组件在 `theme/index.ts` 的 `enhanceApp` 中全局注册，文档内直接书写 `<KnowledgeCard>…</KnowledgeCard>` 即可，无需逐文件 `import`。
-
-### 5.3 组合式函数与样式
-
-- `.vitepress/theme/composables/useReveal.ts`：基于 `IntersectionObserver` 的一次性淡入上移动画。
-- `.vitepress/theme/style.css`：全局样式，使用 VitePress 设计令牌（`--vp-c-brand-1`、`--vp-c-bg-soft`、`--vp-c-text-1/2/3` 等）。
-
-### 5.4 样式类命名空间（文档内 `class` 规范）
-
-全站 Markdown 中的 `class` 只允许使用以下两类，**禁止**引入 Docusaurus / Infima 或 Tailwind 类名：
-
-1. **项目原生工具类 `solknow-*`**（定义于 `.vitepress/theme/style.css`）：
-   - 布局：`solknow-grid`、`solknow-col`、`solknow-flex`、`solknow-inline-flex`、`solknow-inline`、`solknow-wrap`、`solknow-items-center`、`solknow-justify-center`、`solknow-center`、`solknow-block`
-   - 间距：`solknow-m-0`、`solknow-mb-0/1/4/6`、`solknow-mt`、`solknow-mt-6/8`、`solknow-my-4`、`solknow-mr-2/4`、`solknow-ml-1`、`solknow-p-4/6/8`、`solknow-px-4`、`solknow-py-2`、`solknow-gap-2/4`
-   - 排版：`solknow-text-xs/sm/lg`、`solknow-text-white`、`solknow-strong`、`solknow-semibold`、`solknow-medium`、`solknow-italic`、`solknow-leading`、`solknow-muted`、`solknow-hover-underline`
-   - 语义色：`solknow-blue`、`solknow-purple`、`solknow-amber`、`solknow-emerald`、`solknow-red`、`solknow-sky`
-   - 边框与背景：`solknow-border`、`solknow-border-left`、`solknow-border-*`（blue/purple/amber/red/emerald/gray）、`solknow-bg-*-soft`、`solknow-bg-emerald-solid`、`solknow-dashed`、`solknow-round`、`solknow-shadow`、`solknow-shadow-hover`、`solknow-transition`
-   - 语义组件类：`solknow-card`、`solknow-badge`、`solknow-icon`、`analysis-toc-grid`、`bilibili-embed-inner`
-2. **VitePress 内建类**：按钮统一使用 `VPButton big brand`（变体 `alt` / `small`），其余沿用默认主题。
-
-> ⚠️ 项目**未安装 Tailwind**，也不存在 `tailwind.config.*` / `postcss.config.*`，因此 `flex`、`grid-cols-2`、`mb-4`、`text-gray-600` 等类名不会生效；`row`、`col--6`、`button button--primary`、`badge--success` 等 Infima 类名在 VitePress 下同样无样式。
-
-> 📌 `BilibiliEmbed` 组件外层需包裹 `bilibili-embed-inner` 类，以启用统一的悬停反馈。
-
+> 当前 sidebar 共 327 条 `link`，经脚本校验与 `docs/` 下实际文件 100% 对应（无死链）。
 
 ---
 
-## 6. 静态资源与内容
+## 5. 主题与组件（`.vitepress/theme/`）
 
-- `public/img/`：logo（`logo.svg`）、favicon（`favicon.ico`）。
-- `public/.nojekyll`：GitHub Pages 部署所需。
-- `blog/`：博客文章 2 篇（`2026-02-08-hello.md`、`2026-03-07-major-upgrade.md`）+ `index.md` 索引页。
-- `textbook/`：原为 2 本 PDF 教材（《数学分析》第五版 上/下册，华东师范大学版，含书签），已从仓库移除以缩减体积。
+### 5.1 组件清单
+
+| 组件 | 行数 | 用途 |
+|------|-----:|------|
+| `HomePage.vue` | 484 | 首页：Hero 标题、板块卡片、路线图、页脚（年份在 `onMounted` 后取值，避免水合不一致） |
+| `VideosPage.vue` | 298 | 视频讲解中心：视频卡片网格 |
+| `KnowledgeCard.vue` | 286 | 知识卡片；`type` 支持 `info`、`warning`、`success`、`tip`、`code`、`contest`、`danger`、`error`、`theorem`、`formula`、`complexity`、`algorithm` |
+| `ComplexityAnalysis.vue` | 251 | 复杂度分析（时间/空间/推导） |
+| `EpsilonDeltaVisualizer.vue` | 332 | ε-δ 极限定义的可视化演示 |
+| `CodeCollapse.vue` | 132 | 可折叠代码块（`title`、`language`、`defaultOpen`） |
+| `BilibiliEmbed.vue` | 123 | B 站播放器嵌入（`bvid`，`loading="lazy"`） |
+| `icons.ts` | 129 | 59 个 lucide 图标白名单，供正文内联使用 |
+| `composables/useReveal.ts` | 32 | 基于 `IntersectionObserver` 的一次性入场动画 |
+
+所有组件与图标均在 `theme/index.ts` 全局注册，Markdown 中直接使用标签即可，无需 import。
+
+### 5.2 样式体系（`style.css`）
+
+- **命名空间**：项目自定义工具类统一以 `solknow-` 开头；**未安装 Tailwind，也不存在 Infima**，`flex`、`grid-cols-2`、`mb-4`、`button button--primary` 等类名无效。
+- **布局**：`solknow-grid`、`solknow-col`、`solknow-flex`、`solknow-inline-flex`、`solknow-wrap`、`solknow-items-center`、`solknow-justify-center`、`solknow-center`
+- **间距**：`solknow-mb`、`solknow-mb-0/1/4/6`、`solknow-mt`、`solknow-mt-6/8`、`solknow-my-4`、`solknow-mr-2/4`、`solknow-p-4/6/8`、`solknow-gap-2/4`
+- **排版**：`solknow-text-xs/sm/lg`、`solknow-strong`、`solknow-semibold`、`solknow-muted`、`solknow-italic`、`solknow-leading`
+- **语义色**：`solknow-blue/purple/amber/red/emerald/sky`、`solknow-border-*`、`solknow-bg-*-soft`、`solknow-bg-emerald-solid`
+- **装饰**：`solknow-card`、`solknow-badge`、`solknow-border-left`、`solknow-shadow`、`solknow-shadow-hover`、`solknow-round`、`solknow-dashed`
+- **组件类**：`solknow-icon`、`analysis-toc-grid`、`bilibili-embed-inner`
+- **按钮**：使用 VitePress 内建 `VPButton big brand`（变体 `alt` / `small`）。
+- **标题行高**：`layout: page` 页面不在 `.vp-doc` 作用域内，VitePress 默认 reset 会把标题 `line-height` 压到 24px，因此自定义组件的标题必须显式声明 `line-height`（HomePage 4 处、VideosPage 2 处已设置）。
 
 ---
 
-## 7. 自动化与部署
+## 6. 内容写作规范
 
-### 7.1 GitHub Actions
-
-`.github/workflows/deploy.yml`：推送到 `main` 分支或手动触发时，使用 Node 执行 `npm ci` → `npm run build`（`NODE_OPTIONS=--max-old-space-size=6144`），上传 `.vitepress/dist` 并通过 `actions/deploy-pages@v5` 发布到 GitHub Pages（并发组 `pages`，自动取消进行中的任务）。
-
-### 7.2 仓库精简
-
-- `har_and_cookies/`：自动化工具会话与密钥数据，已加入 `.gitignore` 并取消 git 跟踪（历史提交中仍含密钥，建议轮换作废）。
-- 已删除全部自动化运行器遗留：`infinite_runner.ps1`、`runner_config.json`、`Auto_Run.md`、`TASKS.md`、`AUTOMATION_LOG.md`、`ERROR_LOG.md`、`Model_Change.md`、`GEMINI.md`、`.codex_runner.lock`、`.claude/`、`.gemini/`。
+1. **frontmatter**：每篇必须有 `title`，建议补 `description`。
+2. **页面结构**（子页面通用）：教材化导言 → `<KnowledgeCard>` 核心定义 → 理论与证明 → 机制与复杂度 → 代码实现 → 教材化例题（折叠）→ 练习库（折叠）。
+3. **导览页结构**：H1 + 导言 → `## 核心维度 (Core Dimensions)` 两列网格（`solknow-grid` + `solknow-col`）→ `## 学习范式 (Pedagogy)` → `VPButton` 入口。
+4. **答案折叠**：`<details><summary>Check Solution</summary>…</details>`。
+5. **公式**：行内 `$...$`，块级 `$$...$$`（MathJax）。
+6. **代码块**：必须带语言标签（`cpp` / `c` / `python` / `bash` / `sql` / `text` 等）。
+7. **链接**：
+   - Markdown 链接：`[文字](./relative)` 或 `[文字](/docs/xxx)`，构建时自动加 `base` 前缀。
+   - **原生 HTML 内的链接**必须写相对路径 `<a href="./xxx">`；写成 `/docs/...` 不会被自动重写 `base`，会在 GitHub Pages 下 404。
+   - 原生 HTML 内不要写 Markdown 语法（`[a](b)`、`` `code` ``、`**粗体**`），需改用 `<a>`、`<code>`、`<strong>`。
+   - 指向目录索引页时，绝对路径必须写全 `/docs/xxx/index`（写 `/docs/xxx` 会被判定为死链）；相对路径可写 `../xxx/` 或 `../xxx/index`。
+8. **图标**：只能使用 `icons.ts` 白名单内的 59 个图标名（如 `lucide` 中不存在 `Point`，误用将导致构建失败）。
+9. **术语**：统一使用「知识体系 / 知识架构」，不使用「知识图谱」。
+10. **B 站嵌入**：`BilibiliEmbed` 外层需包裹 `bilibili-embed-inner` 以启用悬停反馈。
 
 ---
 
-## 8. 常用命令
+## 7. 构建与部署
+
+### 7.1 本地命令
 
 ```bash
-npm run dev      # 启动本地开发服务器（vitepress dev）
-npm start        # 同 dev
-npm run build    # 生产构建（6GB 内存上限，输出到 .vitepress/dist）
-npm run preview  # 本地预览构建产物
+npm install      # 安装依赖（首次）
+npm run dev      # 开发服务器 http://localhost:5173/SolKnow/
+npm run build    # 生产构建，输出 .vitepress/dist（内存上限 6GB）
+npm run preview  # 预览构建产物
 ```
 
----
+### 7.2 构建期校验
 
-## 9. 内容规模速览
+- **死链检查**：`ignoreDeadLinks: false`，任何失效的内部链接都会让构建失败。
+- **图标与组件**：未注册的组件/图标在渲染阶段报错。
+- **典型耗时**：本地约 9 分钟，GitHub Actions 约 2.5~3.5 分钟（启用 npm 缓存）。
 
-| 目录 | Markdown 篇数 |
-|------|--------------:|
-| `docs/academic-math/` | 154 |
-| `docs/cs/` | 53 |
-| `docs/quant/` | 27 |
-| `docs/ds/` | 13 |
-| `docs/basic/`、`docs/finance/`、`docs/graph/` | 各 10 |
-| `docs/dp/` | 9 |
-| `docs/cp/` | 8 |
-| `docs/ai/` | 7 |
-| `docs/math/`、`docs/string/` | 各 6 |
-| `docs/geometry/` | 5 |
-| `docs/infosec/` | 4 |
-| `docs/search/` | 2 |
-| `docs/resources/` | 1 |
-| `docs/intro.md` | 1 |
-| **`docs/` 合计** | **326** |
-| `blog/` | 3 |
+### 7.3 CI/CD 流程
+
+`.github/workflows/deploy.yml`：`push main` 或 `workflow_dispatch` → build job（checkout@v7 → setup-node@v7 Node 24 + npm cache → `npm ci` → `npm run build` → `upload-pages-artifact@v5`）→ deploy job（`deploy-pages@v5`，environment `github-pages`）。并发组 `pages` 开启 `cancel-in-progress`，新推送会取消旧构建。
 
 ---
 
-## 10. 结构性治理记录
+## 8. 质量治理与已知限制
 
-### 10.1 已解决
+### 8.1 已完成治理
 
-1. **侧边栏导航全覆盖**：`docs/` 下全部 **326 篇** Markdown 均可从侧边栏到达。脚本校验结果：去重挂载链接 **326** 条、未覆盖 **0**、失效链接 **0**。此前未挂载的 `academic-math/probability/`、`academic-math/statistics/`、`academic-math/numerical-analysis/` 及部分 `basic/`、`math/`、`ds/`、`string/` 文档已全部补齐条目。
-2. **Docusaurus 残留清理**：全站 `docs/**/*.md` 的 `class` 属性已由 Infima（`row`、`col--6`、`button button--primary`、`badge--success`、`inline-icon` …）与无效 Tailwind（`flex`、`grid-cols-2`、`mb-4`、`text-gray-600` …）迁移至 `solknow-*` 命名空间，涉及 **78 个文件 / 340 处**；复核结果：非法 UTF-8 文件 **0**、外部类名残留 **0**。同步修复 `docs/academic-math/index.md` 中 `repeat(auto-fit;` 的无效 CSS。
-3. **组件占位视频**：`VideosPage.vue` 原使用占位 `bvid`（`BV1xxxxxxxx`），已替换为仓库内 3 个真实 `bvid`（`BV1iRf2BMEV3`、`BV1pE41197be`、`BV1u34y1i7Zp`）并补充描述字段。
-4. **博客技术栈口径**：`blog/2026-03-07-major-upgrade.md` 中原述的 `framer-motion`、`ESLint` 已按实际实现更正为 `IntersectionObserver` + CSS 过渡、`Prettier`。
-5. **图片与图标**：站点 `logo`（`/img/logo.svg`）与 `favicon`（`/SolKnow/img/favicon.ico`）引用正确，`public/img/` 资源齐备；正文内联图标统一走 `lucide-vue-next`（经 `icons.ts` 全局注册），无 Docusaurus 图标体系残留。
-6. **PDF 教材移除**：`textbook/` 下 2 本数学分析 PDF 已从仓库移除以缩减体积。
+- 完成 Docusaurus 3 → VitePress 1.6 迁移，清除全部 React/MDX 与 Infima/Tailwind 残留类名。
+- 侧边栏覆盖率 100%（327 条链接无死链）。
+- 品牌资产替换：`public/img/logo.svg` 与 `favicon.ico` 均为 SolKnow 自绘图标，无第三方框架痕迹。
+- 首页与视频页标题裁切问题修复（显式 `line-height`）。
+- 首页页脚年份改为客户端挂载后取值，消除水合不一致告警。
+- 仓库精简：删除 `infinite_runner.ps1`、`runner_config.json`、`TASKS.md`、`AUTOMATION_LOG.md`、`ERROR_LOG.md`、`Auto_Run.md`、`GEMINI.md`、`Model_Change.md`、`.codex_runner.lock`、`.claude/`、`.gemini/` 等自动化遗留与本地工具数据。
+- 死链清理：修复 48 处失效内部链接（指向未创建页面的链接降级为纯文本；`docs/finance/*/index.md` 的 `../quant/` 修正为 `../../quant/index`；`docs/string/index.md`、`docs/cp/strategy-and-templates.md` 的绝对 href 改为相对路径；`docs/academic-math/analysis/index.md` 等 3 处目录链接补全 `/index`），并开启构建期死链强校验。
 
-### 10.2 待办与注意事项
+### 8.2 已知限制
 
-1. **`docs/ds/scanning-line.md` 与 `docs/geometry/scanning-line.md` 主题重复**：两篇均已挂载侧边栏，属独立但内容重叠的两篇，后续可考虑合并或明确分工。
-2. **组件内 Markdown 的缩进陷阱**：VitePress 中，自定义组件的 Slot 内容若在空行后缩进 ≥ 4 个空格，会被 Markdown 解析为缩进代码块，导致组件闭合标签被吞入代码块。修改 `KnowledgeCard` 等组件的书写格式时需保持缩进 < 4 空格。
-3. **`har_and_cookies/` 曾包含 `private_key.pem` / `public_key.pem` 且已进入 git 历史**：现已取消跟踪并加入 `.gitignore`，但历史提交中的密钥仍需轮换作废。
-4. **构建告警（不影响成功）**：Shiki 未加载语言 `bison` / `flex` / `pseudo` 会回退为 `txt` 高亮；存在单个 chunk > 500 kB 的提示，可按需通过 `build.rollupOptions.output.manualChunks` 优化。
+- 部分量化交易页面（如 `quant/strategy/*` 的策略细分、`quant/ml/*` 的进阶主题）尚未撰写，正文中相关引用已降级为纯文本，待补写后再恢复链接。
+- 构建体积告警：存在 >500 kB 的 chunk（VitePress 默认阈值），不影响功能。
+- 历史提交中曾包含 `har_and_cookies/` 下的密钥文件，已从索引移除并加入 `.gitignore`，建议轮换作废该密钥。
+
+---
+
+## 9. 维护指南
+
+### 9.1 新增一篇文档
+
+1. 在对应板块目录创建 `xxx.md`，写好 frontmatter 与正文。
+2. 在 `.vitepress/sidebar.ts` 对应数组中加入 `{ text, link }` 条目。
+3. 如需在导览页暴露入口，更新该板块的 `index.md`（注意 6.7 的链接规则）。
+4. 提交前执行 `npm run build` 校验死链与图标。
+
+### 9.2 改动检查清单
+
+- [ ] `npm run build` 通过（无死链、无未注册组件/图标）
+- [ ] 新页面的 `link` 与文件名一一对应
+- [ ] 未使用 `solknow-*` 之外的残留框架类名（Infima / Tailwind）
+- [ ] 原生 HTML 内无 Markdown 语法，链接为相对路径
+- [ ] 术语未出现「知识图谱」
+- [ ] 依赖变动后同步更新 `package-lock.json`
+
+---
+
+_Document generated for SolKnow（知岛）· 与仓库当前状态同步维护。_

@@ -148,4 +148,4 @@ CMD ["python", "trading_bot.py"]
 
 - [回测系统](/docs/quant/backtest/) — 策略验证框架搭建
 - [机器学习](/docs/quant/ml/) — ML模型实现
-- [实盘部署](/docs/quant/practice/deployment) — 生产环境最佳实践
+- 实盘部署 — 生产环境最佳实践

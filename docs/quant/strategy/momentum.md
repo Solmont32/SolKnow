@@ -444,5 +444,5 @@ def backtest_momentum(prices, lookback=252, hold_period=63):
 ## 延伸阅读
 
 - [均值回归策略](mean-reversion) — 与动量相反的逆向策略
-- [因子投资](factor-investing) — 系统性因子分析
+- 因子投资 — 系统性因子分析
 - [风险管理](/docs/quant/risk/) — 回撤控制与仓位管理

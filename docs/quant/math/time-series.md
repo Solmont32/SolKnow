@@ -423,6 +423,6 @@ def time_series_diagnostics(residuals):
 
 ## 延伸阅读
 
-- [随机过程](stochastic-processes) — 布朗运动、伊藤引理
-- [统计套利](statistical-arbitrage) — 配对交易、均值回归
-- [投资组合优化](optimization) — 马科维茨模型
+- 随机过程 — 布朗运动、伊藤引理
+- 统计套利 — 配对交易、均值回归
+- 投资组合优化 — 马科维茨模型

@@ -568,5 +568,5 @@ class MeanReversionRiskManager:
 ## 延伸阅读
 
 - [动量策略](momentum) — 趋势延续策略
-- [配对交易](pairs-trading) — 统计套利详解
+- 配对交易 — 统计套利详解
 - [时间序列分析](/docs/quant/math/time-series) — 协整检验、平稳性

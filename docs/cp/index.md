@@ -164,9 +164,9 @@
 | [Codeforces](./codeforces.md) | 比赛频繁，题目质量高 | 全阶段 |
 | [AtCoder](./atcoder.md) | 题目友好，适合入门 | 入门-进阶 |
 | [洛谷](./luogu.md) | 中文社区，题解丰富 | 入门-进阶 |
-| [牛客网](./niuke.md) | 国内比赛多 | 全阶段 |
+| 牛客网 | 国内比赛多 | 全阶段 |
 | [LeetCode](./leetcode.md) | 面试导向 | 入门 |
-| [Virtual Judge](./vjudge.md) | 题目聚合 | 全阶段 |
+| Virtual Judge | 题目聚合 | 全阶段 |
 
 ### 经典教材
 

@@ -70,7 +70,7 @@ description: 致力于打造计算机与数学交叉领域的集成式零基础�
 
 ## 🚀 进阶与专题补充 (Supplements)
 
-- **[实变函数学习路径](/docs/academic-math/real-analysis)**：Lebesgue 测度、Lebesgue 积分与 $L^p$ 空间的连续进阶。
+- **[实变函数学习路径](/docs/academic-math/real-analysis/index)**：Lebesgue 测度、Lebesgue 积分与 $L^p$ 空间的连续进阶。
 
 为了满足更高阶的学习需求，本库额外提供了以下专题：
 
@@ -78,7 +78,7 @@ description: 致力于打造计算机与数学交叉领域的集成式零基础�
 - **[Riemann-Stieltjes 积分](riemann-stieltjes-integral)**：Lebesgue 积分的序曲。
 - **[微分方程 (Differential Equations)](differential-equations)**：从常微分稳定性到偏微分特征理论。
 - **[无穷乘积](infinite-products)**：与级数并行的无限运算。
-- **[点集拓扑学 (Point-Set Topology)](/docs/academic-math/topology)**：从欧氏空间到抽象拓扑空间的基础构建。
+- **[点集拓扑学 (Point-Set Topology)](/docs/academic-math/topology/index)**：从欧氏空间到抽象拓扑空间的基础构建。
 
 ---
 

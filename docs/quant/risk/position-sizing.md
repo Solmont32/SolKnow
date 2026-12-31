@@ -540,6 +540,6 @@ def position_sizing_example():
 
 ## 延伸阅读
 
-- [止损策略](stop-loss) — 单笔交易的风险控制
-- [组合风险管理](portfolio-risk) — 整体风险敞口控制
-- [回撤控制](drawdown-control) — 最大回撤管理
+- 止损策略 — 单笔交易的风险控制
+- 组合风险管理 — 整体风险敞口控制
+- 回撤控制 — 最大回撤管理

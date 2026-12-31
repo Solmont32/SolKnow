@@ -641,5 +641,5 @@ class SlippageModel:
 ## 延伸阅读
 
 - [向量化回测](vectorized) — 快速回测方法
-- [回测陷阱](common-pitfalls) — 避免常见错误
-- [交易成本建模](transaction-costs) — 滑点与手续费
+- 回测陷阱 — 避免常见错误
+- 交易成本建模 — 滑点与手续费

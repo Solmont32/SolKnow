@@ -211,7 +211,7 @@ for train_idx, test_idx in tscv.split(X):
 
 ## 延伸阅读
 
-- [深度学习](/docs/ai/deep-learning/) — 神经网络基础
-- [强化学习](/docs/ai/rl/) — 决策与优化
-- [特征工程实战](/docs/quant/ml/feature-engineering) — 因子挖掘技巧
-- [模型解释性](/docs/quant/ml/interpretability) — SHAP、LIME方法
+- 深度学习 — 神经网络基础
+- 强化学习 — 决策与优化
+- 特征工程实战 — 因子挖掘技巧
+- 模型解释性 — SHAP、LIME方法
