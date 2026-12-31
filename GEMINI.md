@@ -4,16 +4,15 @@
 
 ## 1. 工程规范
 
-项目已建立严谨的 Linting 与 Formatting 规范：
+项目基于 VitePress + Vue 3 + TypeScript，已建立统一的 Formatting 规范：
 
-- **Linting**: 使用 `ESLint` (@typescript-eslint) 确保代码安全。
-- **Formatting**: 使用 `Prettier` 统一代码风格（单引号, 分号, 2空格）。
-- **执行命令**: `npm run typecheck` 进行全量类型检查。
+- **Formatting**: 使用 `Prettier` 统一代码风格（单引号, 分号, 2 空格）。
+- **类型提示**: 由 `tsconfig.json` 提供编辑器级类型检查；构建命令为 `npm run build`（VitePress 生产构建）。
 
 ## 2. 视觉审美标准
 
-- **图标系统**: 全面使用 `lucide-react` 线性图标，禁止在核心 UI 中直接使用 Emoji。
-- **动效库**: 核心入场动效使用 `framer-motion`。
+- **图标系统**: 全面使用 `lucide-vue-next` 线性图标（经 `.vitepress/theme/components/icons.ts` 全局注册），禁止在核心 UI 中直接使用 Emoji。
+- **动效**: 核心入场动效基于 `IntersectionObserver` + CSS 过渡（`.vitepress/theme/composables/useReveal.ts`）。
 - **设计风格**:
   - 导航栏具备 `backdrop-filter: blur(12px)` 的玻璃拟态效果。
   - 核心卡片使用 `var(--solknow-card-shadow)` 和弹性悬停反馈。

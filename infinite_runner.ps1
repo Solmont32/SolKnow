@@ -170,7 +170,7 @@ STANDARDS:
 1. Quality: Rigorous definitions and formal proofs.
 2. Math: Perfect LaTeX ($...$ or $$...$$).
 3. Interaction: Use <details><summary>Check Solution</summary>...</details> for exercises.
-4. Aesthetic: lucide-react icons & framer-motion.
+4. Aesthetic: VitePress + Vue 3 SFC, lucide-vue-next icons, CSS transitions.
 ACTION: Implement fully and mark as '- [x]' in TASKS.md.
 "@
                 & gemini -y -m gemini-3-flash-preview -p $execPrompt
