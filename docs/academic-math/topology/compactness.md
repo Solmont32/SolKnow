@@ -3,8 +3,6 @@ title: 紧致性 (Compactness)
 description: 有限覆盖原理，将无限问题转化为有限问题的关键。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Box, Layers, Maximize, Target } from 'lucide-react';
 
 # 紧致性 (Compactness)
 
@@ -30,7 +28,7 @@ import { Box, Layers, Maximize, Target } from 'lucide-react';
 
 这是点集拓扑学中最深刻的结论之一。
 
-### <Box className="solknow-purple" size={20} inline /> Tychonoff 定理
+### <Box class="solknow-purple" size="20" inline /> Tychonoff 定理
 
 任意数量（甚至是不可数个）紧致空间的积空间，在**积拓扑**下依然是紧致的。
 $$\prod_{\alpha \in I} X_\alpha \text{ is compact } \iff \forall \alpha \in I, X_\alpha \text{ is compact}$$
@@ -68,7 +66,7 @@ $$\prod_{\alpha \in I} X_\alpha \text{ is compact } \iff \forall \alpha \in I, X
 
 > 例子：$\mathbb{R}^n$ 是局部紧致的。
 
-### <Layers className="solknow-blue" size={20} inline /> 单点紧化 (Alexandroff Compactification)
+### <Layers class="solknow-blue" size="20" inline /> 单点紧化 (Alexandroff Compactification)
 
 设 $X$ 是非紧的局部紧致 Hausdorff 空间。构造 $X^* = X \cup \{\infty\}$，定义 $X^*$ 的开集为：
 

@@ -2,7 +2,6 @@
 title: 极限定理 (Limit Theorems)
 ---
 
-import { Code2 } from 'lucide-react';
 
 # 极限定理 (Limit Theorems)
 
@@ -81,7 +80,7 @@ $$\frac{S_n - np}{\sqrt{npq}} \xrightarrow{d} N(0, 1)$$
 
 ---
 
-## 5. 计算验证：大数定律与中心极限定理模拟 <Code2 className="inline-block ml-1" />
+## 5. 计算验证：大数定律与中心极限定理模拟 <Code2 class="inline-block ml-1" />
 
 通过蒙特卡洛模拟，我们可以直观看到样本均值如何趋向于正态分布（CLT）以及如何稳定在期望值（LLN）。
 
@@ -148,7 +147,7 @@ int main() {
 
 ## 6. 经典练习
 
-:::info 练习 1
+::: info 练习 1
 某高校共有 1000 名学生。每名学生在校用餐的概率为 0.6，且各学生是否用餐相互独立。问食堂至少应准备多少份午餐，才能以 95% 以上的概率保证不缺餐？ ($\Phi(1.645) = 0.95$)
 :::
 
@@ -165,7 +164,7 @@ int main() {
 8. 结论：至少准备 626 份餐。
 </details>
 
-:::info 练习 2：蒙特卡洛积分基础
+::: info 练习 2：蒙特卡洛积分基础
 已知大数定律，如何估算 $\int_0^1 f(x) \, dx$？
 :::
 

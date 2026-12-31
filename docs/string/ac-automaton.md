@@ -2,15 +2,13 @@
 title: AC 自动机与多模式匹配
 ---
 
-import { Layers, GitBranch, Cpu, Search, Workflow, Network, Zap, Info, ShieldCheck, Target, Activity } from 'lucide-react';
-import CodeCollapse from '@site/src/components/CodeCollapse';
 
 # AC 自动机：多模式匹配与状态机建模
 
-<div className="flex gap-2 mb-6">
-  <span className="badge badge--primary"><Workflow size={14} className="mr-1" /> 多模式匹配</span>
-  <span className="badge badge--success"><ShieldCheck size={14} className="mr-1" /> DFA 建模</span>
-  <span className="badge badge--info"><Activity size={14} className="mr-1" /> Fail 树理论</span>
+<div class="flex gap-2 mb-6">
+  <span class="badge badge--primary"><Workflow size="14" class="mr-1" /> 多模式匹配</span>
+  <span class="badge badge--success"><ShieldCheck size="14" class="mr-1" /> DFA 建模</span>
+  <span class="badge badge--info"><Activity size="14" class="mr-1" /> Fail 树理论</span>
 </div>
 
 AC 自动机 (Aho-Corasick Automaton) 是处理多模式匹配问题的标准工具。它通过在 Trie 树上引入失配指针 ($fail$)，将模式串集合转化为一个统一的状态机。
@@ -61,6 +59,7 @@ AC 自动机 (Aho-Corasick Automaton) 是处理多模式匹配问题的标准工
 ## 3. 算法实现
 
 <CodeCollapse title="AC 自动机：DFA 化与拓扑优化 (C++)" language="cpp">
+
 
 ```cpp
 struct AC_Automaton {

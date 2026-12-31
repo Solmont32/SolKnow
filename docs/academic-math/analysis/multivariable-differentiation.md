@@ -2,7 +2,6 @@
 title: 多元函数微分学 (Multivariable Differentiation)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第十七章 多元函数微分学
 
@@ -137,7 +136,7 @@ $$f(x_0+h, y_0+k) - f(x_0, y_0) \approx \frac{1}{2} (Ah^2 + 2Bhk + Ck^2)$$
 
 ## 六、 章内专题练习 (In-Chapter Exercises)
 
-:::tip 练习说明
+::: tip 练习说明
 以下练习覆盖了多元微分的核心计算与判定技巧。
 :::
 

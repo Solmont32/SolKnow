@@ -3,9 +3,6 @@ title: 扫描线技巧 (Scanning Line)
 description: 降维打击、区间覆盖维护与几何面积并求解。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import CodeCollapse from '@site/src/components/CodeCollapse';
-import { MoveRight, Zap, Activity, BookOpen, Layers, ShieldAlert, Scale } from 'lucide-react';
 
 # 扫描线技巧 (Scanning Line)
 
@@ -49,6 +46,7 @@ import { MoveRight, Zap, Activity, BookOpen, Layers, ShieldAlert, Scale } from '
 ## 3. 教材级核心代码实现 (C++)
 
 <CodeCollapse title="扫描线求矩形面积并 (Area Union) 完整实现" language="cpp">
+
 
 ```cpp
 struct Edge {
@@ -111,6 +109,7 @@ void update(int u, int l, int r, int val) {
 
 <CodeCollapse title="线段树维护覆盖连通段数" language="cpp">
 
+
 ```cpp
 struct Node {
     int l, r, cnt, num;
@@ -166,6 +165,6 @@ void pushup(int u) {
 
 ## 🎯 模块导航
 
-- <MoveRight className="inline-block w-4 h-4 mr-1 text-blue-500" /> [计算几何基础](index) - 原语与精度控制。
-- <Layers className="inline-block w-4 h-4 mr-1 text-emerald-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何结构构建。
-- <ShieldAlert className="inline-block w-4 h-4 mr-1 text-red-500" /> [数据结构：线段树](../ds/segtree) - 扫描线的基础设施。
+- <MoveRight class="inline-block w-4 h-4 mr-1 text-blue-500" /> [计算几何基础](index) - 原语与精度控制。
+- <Layers class="inline-block w-4 h-4 mr-1 text-emerald-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何结构构建。
+- <ShieldAlert class="inline-block w-4 h-4 mr-1 text-red-500" /> [数据结构：线段树](../ds/segtree) - 扫描线的基础设施。

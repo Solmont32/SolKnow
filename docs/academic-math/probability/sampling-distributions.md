@@ -2,7 +2,6 @@
 title: 抽样分布 (Sampling Distributions)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 抽样分布 (Sampling Distributions)
 
@@ -23,7 +22,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - **样本 $k$ 阶原点矩**：$A_k = \frac{1}{n} \sum_{i=1}^n X_i^k$
 
 <KnowledgeCard type="warning" title="分母为 n-1">
+
 样本方差 $S^2$ 的分母为 $n-1$ 是为了保证其为总体方差 $\sigma^2$ 的 **无偏估计**。
+
 </KnowledgeCard>
 
 ## 3. 三大抽样分布
@@ -61,7 +62,7 @@ $$F = \frac{U/n_1}{V/n_2} \sim F(n_1, n_2)$$
 
 ## 5. 经典练习
 
-:::info 练习 1
+::: info 练习 1
 设 $X_1, \dots, X_9$ 为来自 $N(0, 1)$ 的样本，令 $Y = \frac{X_1 + \dots + X_6}{\sqrt{X_7^2 + X_8^2 + X_9^2}}$。求使得 $cY \sim t(n)$ 的常数 $c$ 及自由度 $n$。
 :::
 

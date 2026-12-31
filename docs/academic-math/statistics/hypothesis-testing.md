@@ -2,7 +2,6 @@
 title: 假设检验 (Hypothesis Testing)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 假设检验 (Hypothesis Testing)
 
@@ -17,8 +16,10 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 ### 1.2 两类错误 (Type I & II Errors)
 
 <KnowledgeCard type="warning" title="错误辨析">
+
 - **第一类错误 (Type I, $\alpha$)**: $H_0$ 为真，但拒绝了 $H_0$（弃真）。
 - **第二类错误 (Type II, $\beta$)**: $H_0$ 为假，但接受了 $H_0$（取伪）。
+
 </KnowledgeCard>
 
 **注**: 在样本量 $n$ 固定时，$\alpha$ 和 $\beta$ 不能同时减小。通常控制 $\alpha$，在此前提下使 $\beta$ 尽量小。

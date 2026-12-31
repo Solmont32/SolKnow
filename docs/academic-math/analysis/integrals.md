@@ -2,7 +2,6 @@
 title: 定积分：Riemann 积分、性质与微积分基本定理 (Definite Integrals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 定积分：Riemann 积分、性质与微积分基本定理
 

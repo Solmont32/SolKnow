@@ -2,7 +2,6 @@
 title: 竞赛几何：平移对称与最短路径构造
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 竞赛几何：平移对称与最短路径构造
 
@@ -30,7 +29,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - 通过平移保持长度和角度，常把“多段和”转为“单段长度”。
 
 <KnowledgeCard type="tip" title="识别信号">
+
 题目出现“经过边界某点最短”“折线和最小”“平行且等长”时，优先尝试平移或对称构造，再用直线最短定结论。
+
 </KnowledgeCard>
 
 ---

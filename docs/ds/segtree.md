@@ -2,12 +2,11 @@
 title: 线段树 (Segment Tree)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Layers, Zap, ShieldCheck, BoxSelect, Code2, Sigma, Binary, Cpu, LayoutGrid, Maximize2, GitMerge, TrendingUp, CheckCircle2 } from 'lucide-react';
 
 # 线段树 (Segment Tree): 区间维护的工业级标准
 
 <KnowledgeCard type="info" title="代数抽象：蒙耐德与算子作用">
+
 从代数结构看，线段树维护的是一个**蒙耐德 (Monoid)** $(M, \oplus)$ 上的元素。
 1. **结合律**: $(a \oplus b) \oplus c = a \oplus (b \oplus c)$。
 2. **单位元**: 存在 $e \in M$ 满足 $a \oplus e = e \oplus a = a$。
@@ -15,6 +14,7 @@ import { Layers, Zap, ShieldCheck, BoxSelect, Code2, Sigma, Binary, Cpu, LayoutG
 - **复合性**: $f_1 \circ (f_2 \circ a) = (f_1 \circ f_2) \circ a$。
 - **分配律**: $f \circ (a \oplus b) = (f \circ a) \oplus (f \circ b)$。
 满足上述性质的任何区间问题均可用线段树在 $O(\log N)$ 内解决。
+
 </KnowledgeCard>
 
 ---

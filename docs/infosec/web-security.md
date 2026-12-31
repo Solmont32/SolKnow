@@ -3,9 +3,6 @@ title: Web 安全与协议对垒 (Web Security & Protocols)
 description: 从攻击面量化评估、身份验证形式化到现代浏览器防御沙箱
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Globe, ShieldAlert, Key, Zap, Lock, RefreshCcw, Target, ShieldCheck, Layers, Network } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 # Web 安全：架构信任与协议形式化验证
 

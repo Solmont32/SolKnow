@@ -2,17 +2,18 @@
 title: 定积分的高级应用：几何与物理的微元重构 (Applications of Definite Integrals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 定积分的高级应用：几何与物理的微元重构
 
 定积分真正的威力在于它的“微元法”（元素法）。任何一个能够被无限分割，且每一微小部分的贡献可以线性叠加的物理或几何量，都可以用定积分来精确计算。本章将对标《数学分析》Ch 10，深入探讨如何建立积分模型，并给出严格的微元推导。
 
-<KnowledgeCard title="微元法 (Differential Element Method) 核心思想" icon="Infinity">
+<KnowledgeCard title="微元法 (Differential Element Method) 核心思想">
+
 **步骤**：
 1. **分割**：选取积分变量 $x \in [a, b]$，将区间无限细分。
 2. **近似**：在微小区间 $[x, x+dx]$ 上，将目标量的变化量 $\Delta Q$ 近似为关于 $dx$ 的线性项 $dQ = f(x)dx$（即微分）。
 3. **求和与极限**：将所有微元累加并取极限，即得到积分式 $Q = \int_a^b f(x) dx$。
+
 </KnowledgeCard>
 
 ## 一、 几何应用模型与推导

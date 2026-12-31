@@ -1,20 +1,15 @@
 ---
 title: 搜索算法精要：从启发式搜索到 A* 与 IDA*
-sidebar_position: 2
 ---
 
-import { Search, Zap, Target, Thermometer, Box, ArrowRightCircle, Layers, ShieldCheck, Activity, Cpu, Database, Swords, Microscope, TrendingUp, Binary, Info, BookOpen, Calculator, RefreshCcw, CheckCircle2 } from 'lucide-react';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import CodeCollapse from '@site/src/components/CodeCollapse';
-import ComplexityAnalysis from '@site/src/components/ComplexityAnalysis';
 
-# <Target className="inline-block mr-2 mb-1 text-purple-500" /> 搜索算法精要 (Search Essentials)
+# <Target class="inline-block mr-2 mb-1 text-purple-500" /> 搜索算法精要 (Search Essentials)
 
 > **导语**：搜索 (Search) 是计算科学中处理“NP-Hard”问题的最后一道防线。从初等的 BFS/DFS 到启发式引导的 A*，再到处理海量状态空间的 IDA*，其核心在于通过**数学约束**压缩搜索树的宽度与深度。
 
 ---
 
-## 零、 <Layers className="inline-block mr-2 mb-1 text-blue-400" /> 状态空间建模与复杂度
+## 零、 <Layers class="inline-block mr-2 mb-1 text-blue-400" /> 状态空间建模与复杂度
 
 ### 1. 形式化定义：五元组模型 $\mathcal{M}$
 一个搜索问题可严格定义为 $\mathcal{M} = \langle S, A, T, s_0, G \rangle$：
@@ -29,12 +24,14 @@ import ComplexityAnalysis from '@site/src/components/ComplexityAnalysis';
 $$N = 1 + b^* + (b^*)^2 + \dots + (b^*)^d$$
 
 <KnowledgeCard type="complexity" title="有效分支因子 b* 的意义">
+
 在无启发式的暴力搜索中，$b^*$ 等于状态转移的平均度数。通过设计高效的启发式函数，我们的目标是使 $b^* \to 1$。即使 $b^*$ 从 3.0 降低到 1.1，在深度 $d=50$ 时，搜索空间将从 $10^{23}$ 压缩到 $10^2$ 级别，这是指数级优化的威力。
+
 </KnowledgeCard>
 
 ---
 
-## 一、 <ShieldCheck className="inline-block mr-2 mb-1 text-green-500" /> 剪枝策略：形式化逻辑与安全性证明
+## 一、 <ShieldCheck class="inline-block mr-2 mb-1 text-green-500" /> 剪枝策略：形式化逻辑与安全性证明
 
 剪枝的本质是根据已知信息，证明搜索树的某个子树中不包含最优解（或任何可行解）。
 
@@ -54,6 +51,7 @@ $$N = 1 + b^* + (b^*)^2 + \dots + (b^*)^d$$
 若 $\neg \Phi(s)$，则对于所有后继 $s'$，必有 $\neg \Phi(s')$。此时可安全剪枝。
 
 <CodeCollapse title="经典案例：木棒拼接 (Sticks) 剪枝证明" language="cpp">
+
 
 ```cpp
 /**
@@ -84,16 +82,18 @@ bool dfs(int cnt, int cur, int last) {
 
 ---
 
-## 二、 <Target className="inline-block mr-2 mb-1 text-red-500" /> A* 算法：一致性分析与单调性
+## 二、 <Target class="inline-block mr-2 mb-1 text-red-500" /> A* 算法：一致性分析与单调性
 
 ### 1. 可接受性 vs. 一致性
 - **可接受性 (Admissibility)**：$h(n) \le h^*(n)$。保证找到最优解。
 - **一致性 (Consistency / Monotonicity)**：$h(n) \le c(n, a, n') + h(n')$。
 
 <KnowledgeCard type="theorem" title="一致性与三角不等式">
+
 一致性等价于在状态空间图中，$h(n)$ 满足三角不等式。
 若 $h$ 是一致的，则 $f(n)$ 沿任何搜索路径是非递减的。
 **推论**：若 $h$ 一致，则当 A* 扩展到一个节点 $n$ 时，已经找到了到达 $n$ 的最短路径，因此**无需在发现更短路径时重新打开 CLOSED 集中的节点**。
+
 </KnowledgeCard>
 
 ### 2. 一致性推导 $f(n)$ 单调性
@@ -104,7 +104,7 @@ $\therefore f(n') \ge g(n) + h(n) = f(n)$。
 
 ---
 
-## 三、 <Zap className="inline-block mr-2 mb-1 text-yellow-500" /> IDA* 与迭代加深收敛验证
+## 三、 <Zap class="inline-block mr-2 mb-1 text-yellow-500" /> IDA* 与迭代加深收敛验证
 
 IDA* (Iterative Deepening A*) 将 DFS 的空间优势与 A* 的启发式引导结合。
 
@@ -122,6 +122,7 @@ $$\frac{N_{ID}}{N_{BFS}} \approx \frac{b}{b-1}$$
 **理由**：IDA* 按 $f$ 值的阈值 $L$ 从小到大进行搜索。若存在一个代价更小的最优解 $C^*$，它必定在阈值 $L=C^*$ 的迭代中被发现。
 
 <CodeCollapse title="IDA* 解决 15-数码（C++ 核心逻辑）" language="cpp">
+
 
 ```cpp
 int get_h() {
@@ -154,7 +155,7 @@ int solve(int dep, int limit, int prev) {
 
 ---
 
-## 四、 <Microscope className="inline-block mr-2 mb-1 text-blue-500" /> 高级课题：双向搜索与状态压缩
+## 四、 <Microscope class="inline-block mr-2 mb-1 text-blue-500" /> 高级课题：双向搜索与状态压缩
 
 ### 1. 双向 A* (Bidirectional A*)
 同时从 $s_0 \to G$ 和 $G \to s_0$ 搜索。当两个前沿相遇时停止。

@@ -2,8 +2,6 @@
 title: 代码优化 (Code Optimization)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Zap, Repeat, GitBranch, Minimize2 } from 'lucide-react';
 
 # 代码优化
 

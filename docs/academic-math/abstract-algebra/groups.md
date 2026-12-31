@@ -1,12 +1,9 @@
 ---
 title: 群论 (Groups)
-sidebar_position: 1
 ---
 
-import { Code2, ShieldCheck, Zap, Layers, Share2 } from 'lucide-react';
-import { motion } from 'framer-motion';
 
-# <Code2 className="inline-block mr-2 mb-1" /> 群论 (Group Theory)
+# <Code2 class="inline-block mr-2 mb-1" /> 群论 (Group Theory)
 
 群论研究“带运算的集合”所蕴含的代数结构与对称性，是现代代数的基石。
 
@@ -25,7 +22,7 @@ import { motion } from 'framer-motion';
 
 若群 $G$ 满足交换律，即 $\forall a, b \in G, ab = ba$，则称 $G$ 为 **阿贝尔群**。
 
-## 2. 子群、陪集与拉格朗日定理 <ShieldCheck className="inline-block ml-1" />
+## 2. 子群、陪集与拉格朗日定理 <ShieldCheck class="inline-block ml-1" />
 
 ### 2.1 子群 (Subgroups)
 
@@ -47,7 +44,7 @@ import { motion } from 'framer-motion';
 
 - **商群 (Quotient Group)**: 若 $H \trianglelefteq G$，则陪集集合 $G/H = \{gH \mid g \in G\}$ 在运算 $(aH)(bH) = (ab)H$ 下构成群。
 
-## 3. 同态、同构与基本定理 <Layers className="inline-block ml-1" />
+## 3. 同态、同构与基本定理 <Layers class="inline-block ml-1" />
 
 ### 3.1 群同态与同态核
 
@@ -80,7 +77,7 @@ $$(G/N) / (M/N) \cong G / M$$
 
 ---
 
-## 4. 计算验证：C++ 群论性质检查器 <Code2 className="inline-block ml-1" />
+## 4. 计算验证：C++ 群论性质检查器 <Code2 class="inline-block ml-1" />
 
 群的性质可以通过 Cayley 表（运算表）进行机械化验证。以下是一个验证有限集合在给定运算下是否构成群的 C++ 程序示例。
 
@@ -154,7 +151,7 @@ int main() {
 
 ---
 
-## 5. 跨领域映射 <Layers className="inline-block ml-1" />
+## 5. 跨领域映射 <Layers class="inline-block ml-1" />
 
 | 领域               | 对应概念                | 说明                                                 |
 | :----------------- | :---------------------- | :--------------------------------------------------- |
@@ -167,7 +164,7 @@ int main() {
 
 ## 6. 经典例题
 
-:::info 例题 1 (拉格朗日定理应用)
+::: info 例题 1 (拉格朗日定理应用)
 设 $G$ 是有限群，证明：对任意 $g \in G$，有 $g^{|G|} = e$。
 :::
 
@@ -179,7 +176,7 @@ int main() {
 
 </details>
 
-:::info 例题 2 (正规子群判定)
+::: info 例题 2 (正规子群判定)
 证明：若 $H$ 是 $G$ 的唯一 $n$ 阶子群，则 $H \trianglelefteq G$。
 :::
 
@@ -194,7 +191,7 @@ int main() {
 
 ## 5. 强化练习
 
-:::info 练习 1 (同态性质)
+::: info 练习 1 (同态性质)
 证明：同态映射 $\varphi$ 的核 $\ker \varphi$ 必定是正规子群。
 :::
 
@@ -206,7 +203,7 @@ int main() {
 故 $gng^{-1} \in \ker \varphi$，满足正规子群定义。
 </details>
 
-:::info 练习 2 (循环群同构)
+::: info 练习 2 (循环群同构)
 证明：任何无限循环群都同构于整数加法群 $(\mathbb{Z}, +)$。
 :::
 

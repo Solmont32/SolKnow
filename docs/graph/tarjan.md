@@ -2,17 +2,14 @@
 title: Tarjan 算法：连通性、双连通分量与 2-SAT
 ---
 
-import { GitMerge, Layers, ShieldAlert, Share2, Zap, LayoutGrid, CircleDot, Network, GitBranch, Sigma, BookOpen, Target, Workflow, ShieldCheck } from 'lucide-react';
-import ComplexityAnalysis from '@site/src/components/ComplexityAnalysis';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
-# <GitMerge className="inline-block mr-2 mb-1 text-purple-600" /> Tarjan 算法与连通性 (Connectivity)
+# <GitMerge class="inline-block mr-2 mb-1 text-purple-600" /> Tarjan 算法与连通性 (Connectivity)
 
 Tarjan 算法是图论中处理连通性的基石。它不仅能在线性时间内求出强连通分量 (SCC)，更能通过 DFS 树的属性判定割点、桥以及各种双连通分量 (BCC)。
 
 ---
 
-## 一、 <Sigma className="inline-block mr-2 mb-1 text-blue-500" /> 形式化理论体系
+## 一、 <Sigma class="inline-block mr-2 mb-1 text-blue-500" /> 形式化理论体系
 
 ### 1. DFS 树边集分类 (Edge Classification)
 在有向图的 DFS 过程中，边集 $E$ 被划分为四类，这是拓扑分析的关键：
@@ -28,7 +25,7 @@ $$low[u] = \min \begin{cases} dfn[u] \\ \min \{ dfn[v] \mid (u, v) \text{ 为后
 
 ---
 
-## 二、 <ShieldCheck className="inline-block mr-2 mb-1 text-green-500" /> 连通性性质推导
+## 二、 <ShieldCheck class="inline-block mr-2 mb-1 text-green-500" /> 连通性性质推导
 
 ### 1. 割点 (Cut-vertex) 的判定
 **定理 2.1**：在无向图 $G$ 的 DFS 树中，节点 $u$ 是割点当且仅当满足以下任一条件：
@@ -48,7 +45,8 @@ $$low[v] > dfn[u]$$
 ### 3. 强连通分量 (SCC) 的逻辑验证
 **命题**：如果 $low[u] = dfn[u]$，则 $u$ 是一个强连通分量在 DFS 树中最先被访问的节点（根）。
 
-<KnowledgeCard title="SCC 单调性与拓扑序验证 (Monotonicity Verification)" icon={<ShieldCheck size={20} />}>
+<KnowledgeCard title="SCC 单调性与拓扑序验证 (Monotonicity Verification)">
+
 **1. 栈的单调性**：
 在 Tarjan 过程中，栈内节点的 $dfn$ 值是严格递增的。当发现 $low[u] = dfn[u]$ 时，栈顶到 $u$ 的所有点构成一个 SCC。
 **2. 拓扑序单调性 (SCC ID Properties)**：
@@ -57,11 +55,12 @@ Tarjan 算法求出的 SCC 编号顺序，恰好是原图缩点后构成的 DAG 
 - 考虑两个 SCC $C_1, C_2$，存在边 $C_1 \to C_2$。
 - 在 DFS 过程中，由于 $C_2$ 在拓扑序后方，$C_2$ 会在 $C_1$ 的递归回溯过程中更早地被完整识别（即 $low = dfn$ 满足），从而更早出栈并分配更小的 `scc_id`。
 - 因此，`scc_id[C_2] < scc_id[C_1]`，这在 2-SAT 构造解时至关重要。
+
 </KnowledgeCard>
 
 ---
 
-## 三、 <Workflow className="inline-block mr-2 mb-1 text-purple-500" /> 2-SAT 约束满足问题
+## 三、 <Workflow class="inline-block mr-2 mb-1 text-purple-500" /> 2-SAT 约束满足问题
 
 2-SAT 是一类特殊的布尔约束满足问题，每个约束形如 $(x_i \lor x_j)$。
 
@@ -76,11 +75,13 @@ $(x_i \lor x_j) \iff (\neg x_i \to x_j) \land (\neg x_j \to x_i)$。
 
 ---
 
-## 三、 <Zap className="inline-block mr-2 mb-1 text-amber-500" /> 边双连通分量 (e-BCC) 与桥
+## 三、 <Zap class="inline-block mr-2 mb-1 text-amber-500" /> 边双连通分量 (e-BCC) 与桥
 
-<KnowledgeCard title="桥的判定准则" icon={<ShieldAlert size={20} />}>
+<KnowledgeCard title="桥的判定准则">
+
 边 $(u, v)$ 是桥 $\iff$ $low[v] > dfn[u]$。
 这意味着从 $v$ 出发的任何路径都无法回到 $u$ 或其祖先，除去 $(u, v)$ 后 $v$ 所在子树即孤立。
+
 </KnowledgeCard>
 
 ---
@@ -132,7 +133,7 @@ struct TarjanBCC {
 
 ---
 
-## 五、 <Target className="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
+## 五、 <Target class="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
 
 ### 练习 1：圆方树 (Block-Cut Tree)
 如何查询无向图中两点间所有简单路径的必经点？

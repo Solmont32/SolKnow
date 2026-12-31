@@ -2,18 +2,16 @@
 title: 编译原理 (Compiler Principles)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { FileCode, Workflow, Cpu, Layers, GitBranch, Terminal } from 'lucide-react';
 
 # 编译原理
 
 编译器是将高级编程语言翻译为机器可执行代码的系统程序。理解编译原理有助于写出更高效的代码，并深入理解编程语言的本质。
 
-<div className="flex flex-wrap gap-2 mb-6">
-  <KnowledgeCard title="词法分析" icon={<FileCode className="text-blue-500" />} description="将源代码转为Token序列" />
-  <KnowledgeCard title="语法分析" icon={<GitBranch className="text-green-500" />} description="构建抽象语法树(AST)" />
-  <KnowledgeCard title="代码优化" icon={<Workflow className="text-purple-500" />} description="提升代码执行效率" />
-  <KnowledgeCard title="代码生成" icon={<Cpu className="text-orange-500" />} description="生成目标机器代码" />
+<div class="flex flex-wrap gap-2 mb-6">
+  <KnowledgeCard title="词法分析" description="将源代码转为Token序列" />
+  <KnowledgeCard title="语法分析" description="构建抽象语法树(AST)" />
+  <KnowledgeCard title="代码优化" description="提升代码执行效率" />
+  <KnowledgeCard title="代码生成" description="生成目标机器代码" />
 </div>
 
 ---

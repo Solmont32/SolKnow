@@ -3,7 +3,6 @@ title: 分析学不等式 (Analytic Inequalities)
 description: 系统化梳理分析学中核心不等式理论：从代数基础到 L^p 空间，包含 Young, Hölder, Minkowski, Jensen 的严密证明。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 分析学不等式全书
 

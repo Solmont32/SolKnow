@@ -2,17 +2,17 @@
 title: 并查集 (Disjoint Set Union)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { GitMerge, Users, Zap, ShieldCheck, Sigma, Network, Database, Boxes, TrendingUp, CheckCircle2 } from 'lucide-react';
 
 # 并查集 (DSU): 集合关系的维护艺术
 
 <KnowledgeCard type="info" title="数学定义：等价关系">
+
 并查集（Disjoint Set Union, DSU）是一种维护**等价关系 (Equivalence Relation)** 的高效数据结构。对于集合 $S$ 上的二元关系 $\sim$，它支持：
 1. **Reflexivity (自反性)**: $a \sim a$
 2. **Symmetry (对称性)**: $a \sim b \iff b \sim a$
 3. **Transitivity (传递性)**: $a \sim b \land b \sim c \implies a \sim c$
 并查集通过维护**连通分量 (Connected Components)** 来动态判定两个元素是否属于同一个等价类。
+
 </KnowledgeCard>
 
 ---

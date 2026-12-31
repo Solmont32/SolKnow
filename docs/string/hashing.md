@@ -2,15 +2,13 @@
 title: 字符串哈希与随机化
 ---
 
-import { Hash, ShieldCheck, Zap, Info, Cpu, Target, Activity } from 'lucide-react';
-import CodeCollapse from '@site/src/components/CodeCollapse';
 
 # 字符串哈希：高效判等与碰撞分析
 
-<div className="flex gap-2 mb-6">
-  <span className="badge badge--primary"><Hash size={14} className="mr-1" /> 多项式哈希</span>
-  <span className="badge badge--success"><ShieldCheck size={14} className="mr-1" /> 双哈希策略</span>
-  <span className="badge badge--info"><Activity size={14} className="mr-1" /> 碰撞概率分析</span>
+<div class="flex gap-2 mb-6">
+  <span class="badge badge--primary"><Hash size="14" class="mr-1" /> 多项式哈希</span>
+  <span class="badge badge--success"><ShieldCheck size="14" class="mr-1" /> 双哈希策略</span>
+  <span class="badge badge--info"><Activity size="14" class="mr-1" /> 碰撞概率分析</span>
 </div>
 
 字符串哈希将任意长度的字符串映射为固定范围的整数，通过 $O(1)$ 的数值比较替代 $O(L)$ 的字符比较，是处理字符串判等、重复性检测的有力武器。
@@ -59,6 +57,7 @@ const ull base = uniform_int_distribution<ull>(131, 10007)(rng);
 ## 3. 算法实现
 
 <CodeCollapse title="可靠双哈希模板 (C++)" language="cpp">
+
 
 ```cpp
 typedef unsigned long long ull;

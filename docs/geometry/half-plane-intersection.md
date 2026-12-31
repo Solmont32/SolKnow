@@ -3,9 +3,6 @@ title: 半平面交 (Half-plane Intersection)
 description: 极角排序、双端队列维护与线性约束求解证明。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import CodeCollapse from '@site/src/components/CodeCollapse';
-import { Target, ShieldCheck, Activity, BookOpen, Layers, ShieldAlert, Scale } from 'lucide-react';
 
 # 半平面交 (Half-plane Intersection)
 
@@ -56,6 +53,7 @@ $$\delta(P) \approx \frac{L \cdot \epsilon_{mach}}{\sin \theta}$$
 ## 3. 教材级核心算法实现 (C++)
 
 <CodeCollapse title="半平面交 (Incremental Algorithm) 完整实现" language="cpp">
+
 
 ```cpp
 struct Line {
@@ -124,6 +122,7 @@ vector<Point> halfPlaneIntersection(vector<Line>& L) {
 
 <CodeCollapse title="多边形核判定" language="cpp">
 
+
 ```cpp
 bool hasKernel(const vector<Point>& poly) {
     int n = poly.size();
@@ -152,6 +151,7 @@ bool hasKernel(const vector<Point>& poly) {
 <summary>Check Solution</summary>
 
 <CodeCollapse title="半平面平移封装" language="cpp">
+
 
 ```cpp
 Line moveLeft(Line L, DB d) {
@@ -184,6 +184,6 @@ Line moveLeft(Line L, DB d) {
 
 ## 🎯 模块导航
 
-- <Target className="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何基础。
-- <Layers className="inline-block w-4 h-4 mr-1 text-emerald-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 求解极值问题。
-- <ShieldAlert className="inline-block w-4 h-4 mr-1 text-red-500" /> [计算几何基础](index) - 精度控制策略。
+- <Target class="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何基础。
+- <Layers class="inline-block w-4 h-4 mr-1 text-emerald-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 求解极值问题。
+- <ShieldAlert class="inline-block w-4 h-4 mr-1 text-red-500" /> [计算几何基础](index) - 精度控制策略。

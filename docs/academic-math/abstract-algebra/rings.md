@@ -1,11 +1,9 @@
 ---
 title: 环论 (Rings)
-sidebar_position: 2
 ---
 
-import { Infinity, Layers, Target, Boxes } from 'lucide-react';
 
-# <Infinity className="inline-block mr-2 mb-1" /> 环论 (Ring Theory)
+# <Infinity class="inline-block mr-2 mb-1" /> 环论 (Ring Theory)
 
 环论研究具备加法与乘法两种运算的代数结构，是联结算术、几何与代数的桥梁。
 
@@ -17,7 +15,7 @@ import { Infinity, Layers, Target, Boxes } from 'lucide-react';
 - **除环 (Division Ring)**: 每一个非零元都可逆的环。
 - **域 (Field)**: 交换的除环。
 
-## 2. 理想与商环 <Target className="inline-block ml-1" />
+## 2. 理想与商环 <Target class="inline-block ml-1" />
 
 ### 2.1 理想的定义
 
@@ -30,7 +28,7 @@ import { Infinity, Layers, Target, Boxes } from 'lucide-react';
 - **极大理想 (Maximal Ideal)**: 若不存在理想 $J$ 使得 $I \subset J \subset R$，则称 $I$ 为极大理想。
   - **性质**: $R/M$ 是域 $\iff M$ 是极大理想。
 
-## 3. 环同构定理与中国剩余定理 <Layers className="inline-block ml-1" />
+## 3. 环同构定理与中国剩余定理 <Layers class="inline-block ml-1" />
 
 ### 3.1 环同态与同态基本定理
 
@@ -51,7 +49,7 @@ $$R / (I_1 \cap I_2 \cap \dots \cap I_n) \cong R/I_1 \times R/I_2 \times \dots \
 
 ## 4. 经典例题
 
-:::info 例题 1 (极大理想判定)
+::: info 例题 1 (极大理想判定)
 证明：在整数环 $\mathbb{Z}$ 中，$n\mathbb{Z}$ 是极大理想当且仅当 $n$ 是素数。
 :::
 
@@ -65,7 +63,7 @@ $$R / (I_1 \cap I_2 \cap \dots \cap I_n) \cong R/I_1 \times R/I_2 \times \dots \
 
 </details>
 
-:::info 例题 2 (不可约多项式)
+::: info 例题 2 (不可约多项式)
 证明：若 $f(x) \in F[x]$ 是不可约多项式，则 $(f(x))$ 是极大理想。
 :::
 
@@ -81,7 +79,7 @@ $$R / (I_1 \cap I_2 \cap \dots \cap I_n) \cong R/I_1 \times R/I_2 \times \dots \
 
 ## 5. 强化练习
 
-:::info 练习 1 (幂零元与理想)
+::: info 练习 1 (幂零元与理想)
 设 $R$ 是交换环。证明：$R$ 中所有幂零元的集合 $\operatorname{Nil}(R)$ 是 $R$ 的一个理想。
 :::
 
@@ -93,7 +91,7 @@ $$R / (I_1 \cap I_2 \cap \dots \cap I_n) \cong R/I_1 \times R/I_2 \times \dots \
 故 $\operatorname{Nil}(R)$ 是理想。
 </details>
 
-:::info 练习 2 (商环结构)
+::: info 练习 2 (商环结构)
 描述商环 $\mathbb{Z}[x] / (x^2+1, 3)$ 的结构。
 :::
 

@@ -2,7 +2,6 @@
 title: 从韦达定理到牛顿公式
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 从韦达定理到牛顿公式
 
@@ -24,5 +23,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 $$p_k - e_1 p_{k-1} + e_2 p_{k-2} - \dots + (-1)^k k e_k = 0$$
 
 <KnowledgeCard type="contest" title="竞赛应用">
+
 利用牛顿公式，我们可以在不知道具体根的情况下，通过系数快速计算根的高次幂和。
+
 </KnowledgeCard>

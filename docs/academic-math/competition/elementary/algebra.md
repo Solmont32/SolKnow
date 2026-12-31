@@ -2,7 +2,6 @@
 title: 奥数代数：巧算、数列与裂项
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 奥数代数：巧算、数列与裂项
 
@@ -35,7 +34,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - 逆推：从最后一步倒推到初始状态。
 
 <KnowledgeCard type="tip" title="先看结构再算">
+
 遇到长算式，先问“能不能改写”，再问“怎么算”。多数奥数代数题，观察比运算更关键。
+
 </KnowledgeCard>
 
 ## 二、教材化例题

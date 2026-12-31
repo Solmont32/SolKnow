@@ -2,7 +2,6 @@
 title: 竞赛组合：母函数、图论与递推
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 竞赛组合：母函数、图论与递推
 
@@ -75,7 +74,9 @@ $$
   且满足递推式：$D_n = (n-1)(D_{n-1} + D_{n-2})$。
 
 <KnowledgeCard type="contest" title="竞赛策略">
+
 组合题先做“题型归类”：计数恒等式优先双计数，存在性优先抽屉原理，序列问题优先递推/母函数，涉及排除多个属性的计数优先容斥原理。
+
 </KnowledgeCard>
 
 ---

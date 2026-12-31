@@ -2,8 +2,6 @@
 title: 语法分析 (Syntax Analysis)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { GitBranch, TreePine, ArrowDown, AlertCircle } from 'lucide-react';
 
 # 语法分析
 

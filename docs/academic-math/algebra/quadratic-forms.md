@@ -2,7 +2,6 @@
 title: 二次型 (Quadratic Forms)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 二次型 (Quadratic Forms)
 
@@ -66,7 +65,9 @@ $$
 3. **合同准则**：$A$ 正定 $\iff A \simeq I$（即正惯性指数 $p=n$）。
 
 <KnowledgeCard type="warning" title="易错点">
+
 顺序主子式全 $\ge 0$ **不能**推导出半正定。半正定要求**所有**子式（而不只是顺序主子式）均 $\ge 0$。
+
 </KnowledgeCard>
 
 ## 5. 例题

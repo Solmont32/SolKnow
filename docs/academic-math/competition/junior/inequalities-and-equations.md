@@ -2,7 +2,6 @@
 title: 竞赛专题：不等式与函数方程
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 竞赛专题：不等式与函数方程
 
@@ -31,7 +30,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - 迭代型：$f(f(x))$ 通常先求不动点，再讨论单调与值域。
 
 <KnowledgeCard type="tip" title="竞赛习惯">
+
 函数方程题先做三步：取特殊值（如 0、1、-x）-> 做对称替换 -> 验证候选解。
+
 </KnowledgeCard>
 
 ---

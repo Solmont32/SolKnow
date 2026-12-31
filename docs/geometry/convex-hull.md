@@ -3,9 +3,6 @@ title: 凸包算法 (Convex Hull)
 description: Andrew's 算法、拓扑性质证明与几何鲁棒性边界分析。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import CodeCollapse from '@site/src/components/CodeCollapse';
-import { Waypoints, ShieldCheck, Zap, PenTool, Activity, BookOpen, Scale } from 'lucide-react';
 
 # 凸包算法 (Convex Hull)
 
@@ -68,6 +65,7 @@ Andrew 算法通过将凸包分解为**上凸壳（Upper Hull）**和**下凸壳
 
 <CodeCollapse title="Andrew 算法 (Monotone Chain) 完整实现" language="cpp">
 
+
 ```cpp
 vector<Point> getConvexHull(vector<Point>& p) {
     int n = p.size(), k = 0;
@@ -117,6 +115,7 @@ vector<Point> getConvexHull(vector<Point>& p) {
 
 <CodeCollapse title="O(log N) 凸包内部判定" language="cpp">
 
+
 ```cpp
 bool isPointInConvex(const vector<Point>& h, Point p) {
     int n = h.size();
@@ -151,6 +150,7 @@ bool isPointInConvex(const vector<Point>& h, Point p) {
 <summary>Check Solution</summary>
 
 <CodeCollapse title="闵可夫斯基和实现" language="cpp">
+
 
 ```cpp
 vector<Point> MinkowskiSum(vector<Point>& A, vector<Point>& B) {
@@ -195,6 +195,6 @@ vector<Point> MinkowskiSum(vector<Point>& A, vector<Point>& B) {
 
 ## 🎯 模块导航
 
-- <Zap className="inline-block w-4 h-4 mr-1 text-yellow-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 凸包直径与最小外接矩形。
-- <ShieldCheck className="inline-block w-4 h-4 mr-1 text-green-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束求解证明。
-- <PenTool className="inline-block w-4 h-4 mr-1 text-blue-500" /> [计算几何基础](index) - 精度控制与向量原语。
+- <Zap class="inline-block w-4 h-4 mr-1 text-yellow-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 凸包直径与最小外接矩形。
+- <ShieldCheck class="inline-block w-4 h-4 mr-1 text-green-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束求解证明。
+- <PenTool class="inline-block w-4 h-4 mr-1 text-blue-500" /> [计算几何基础](index) - 精度控制与向量原语。

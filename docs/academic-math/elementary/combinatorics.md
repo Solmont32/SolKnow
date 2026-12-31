@@ -2,7 +2,6 @@
 title: 组合初步 (Preliminary Combinatorics)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 组合初步 (Preliminary Combinatorics)
 
@@ -35,9 +34,11 @@ $$ A_n^m = n(n-1)\dots(n-m+1) = \frac{n!}{(n-m)!} $$
 $$ C_n^m = \frac{A_n^m}{m!} = \frac{n!}{m!(n-m)!} $$
 
 <KnowledgeCard type="info" title="区分排列与组合">
+
 **顺序** 是唯一的判别标准。
 - 选 3 人分别当班长、副班长、学习委员 $\rightarrow$ **排列**。
 - 选 3 人当班代表 $\rightarrow$ **组合**。
+
 </KnowledgeCard>
 
 ## 3. 抽屉原理 (Pigeonhole Principle)
@@ -45,7 +46,9 @@ $$ C_n^m = \frac{A_n^m}{m!} = \frac{n!}{m!(n-m)!} $$
 如果把 $n+1$ 只鸽子放进 $n$ 个鸽笼，那么至少有一个鸽笼里有 **两只或两只以上** 的鸽子。
 
 <KnowledgeCard type="tip" title="最不利原则">
+
 解决“至少...才能保证...”这类问题时，先考虑最倒霉、最极端的情况（差一个就满），再加 1 即可。
+
 </KnowledgeCard>
 
 ## 4. 启发式练习

@@ -1,19 +1,14 @@
 ---
 title: 排序优化与稳定性分析 (Sorting & Stability)
-sidebar_position: 7
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { ArrowDownAZ, ListOrdered, Shuffle, Layers, ShieldCheck, Zap, Scale } from 'lucide-react';
 
 # 排序优化与稳定性分析 (Sorting & Stability)
 
-<KnowledgeCard 
-  title="排序论基础" 
-  icon={ArrowDownAZ}
-  color="#3b82f6"
->
+<KnowledgeCard title="排序论基础">
+
   排序是将一组无序数据转换为有序全序集的过程。本章重点探讨**比较排序的理论下界**、**排序算法的稳定性**及其在工业场景下的**混合优化 (Hybrid Sort)**。
+
 </KnowledgeCard>
 
 ---

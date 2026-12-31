@@ -2,8 +2,6 @@
 title: 背包问题
 ---
 
-import { Microscope, Layers, Activity, ShieldCheck, Zap, PackageOpen, ShoppingBag, Archive } from 'lucide-react';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 背包问题体系 (Knapsack Problem System)
 
@@ -12,17 +10,19 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 ---
 
 <KnowledgeCard type="info" title="数学形式化定义">
+
     给定 $n$ 个物品，每个物品有重量 $w_i$ 和价值 $v_i$。在总重不超过 $W$ 的前提下，选择变量 $x_i$ 使得：
     $$\text{maximize } \sum_{i=1}^n v_i x_i \quad \text{subject to } \sum_{i=1}^n w_i x_i \le W$$
     根据 $x_i$ 的取值范围，划分为：
     - **0/1 背包**：$x_i \in \{0, 1\}$
     - **完全背包**：$x_i \in \mathbb{N}$
     - **多重背包**：$x_i \in \{0, 1, \dots, c_i\}$
+
 </KnowledgeCard>
 
 ---
 
-## <Microscope className="inline-block mr-2" /> 1. 核心理论：最优子结构证明
+## <Microscope class="inline-block mr-2" /> 1. 核心理论：最优子结构证明
 
 **定理**：0/1 背包问题满足最优子结构。
 
@@ -33,7 +33,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Layers className="inline-block mr-2" /> 2. 状态转移与空间优化推导
+## <Layers class="inline-block mr-2" /> 2. 状态转移与空间优化推导
 
 ### 2.1 0/1 背包：逆序遍历的必然性
 
@@ -47,7 +47,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Zap className="inline-block mr-2" /> 3. 进阶模型：多重背包优化
+## <Zap class="inline-block mr-2" /> 3. 进阶模型：多重背包优化
 
 ### 3.1 二进制拆分 ($O(NW \log C)$)
 
@@ -59,7 +59,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <ShieldCheck className="inline-block mr-2" /> 4. 综合练习与强化
+## <ShieldCheck class="inline-block mr-2" /> 4. 综合练习与强化
 
 ### 练习 1：0/1 背包 (经典)
 

@@ -2,13 +2,13 @@
 title: 字典树 (Trie)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Share2, Search, Type, Binary } from 'lucide-react';
 
 # 字典树 (Trie)
 
 <KnowledgeCard type="info" title="核心定义">
+
 字典树（又称前缀树）是一种用于高效存储和检索字符串数据集中的键的树形结构。其核心思想是利用**公共前缀**来减少查询时间并节省存储空间。
+
 </KnowledgeCard>
 
 ---

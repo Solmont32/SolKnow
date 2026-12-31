@@ -2,7 +2,6 @@
 title: 竞赛数论：整除、同余与不定方程
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 竞赛数论：整除、同余与不定方程
 
@@ -33,7 +32,9 @@ $$d(n)=(a_1+1)(a_2+1)\cdots(a_k+1).$$
 $$x=x_0+\frac bdk,\quad y=y_0-\frac adk\ (d=\gcd(a,b)).$$
 
 <KnowledgeCard type="warning" title="重要提醒">
+
 大指数同余题不要硬算，先找周期或先降幂，再做模运算。
+
 </KnowledgeCard>
 
 ---

@@ -2,7 +2,6 @@
 title: 竞赛几何：四点共圆、方幂与圆中比例
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 竞赛几何：四点共圆、方幂与圆中比例
 
@@ -32,7 +31,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 $$AC\cdot BD=AB\cdot CD+AD\cdot BC.$$
 
 <KnowledgeCard type="tip" title="圆题识别清单">
+
 一旦看到“切线、割线、交弦、内接四边形、直径”，就应优先联想方幂定理与托勒密定理。
+
 </KnowledgeCard>
 
 ---

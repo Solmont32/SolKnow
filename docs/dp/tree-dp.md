@@ -2,8 +2,6 @@
 title: 树形 DP
 ---
 
-import { GitMerge, Network, TreeDeciduous, ShieldCheck, Zap, Microscope, Layers, CheckCircle2, Scaling, Code2 } from 'lucide-react';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 树形动态规划 (Tree Dynamic Programming)
 
@@ -11,7 +9,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Microscope className="inline-block mr-2" /> 1. 数理建模：归纳证明与验证
+## <Microscope class="inline-block mr-2" /> 1. 数理建模：归纳证明与验证
 
 ### 1.1 基于拓扑序的归纳证明 (Induction Proof)
 
@@ -25,8 +23,8 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 **验证准则**：节点 $u$ 的决策仅受其父节点或子节点状态的影响，而与树中非邻接节点的具体路径无关。
 
-<div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-4">
-  <p className="font-bold flex items-center"><CheckCircle2 className="mr-2 text-blue-500" /> 验证实例：树上最大独立集</p>
+<div class="bg-blue-50 border-l-4 border-blue-500 p-4 my-4">
+  <p class="font-bold flex items-center"><CheckCircle2 class="mr-2 text-blue-500" /> 验证实例：树上最大独立集</p>
   <p>在决定是否选取节点 $u$ 时，我们只需知道其所有直接子节点 $v$ 是否被选取的贡献。一旦 $f[u][0/1]$ 确定，在计算 $u$ 的父节点状态时，无需再回溯 $u$ 的子孙节点是如何被选取的。这证明了状态在拓扑序上的封闭性。</p>
 </div>
 
@@ -42,7 +40,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Layers className="inline-block mr-2" /> 2. 核心技术：子树合并与换根优化
+## <Layers class="inline-block mr-2" /> 2. 核心技术：子树合并与换根优化
 
 ### 2.1 树上背包 (Tree Knapsack) 优化证明
 
@@ -58,7 +56,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <ShieldCheck className="inline-block mr-2" /> 3. 教材化典型例题
+## <ShieldCheck class="inline-block mr-2" /> 3. 教材化典型例题
 
 ### 例题 1：树的重心 (Centroid of a Tree)
 
@@ -121,7 +119,7 @@ void dfs(int u, int p) {
 
 ---
 
-## <Code2 className="inline-block mr-2" /> 4. 课后强化练习
+## <Code2 class="inline-block mr-2" /> 4. 课后强化练习
 
 ### 练习 1：战略游戏 (Minimal Vertex Cover on Tree)
 选最少的点覆盖所有边。
@@ -162,7 +160,7 @@ void dfs(int u, int p) {
 
 ---
 
-## <Scaling className="inline-block mr-2" /> 5. 复杂度与优化边界
+## <Scaling class="inline-block mr-2" /> 5. 复杂度与优化边界
 
 | 技术 | 复杂度 | 核心场景 | 关键点 |
 | :--- | :--- | :--- | :--- |

@@ -2,8 +2,6 @@
 title: 语义分析与中间代码 (Semantic Analysis & IR)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { CheckCircle, Layers, GitCommit, Type } from 'lucide-react';
 
 # 语义分析与中间代码
 

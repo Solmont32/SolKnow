@@ -3,7 +3,6 @@ title: 命题演算与形式系统 (Propositional Calculus)
 description: 命题逻辑、形式证明系统（希尔伯特系统、自然推理）与完备性
 ---
 
-import { Code2, Layers } from 'lucide-react';
 
 # 命题演算与形式系统
 
@@ -62,7 +61,7 @@ import { Code2, Layers } from 'lucide-react';
 
 ---
 
-## 5. 计算验证：C++ 真值表生成器 <Code2 className="inline-block ml-1" />
+## 5. 计算验证：C++ 真值表生成器 <Code2 class="inline-block ml-1" />
 
 逻辑公式可以通过程序进行穷举验证。以下是一个简单的 C++ 示例，用于生成蕴含式 $(p \to q)$ 的真值表。
 
@@ -98,7 +97,7 @@ int main() {
 
 ---
 
-## 6. 跨领域映射 <Layers className="inline-block ml-1" />
+## 6. 跨领域映射 <Layers class="inline-block ml-1" />
 
 | 领域               | 对应概念                    | 说明                                      |
 | :----------------- | :-------------------------- | :---------------------------------------- |
@@ -111,7 +110,7 @@ int main() {
 
 ## 7. 经典练习
 
-:::info 练习 1
+::: info 练习 1
 使用推理规则证明：$(p \to r) \land (q \to r) \equiv (p \lor q) \to r$。
 :::
 
@@ -134,7 +133,7 @@ int main() {
 
 </details>
 
-:::info 练习 2
+::: info 练习 2
 判断下列公式是否为有效公式（恒真）：$\forall x P(x) \to \exists x P(x)$。
 :::
 

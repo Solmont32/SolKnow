@@ -2,17 +2,14 @@
 title: 网络流深度理论：对偶性、收敛性与建模进阶
 ---
 
-import { GitMerge, Zap, Activity, ShieldCheck, Layers, Landmark, ArrowRightLeft, Maximize, Sigma, Workflow, BookOpen, Target, AlertTriangle, TrendingUp } from 'lucide-react';
-import ComplexityAnalysis from '@site/src/components/ComplexityAnalysis';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
-# <GitMerge className="inline-block mr-2 mb-1 text-blue-500" /> 网络流理论 (Network Flow Theory)
+# <GitMerge class="inline-block mr-2 mb-1 text-blue-500" /> 网络流理论 (Network Flow Theory)
 
 网络流不仅是组合优化的核心，更是**线性规划 (Linear Programming)** 在图结构上的投影。本章将从形式化对偶性出发，系统性地构建流网络的性质证明、收敛性分析及其在单位网络中的复杂度界限。
 
 ---
 
-## 一、 <Sigma className="inline-block mr-2 mb-1 text-blue-500" /> 形式化理论体系
+## 一、 <Sigma class="inline-block mr-2 mb-1 text-blue-500" /> 形式化理论体系
 
 ### 1. 流网络与可行流
 **定义 (Feasible Flow)**：函数 $f: V \times V \to \mathbb{R}$ 满足：
@@ -20,13 +17,15 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 2. **斜对称性**：$f(u, v) = -f(v, u)$。
 3. **流量守恒 (Flow Conservation)**：除 $s, t$ 外，对于任意 $u \in V \setminus \{s, t\}$，满足 $\sum_{v \in V} f(u, v) = 0$。
 
-<KnowledgeCard title="流量守恒一致性证明 (Consistency Proof)" icon={<ShieldCheck size={20} />}>
+<KnowledgeCard title="流量守恒一致性证明 (Consistency Proof)">
+
 **命题**：在增广路算法（如 FF 或 Dinic）中，对路径 $p$ 进行增广操作后，流量守恒性依然保持。
 *证明*：
 1. 设增广流量为 $\Delta$。对于路径上的中间点 $v \in p$，$v$ 必有入边 $(u, v)$ 和出边 $(v, w)$。
 2. 增广操作令 $f(u, v) \leftarrow f(u, v) + \Delta$，$f(v, w) \leftarrow f(v, w) + \Delta$。
 3. 对于点 $v$，入流净增 $\Delta$，出流净增 $\Delta$，其净流量 $\sum_{x \in V} f(v, x)$ 保持不变（原先为 $0$，增广后仍为 $0$）。
 4. 对于 $s$ 和 $t$，分别仅有出流或入流发生变化，符合流定义。
+
 </KnowledgeCard>
 
 ### 2. 割集与流量收敛性
@@ -36,12 +35,13 @@ $$\text{Proof: } f(S, T) = \sum_{u \in S} \sum_{v \in T} f(u, v) = \sum_{u \in S
 
 ---
 
-## 二、 <TrendingUp className="inline-block mr-2 mb-1 text-orange-500" /> 算法收敛性分析 (Convergence Analysis)
+## 二、 <TrendingUp class="inline-block mr-2 mb-1 text-orange-500" /> 算法收敛性分析 (Convergence Analysis)
 
 ### 1. Dinic 算法：距离单调性与收敛界限
 Dinic 的高效性建立在**分层图 (Level Graph)** 的严格单调性上。
 
-<KnowledgeCard title="Dinic 距离单调性证明" icon={<BookOpen size={20} />}>
+<KnowledgeCard title="Dinic 距离单调性证明">
+
 **引理**：在 Dinic 的一轮迭代（BFS + 多路 DFS 增广）后，下一轮 BFS 得到的 $dist(s, t)$ 严格增加。
 *证明要点*：
 1. 在残量网络 $G_f$ 中，只有当 $(u, v)$ 满足 $dist(u) + 1 = dist(v)$ 时才可能被增广。
@@ -49,11 +49,12 @@ Dinic 的高效性建立在**分层图 (Level Graph)** 的严格单调性上。
 3. 反向边 $(v, u)$ 满足 $dist(v) = dist(u) + 1$，即它是指向前一层的，不会缩短 $s \to t$ 的最短距离。
 4. 只有当 $s \to t$ 在当前分层图中所有路径都饱和时，才需要重新 BFS 增加层数。
 *结论*：由于 $dist(s, t) \le n$，算法最多进行 $n$ 轮 BFS，总复杂度 $O(V^2E)$。
+
 </KnowledgeCard>
 
 ---
 
-## 三 <ShieldCheck className="inline-block mr-2 mb-1 text-indigo-500" /> 最大流最小割定理 (Max-Flow Min-Cut)
+## 三 <ShieldCheck class="inline-block mr-2 mb-1 text-indigo-500" /> 最大流最小割定理 (Max-Flow Min-Cut)
 
 **定理 2.1**：最大流价值 $|f|$ 等于最小割容量 $c(S, T)$。
 **证明要点**：
@@ -62,7 +63,7 @@ Dinic 的高效性建立在**分层图 (Level Graph)** 的严格单调性上。
 
 ---
 
-## 四、 <Workflow className="inline-block mr-2 mb-1 text-green-500" /> 建模进阶：上下界网络流
+## 四、 <Workflow class="inline-block mr-2 mb-1 text-green-500" /> 建模进阶：上下界网络流
 
 对于边 $(u, v)$ 有下界 $l_{uv}$ 和上界 $c_{uv}$：
 
@@ -76,7 +77,7 @@ Dinic 的高效性建立在**分层图 (Level Graph)** 的严格单调性上。
 
 ---
 
-## 五、 <Target className="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
+## 五、 <Target class="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
 
 ### 练习 1：最小路径覆盖 (DAG)
 给定一个 DAG，用最少的互不相交的路径覆盖所有顶点。

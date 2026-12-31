@@ -2,8 +2,6 @@
 title: AI/LLM 架构专题：从卷积神经网络、Transformer 到强化学习与算子级工程化
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import CodeCollapse from "@site/src/components/CodeCollapse";
 
 # AI/LLM 架构专题 (Deep Dive)
 
@@ -94,6 +92,7 @@ AI 算力的瓶颈通常不在计算量 (FLOPS)，而在内存带宽 (Memory Bou
 
 <CodeCollapse title="C++ 实现：卷积形状推导" language="cpp">
 
+
 ```cpp
 #include <iostream>
 #include <cmath>
@@ -132,6 +131,7 @@ int main() {
 使用 C++ 模拟自注意力机制的核心计算过程（不含 Softmax 细节）。
 
 <CodeCollapse title="C++ 实现：Attention Operator" language="cpp">
+
 
 ```cpp
 #include <iostream>

@@ -3,7 +3,6 @@ title: 度量空间 (Metric Spaces)
 description: 分析学的“直观基础”，从欧氏距离到抽象度量的推广。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 度量空间 (Metric Spaces)
 
@@ -29,21 +28,27 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 ## 2. 经典度量空间
 
 <KnowledgeCard type="info" title="欧氏空间 $\mathbb{R}^n$">
+
 对于 $\mathbf{x} = (x_1, \dots, x_n), \mathbf{y} = (y_1, \dots, y_n) \in \mathbb{R}^n$，欧氏度量定义为：
 $$d(\mathbf{x}, \mathbf{y}) = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}$$
 这是我们最熟悉的几何空间。
+
 </KnowledgeCard>
 
 <KnowledgeCard type="warning" title="离散度量 (Discrete Metric)">
+
 对于任意非空集合 $X$，定义：
 $$d(x, y) = \begin{cases} 0 & x = y \\ 1 & x \neq y \end{cases}$$
 在离散度量下，每一个单点集 $\{x\}$ 都是开集，因此任何子集都是开集。这提供了许多拓扑反例。
+
 </KnowledgeCard>
 
 <KnowledgeCard type="success" title="函数空间 $C[a, b]$">
+
 对于区间 $[a, b]$ 上的所有连续函数 $f, g$，定义一致度量 (Uniform Metric)：
 $$d(f, g) = \max_{x \in [a, b]} |f(x) - g(x)|$$
 这是泛函分析的基础。
+
 </KnowledgeCard>
 
 ---

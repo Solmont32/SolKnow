@@ -2,8 +2,6 @@
 title: 高中数学竞赛 (Senior High Math Competition)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Code2, Layers } from 'lucide-react';
 
 # 高中数学竞赛 (Senior High Math Competition)
 
@@ -17,12 +15,14 @@ import { Code2, Layers } from 'lucide-react';
 - **组合 (Combinatorics)**：双计数、图论、生成函数。
 
 <KnowledgeCard type="contest" title="竞赛秘籍">
+
 在处理不等式时，熟练掌握 **Cauchy 不等式** 和 **Jensen 不等式** 是提分的关键。
+
 </KnowledgeCard>
 
 ---
 
-## 计算验证：C++ 在竞赛数学中的辅助 <Code2 className="inline-block ml-1" />
+## 计算验证：C++ 在竞赛数学中的辅助 <Code2 class="inline-block ml-1" />
 
 在数论或组合竞赛题中，我们可以通过 C++ 暴力搜索小规模数据，从而发现隐藏的规律（如周期性、递推式）。
 
@@ -58,7 +58,7 @@ int main() {
 
 ---
 
-## 跨领域映射 <Layers className="inline-block ml-1" />
+## 跨领域映射 <Layers class="inline-block ml-1" />
 
 | 竞赛模块     | 计算机科学 (CS) 对应       | 核心价值                                     |
 | :----------- | :------------------------- | :------------------------------------------- |

@@ -3,8 +3,6 @@ title: 泰勒展开：局部信息的极限延伸 (Taylor Expansion)
 description: 系统化梳理泰勒中值定理、各种余项形式及其在近似计算、极限判定与不等式证明中的巅峰应用。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Target, Zap, Ruler, Scale, ChevronRight, Hash } from 'lucide-react';
 
 # 泰勒展开：局部信息的极限延伸
 
@@ -45,14 +43,17 @@ $$f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k + \frac{f^{(n+1)}(\xi)}{(
 
 ## 3. 巅峰应用：三大核心场景
 
-<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-  <KnowledgeCard type="success" title={<><Target className="inline-block mr-2" /> 极限判定</>}>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <KnowledgeCard type="success" title="极限判定">
+
     利用 Peano 余项，将未定式转化为多项式比值。比 L'Hopital 法则更稳定、更清晰。
   </KnowledgeCard>
-  <KnowledgeCard type="warning" title={<>< Zap className="inline-block mr-2" /> 近似与误差</>}>
+  <KnowledgeCard type="warning" title="近似与误差">
+
     利用 Lagrange 余项确定 $n$ 的取值，使得逼近误差在预设精度范围内。
   </KnowledgeCard>
-  <KnowledgeCard type="danger" title={<><Scale className="inline-block mr-2" /> 不等式证明</>}>
+  <KnowledgeCard type="danger" title="不等式证明">
+
     通过展开到二阶或更高阶，利用导数的正负性直接判定函数的大小关系。
   </KnowledgeCard>
 </div>

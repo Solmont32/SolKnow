@@ -2,8 +2,6 @@
 title: 内存模型与指针深度剖析 (Memory Model & Pointers)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Code2, Cpu, Zap, ShieldAlert } from 'lucide-react';
 
 # 内存模型与指针深度剖析
 
@@ -22,7 +20,9 @@ import { Code2, Cpu, Zap, ShieldAlert } from 'lucide-react';
 | **Stack**        | 栈空间，存放局部变量与返回地址 | `RW-`    | 函数参数、局部变量、栈帧信息   |
 
 <KnowledgeCard type="info" title="内存增长方向">
+
 堆向**高地址**增长，栈向**低地址**增长。两者之间的巨大空隙是进程共享库（Shared Libraries）的加载区。
+
 </KnowledgeCard>
 
 ## 2. 指针的物理本质与寻址
@@ -73,7 +73,9 @@ void bubbleSort(int* arr, int n, bool (*compare)(int, int)) {
 - **内存对齐**：为了提高 CPU 访问效率，数据必须存储在 `sizeof(T)` 的倍数地址上。
 
 <KnowledgeCard type="warning" title="UB 警告 (Undefined Behavior)">
+
 解引用未对齐的指针或越界访问堆栈均属于未定义行为，是信息安全漏洞（如缓冲区溢出）的根源。
+
 </KnowledgeCard>
 
 ---

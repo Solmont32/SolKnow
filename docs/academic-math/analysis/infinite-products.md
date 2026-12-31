@@ -3,7 +3,6 @@ title: 无穷乘积 (Infinite Products)
 description: 系统化梳理无穷乘积理论：从基本定义到 Gamma 函数的乘积表示，包含敛散性判定的严密证明。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 无穷乘积与 Gamma 函数
 
@@ -20,7 +19,9 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 ### 2. 与对数级数的关系
 
 <KnowledgeCard type="info" title="定理：对数等价性">
+
 无穷乘积 $\prod (1 + a_n)$ 收敛（$a_n \neq -1$）当且仅当级数 $\sum \ln(1 + a_n)$ 收敛。
+
 </KnowledgeCard>
 
 <details>
@@ -40,7 +41,9 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 若 $\prod (1 + |a_n|)$ 收敛，则称 $\prod (1 + a_n)$ **绝对收敛**。
 
 <KnowledgeCard type="warning" title="核心定理">
+
 $\prod (1 + a_n)$ 绝对收敛的充要条件是级数 $\sum a_n$ 绝对收敛。
+
 </KnowledgeCard>
 
 <details>

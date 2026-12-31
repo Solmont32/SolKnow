@@ -2,7 +2,6 @@
 title: 多元函数的极限与连续 (Multivariable Limits and Continuity)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第十六章 多元函数的极限与连续
 
@@ -92,11 +91,7 @@ $$L_{12} = \lim_{x \to x_0} \left( \lim_{y \to y_0} f(x, y) \right), \quad L_{21
 
 ## 四、 深度辨析例题 (5 道)
 
-<KnowledgeCard 
-  title="辨析 1：路径依赖的陷阱" 
-  content="证明 $\lim_{(x, y) \to (0, 0)} \frac{xy^2}{x^2 + y^4}$ 不存在。"
-  color="#3b82f6"
-/>
+<KnowledgeCard title="辨析 1：路径依赖的陷阱" content="证明 $\lim_{(x, y) \to (0, 0)} \frac{xy^2}{x^2 + y^4}$ 不存在。" />
 
 <details>
 
@@ -114,11 +109,7 @@ $$\lim_{y \to 0} \frac{y^2 \cdot y^2}{(y^2)^2 + y^4} = \lim_{y \to 0} \frac{y^4}
 
 </details>
 
-<KnowledgeCard 
-  title="辨析 2：累次极限相等但重极限不存在" 
-  content="考察 $f(x, y) = \frac{xy}{x^2 + y^2}$ 在 $(0, 0)$ 点的极限。"
-  color="#8b5cf6"
-/>
+<KnowledgeCard title="辨析 2：累次极限相等但重极限不存在" content="考察 $f(x, y) = \frac{xy}{x^2 + y^2}$ 在 $(0, 0)$ 点的极限。" />
 
 <details>
 
@@ -134,11 +125,7 @@ $$\lim_{y \to 0} \frac{y^2 \cdot y^2}{(y^2)^2 + y^4} = \lim_{y \to 0} \frac{y^4}
 
 </details>
 
-<KnowledgeCard 
-  title="辨析 3：重极限存在但累次极限不存在" 
-  content="考察 $f(x, y) = (x+y)\sin\frac{1}{x}\sin\frac{1}{y}$ 在 $(0, 0)$ 点的极限。"
-  color="#f59e0b"
-/>
+<KnowledgeCard title="辨析 3：重极限存在但累次极限不存在" content="考察 $f(x, y) = (x+y)\sin\frac{1}{x}\sin\frac{1}{y}$ 在 $(0, 0)$ 点的极限。" />
 
 <details>
 
@@ -154,11 +141,7 @@ $$\lim_{y \to 0} \frac{y^2 \cdot y^2}{(y^2)^2 + y^4} = \lim_{y \to 0} \frac{y^4}
 
 </details>
 
-<KnowledgeCard 
-  title="辨析 4：单独连续 vs 联合连续" 
-  content="设 $f(x, y) = \begin{cases} \frac{xy}{x^2+y^2} & (x, y) \neq (0, 0) \\ 0 & (x, y) = (0, 0) \end{cases}$。讨论其连续性。"
-  color="#ef4444"
-/>
+<KnowledgeCard title="辨析 4：单独连续 vs 联合连续" content="设 $f(x, y) = \begin{cases} \frac{xy}{x^2+y^2} & (x, y) \neq (0, 0) \\ 0 & (x, y) = (0, 0) \end{cases}$。讨论其连续性。" />
 
 <details>
 
@@ -171,11 +154,7 @@ $$\lim_{y \to 0} \frac{y^2 \cdot y^2}{(y^2)^2 + y^4} = \lim_{y \to 0} \frac{y^4}
 
 </details>
 
-<KnowledgeCard 
-  title="辨析 5：极坐标法的应用边界" 
-  content="求 $\lim_{(x, y) \to (0, 0)} \frac{x^3 + y^3}{x^2 + y^2}$。"
-  color="#10b981"
-/>
+<KnowledgeCard title="辨析 5：极坐标法的应用边界" content="求 $\lim_{(x, y) \to (0, 0)} \frac{x^3 + y^3}{x^2 + y^2}$。" />
 
 <details>
 
@@ -196,7 +175,7 @@ $$\frac{r^3\cos^3\theta + r^3\sin^3\theta}{r^2} = r(\cos^3\theta + \sin^3\theta)
 
 ## 五、 章内专题练习 (In-Chapter Exercises)
 
-:::tip 练习说明
+::: tip 练习说明
 以下练习旨在巩固多元极限与连续的核心概念。建议先独立思考，再点击展开查看详细解析。
 :::
 

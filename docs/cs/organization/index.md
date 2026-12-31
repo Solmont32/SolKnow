@@ -2,8 +2,6 @@
 title: 计算机组织与体系结构 (Computer Organization & Architecture)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Cpu, Layers } from 'lucide-react';
 
 # 计算机组织与体系结构
 
@@ -19,7 +17,9 @@ import { Cpu, Layers } from 'lucide-react';
 ---
 
 <KnowledgeCard type="info" title="Amdahl 定律">
+
 系统中某一部分的优化对整体性能的提升，受限于该部分在总执行时间中所占的比例。
 $$Speedup = \frac{1}{(1-f) + f/s}$$
 其中 $f$ 是可优化部分的比例，$s$ 是该部分的加速比。
+
 </KnowledgeCard>

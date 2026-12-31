@@ -2,7 +2,6 @@
 title: Lebesgue 积分：测度论视野下的现代积分理论 (Lebesgue Integral)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # Lebesgue 积分：测度论视野下的现代积分理论
 
@@ -17,10 +16,12 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 设 $f$ 是定义在可测集 $E$ 上的实值函数。若对于任意实数 $a$，集合 $\{x \in E \mid f(x) > a\}$ 都是可测集，则称 $f$ 为 $E$ 上的 **Lebesgue 可测函数**。
 
 <KnowledgeCard type="info" title="Littlewood 三原则">
+
 J. E. Littlewood 将实变函数论的核心直观总结为三条原则：
 1. 每个可测集都“几乎”是有限个区间的并；
 2. 每个可测函数都“几乎”是连续函数（**Lusin 定理**）；
 3. 每个收敛的可测函数序列都“几乎”是一致收敛的（**Egorov 定理**）。
+
 </KnowledgeCard>
 
 ### 1.2 Egorov 定理：从几乎处处收敛到一致收敛
@@ -56,7 +57,9 @@ Lusin 定理揭示了可测函数与连续函数的亲缘关系。
 设 $f$ 是 $E$ 上的几乎处处有限的可测函数。则对于任意 $\varepsilon > 0$，存在 $E$ 中的闭集 $F$，使得 $m(E \setminus F) < \varepsilon$，且 $f$ 限制在 $F$ 上是连续函数。
 
 <KnowledgeCard type="warning" title="注意点">
+
 Lusin 定理是说 $f|_F$ 是连续的，并不意味着 $f$ 在 $F$ 的点处作为定义在 $E$ 上的函数是连续的（除非 $F$ 是开集）。
+
 </KnowledgeCard>
 
 ---
@@ -104,7 +107,7 @@ $$ \lim\_{n \to \infty} \int_E f_n dx = \int_E f dx. $$
 
 ## 4. 深度教材级例题
 
-:::info 例题 1 (Egorov 定理的反例)
+::: info 例题 1 (Egorov 定理的反例)
 说明 Egorov 定理中 $m(E) < \infty$ 的条件是必要的。
 :::
 
@@ -119,7 +122,7 @@ $$ \lim\_{n \to \infty} \int_E f_n dx = \int_E f dx. $$
 因此在 $E \setminus A$ 上无法实现一致收敛。$\square$
 </details>
 
-:::info 例题 2 (MCT 与级数)
+::: info 例题 2 (MCT 与级数)
 设 $f_k \ge 0$ 为可测函数序列，证明：
 $$ \int*E \sum*{k=1}^\infty f*k dx = \sum*{k=1}^\infty \int_E f_k dx. $$
 :::
@@ -138,7 +141,7 @@ $$ \lim*{n \to \infty} \sum*{k=1}^n \int_E f_k dx = \int_E \sum*{k=1}^\infty f*k
 
 </details>
 
-:::info 例题 3 (Lusin 定理的应用)
+::: info 例题 3 (Lusin 定理的应用)
 证明：若 $f$ 在 $[a, b]$ 上可测，则存在连续函数序列 $\{g_n\}$ 使得 $g_n \to f$ a.e.。
 :::
 

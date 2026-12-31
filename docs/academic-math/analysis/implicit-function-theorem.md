@@ -2,15 +2,15 @@
 title: 隐函数定理及其应用 (Implicit Function Theorem and Applications)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Network, GitMerge, Scaling, Layers, MousePointer2, Calculator } from 'lucide-react';
 
 # 第十八章 隐函数定理及其应用
 
 隐函数定理是数学分析中连接代数方程与局部几何结构的桥梁。它不仅解决了方程在局部能否解出显式函数的问题，更为流形理论与约束最优化奠定了分析基础。
 
-<KnowledgeCard type="tip" title={<><MousePointer2 className="inline-block mr-2" /> 核心洞察：线性化的威力</>}>
+<KnowledgeCard type="tip" title="核心洞察：线性化的威力">
+
 隐函数定理的本质是将**非线性方程的局部可解性**等价于其**线性逼近（导数/雅可比矩阵）的可逆性**。只要在该点的线性切空间不与投影方向平行，我们就能在局部“切开”复杂的约束面，将其视为一个标准的显式函数图像。
+
 </KnowledgeCard>
 
 ---

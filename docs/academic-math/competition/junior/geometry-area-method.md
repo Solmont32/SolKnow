@@ -2,7 +2,6 @@
 title: 竞赛几何：面积法与相似构造
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 竞赛几何：面积法与相似构造
 
@@ -33,7 +32,9 @@ $$\frac{S_{ABP}}{S_{ACP}}=\frac{BP}{CP}.$$
   3. 最后落到相似与长度计算。
 
 <KnowledgeCard type="tip" title="面积法触发信号">
+
 题目出现“中线、平行线、分点、面积比”时，优先尝试面积法；若再出现等角信息，基本可与相似三角形联用。
+
 </KnowledgeCard>
 
 ---

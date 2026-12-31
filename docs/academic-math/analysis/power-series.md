@@ -2,7 +2,6 @@
 title: 幂级数 (Power Series)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第十四章 幂级数 (Power Series)
 
@@ -23,6 +22,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - 若 $|x| = R$，敛散性不确定，需单独分析。
 
 <KnowledgeCard type="info" title="收敛半径计算公式">
+
 1. **Cauchy-Hadamard 公式**：
 
 $$\frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{|a_n|}$$
@@ -56,20 +56,24 @@ $$R = \lim_{n \to \infty} \left| \frac{a_n}{a_{n+1}} \right| \quad (\text{前提
 3. **逐项积分**：$\int_0^x S(t) dt = \sum_{n=0}^\infty \frac{a_n}{n+1} x^{n+1}$。积分后的级数与原级数具有相同的收敛半径。
 
 <KnowledgeCard type="success" title="技巧：求和函数的核心策略">
+
 1. **微分法 (处理分子项 $n$)**：若项中含有 $n$ 或 $n^k$，考虑通过对低阶级数求导来“产生”这些项。
    - 例如：$\sum nx^{n-1} = (\sum x^n)'$。
 2. **积分法 (处理分母项 $n+k$)**：若项中分母含有 $n+k$，考虑通过积分来“消去”或“产生”分母。
    - 例如：$\sum \frac{x^{n+1}}{n+1} = \int (\sum x^n) dx$。
 3. **微分方程法**：对于复杂的递推系数，建立 $S(x)$ 满足的微分方程并求解。
+
 </KnowledgeCard>
 
 <KnowledgeCard type="warning" title="Abel 第二定理 (边界收敛性与左连续性)">
+
 **定理内容**：设幂级数 $\sum_{n=0}^\infty a_n x^n$ 的收敛半径为 $R > 0$。若该级数在右端点 $x=R$ 处收敛，则级数在闭区间 $[0, R]$ 上一致收敛。
 由此可得，其和函数 $S(x)$ 在 $x=R$ 处是 **左连续** 的，即：
 
 $$\lim_{x \to R^-} \sum_{n=0}^\infty a_n x^n = \sum_{n=0}^\infty a_n R^n$$
 
 _(同理，若在 $x=-R$ 处收敛，则在 $[-R, 0]$ 上一致收敛且在该点右连续。)_
+
 </KnowledgeCard>
 
 ### 2.3 Abel 第二定理的深度理解
@@ -218,7 +222,7 @@ $\sum_{n=0}^\infty \frac{(-1)^n}{3n+1} = \lim_{x \to 1^-} f(x) = \frac{1}{3} \ln
 
 ---
 
-<div className="bilibili-embed-inner">
+<div class="bilibili-embed-inner">
   <iframe 
     src="//player.bilibili.com/player.html?aid=710813214&bvid=BV1BQ4y1P7vE&cid=210323924&page=2" 
     scrolling="no" 

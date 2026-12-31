@@ -2,15 +2,15 @@
 title: 平衡树 (Balanced Tree)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { GitBranch, Move, RotateCcw, Shuffle, Layers, Scissors, Repeat, TrendingUp, MemoryStick, Box, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 # 平衡树 (Balanced Tree): 动态维护有序集
 
 <KnowledgeCard type="info" title="结构抽象：增强型 BST">
+
 平衡二叉搜索树（BBST）在满足二叉搜索树性质的同时，通过特定的拓扑调整机制维护树的高度。
 - **BST 性质**: $\forall u, v \in ls(u) \implies val(v) < val(u); v \in rs(u) \implies val(v) > val(u)$。
 - **增强 (Augmentation)**: 每个节点维护子树信息 $\mathcal{F}(u) = \mathcal{G}(val(u), \mathcal{F}(ls), \mathcal{F}(rs))$。
+
 </KnowledgeCard>
 
 ---

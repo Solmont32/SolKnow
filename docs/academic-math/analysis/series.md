@@ -2,8 +2,6 @@
 title: 第十二章 数项级数 (Numerical Series)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Sigma, CheckCircle2, AlertCircle, HelpCircle, ArrowRightLeft, Binary } from 'lucide-react';
 
 # 第十二章 数项级数 (Numerical Series)
 
@@ -26,14 +24,17 @@ import { Sigma, CheckCircle2, AlertCircle, HelpCircle, ArrowRightLeft, Binary } 
 
 ### 2.1 基础判别法
 
-<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-  <KnowledgeCard type="info" title={<><Sigma className="inline-block mr-2" /> 比较判别法</>}>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <KnowledgeCard type="info" title="比较判别法">
+
     $0 \leq a_n \leq b_n$: <br/> $\sum b_n$ 收敛 $\implies \sum a_n$ 收敛；<br/> $\sum a_n$ 发散 $\implies \sum b_n$ 发散。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><CheckCircle2 className="inline-block mr-2" /> 比值判别法 (D'Alembert)</>}>
+  <KnowledgeCard type="info" title="比值判别法 (D'Alembert)">
+
     $r = \lim \frac{a_{n+1}}{a_n}$: <br/> $r < 1$ 收敛；$r > 1$ 发散；$r = 1$ 失效。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><AlertCircle className="inline-block mr-2" /> 根值判别法 (Cauchy)</>}>
+  <KnowledgeCard type="info" title="根值判别法 (Cauchy)">
+
     $\rho = \lim \sqrt[n]{a_n}$: <br/> $\rho < 1$ 收敛；$\rho > 1$ 发散；$\rho = 1$ 失效。
   </KnowledgeCard>
 </div>
@@ -58,11 +59,13 @@ import { Sigma, CheckCircle2, AlertCircle, HelpCircle, ArrowRightLeft, Binary } 
 
 ### 3.2 变号级数判别法
 
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-  <KnowledgeCard type="warning" title={<><Binary className="inline-block mr-2" /> Dirichlet 判别法</>}>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <KnowledgeCard type="warning" title="Dirichlet 判别法">
+
     满足：<br/>1. $\sum a_n$ 的部分和有界；<br/>2. $\{b_n\}$ 单调且 $\lim b_n = 0$。<br/>则 $\sum a_n b_n$ 收敛。
   </KnowledgeCard>
-  <KnowledgeCard type="warning" title={<><ArrowRightLeft className="inline-block mr-2" /> Abel 判别法</>}>
+  <KnowledgeCard type="warning" title="Abel 判别法">
+
     满足：<br/>1. $\sum a_n$ 收敛；<br/>2. $\{b_n\}$ 单调有界。<br/>则 $\sum a_n b_n$ 收敛。
   </KnowledgeCard>
 </div>

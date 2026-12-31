@@ -2,8 +2,6 @@
 title: 操作系统内核原理 (OS Kernel Principles)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Layers, Activity, HardDrive, Cpu } from 'lucide-react';
 
 # 操作系统内核原理
 
@@ -17,7 +15,9 @@ import { Layers, Activity, HardDrive, Cpu } from 'lucide-react';
 - **用户态 (User Mode)**：特权受限（Ring 3），通过 **系统调用 (System Call)** 请求内核服务。
 
 <KnowledgeCard type="info" title="上下文切换 (Context Switch)">
+
 当进程从用户态切换到内核态，或者从一个进程切换到另一个进程时，OS 必须保存当前 CPU 寄存器的状态（PC, SP, 通用寄存器），这一过程开销巨大。
+
 </KnowledgeCard>
 
 ## 2. 进程与线程管理 (Processes & Threads)

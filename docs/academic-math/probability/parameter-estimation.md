@@ -2,7 +2,6 @@
 title: 参数估计 (Parameter Estimation)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 参数估计 (Parameter Estimation)
 
@@ -26,7 +25,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 求解方法：取对数求导 $\frac{\partial \ln L(\theta)}{\partial \theta} = 0$。
 
 <KnowledgeCard type="tip" title="MLE 的不变性">
+
 若 $\hat{\theta}$ 是 $\theta$ 的极大似然估计，则 $g(\hat{\theta})$ 是 $g(\theta)$ 的极大似然估计。
+
 </KnowledgeCard>
 
 ## 2. 估计量的评价标准
@@ -50,7 +51,7 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 ## 4. 经典练习
 
-:::info 练习 1：MLE 求解
+::: info 练习 1：MLE 求解
 设 $X_1, \dots, X_n$ 来自指数分布 $f(x; \lambda) = \lambda e^{-\lambda x} \quad (x > 0)$。求 $\lambda$ 的极大似然估计。
 :::
 

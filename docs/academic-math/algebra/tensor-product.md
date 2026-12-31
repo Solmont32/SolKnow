@@ -2,10 +2,8 @@
 title: 张量积 (Tensor Product)
 ---
 
-import { motion } from 'framer-motion';
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-# <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>张量积 (Tensor Product)</motion.div>
+# 张量积 (Tensor Product)
 
 张量积是线性代数中一种构造新空间的方法。它将两个向量空间 $V$ 和 $W$ 结合成一个更大的空间 $V \otimes W$，并将双线性映射问题转化为线性映射问题。它是多线性代数、微分几何以及量子力学中“复合系统”的数学语言。
 

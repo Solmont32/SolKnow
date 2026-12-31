@@ -2,7 +2,6 @@
 title: 竞赛代数：经典不等式与函数方程
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 竞赛代数：经典不等式与函数方程
 
@@ -53,7 +52,9 @@ $$
 - 第三步：在附加条件（单调、连续、有界）下完成线性化。
 
 <KnowledgeCard type="tip" title="解题策略">
+
 对称不等式先尝试“归一化 + 局部估计求和”；函数方程先锁定 $f(0)$ 与 $f(1)$，再决定是否引入单调/连续条件。
+
 </KnowledgeCard>
 
 ---

@@ -2,8 +2,6 @@
 title: 插头 DP
 ---
 
-import { Microscope, Layers, Activity, ShieldCheck, Zap, Binary, Grid, Move, Maximize } from 'lucide-react';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 插头动态规划 (Plug Dynamic Programming)
 
@@ -12,13 +10,15 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 ---
 
 <KnowledgeCard type="info" title="轮廓线与插头">
+
     - **轮廓线 (Contour Line)**：分割已决策区域与未决策区域的一条线。
     - **插头 (Plug)**：在轮廓线上，一个格子向相邻格子发出的“连通意向”。通常有：无插头、左插头、上插头。
+
 </KnowledgeCard>
 
 ---
 
-## <Microscope className="inline-block mr-2" /> 1. 状态表示：括号序列与最小表示法
+## <Microscope class="inline-block mr-2" /> 1. 状态表示：括号序列与最小表示法
 
 由于连通性具有“两两配对且不相交”的拓扑性质，状态表示是插头 DP 的精髓。
 
@@ -35,7 +35,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Layers className="inline-block mr-2" /> 2. 状态转移：基于格子的决策
+## <Layers class="inline-block mr-2" /> 2. 状态转移：基于格子的决策
 
 插头 DP 逐格推进（Row by row, Column by column）。对于当前格子 $(i, j)$，我们关注其左侧插头 $L$ 和上方插头 $U$。
 
@@ -49,7 +49,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Binary className="inline-block mr-2" /> 3. 高效实现：哈希表与位运算
+## <Binary class="inline-block mr-2" /> 3. 高效实现：哈希表与位运算
 
 由于合法状态数远少于 $3^{M+1}$，必须使用哈希表存储状态。
 
@@ -69,7 +69,7 @@ struct HashMap {
 
 ---
 
-## <ShieldCheck className="inline-block mr-2" /> 4. 综合练习：骨牌铺满 (Domino Tiling)
+## <ShieldCheck class="inline-block mr-2" /> 4. 综合练习：骨牌铺满 (Domino Tiling)
 
 虽然该题可用简单轮廓线 DP，但作为插头 DP 的入门非常合适。
 

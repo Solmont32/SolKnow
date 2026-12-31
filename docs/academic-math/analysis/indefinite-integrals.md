@@ -2,7 +2,6 @@
 title: 不定积分：寻找反导数的艺术 (Indefinite Integrals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 不定积分：寻找反导数的艺术
 
@@ -65,7 +64,9 @@ $$\int u dv = uv - \int v du$$
 - **递推型**：用于求解含 $n$ 次幂的积分（如 $I_n = \int \sin^n x dx$）。
 
 <KnowledgeCard type="warning" title="原函数存在定理">
+
 并非所有函数都有原函数。**连续函数一定有原函数**。但即便有原函数，也未必能用“初等函数”表示出来（如 $\int e^{-x^2} dx, \int \frac{\sin x}{x} dx$ 等著名的“积不出”函数）。
+
 </KnowledgeCard>
 
 ---

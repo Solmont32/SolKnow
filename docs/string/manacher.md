@@ -2,15 +2,13 @@
 title: Manacher 算法
 ---
 
-import { Zap, ShieldCheck, Repeat, Activity, Ruler, Target, Info, Cpu, Layers } from 'lucide-react';
-import CodeCollapse from '@site/src/components/CodeCollapse';
 
 # Manacher 算法：线性回文提取
 
-<div className="flex gap-2 mb-6">
-  <span className="badge badge--primary"><Zap size={14} className="mr-1" /> $O(n)$ Time</span>
-  <span className="badge badge--success"><ShieldCheck size={14} className="mr-1" /> Radius Symmetry</span>
-  <span className="badge badge--info"><Layers size={14} className="mr-1" /> Space $O(n)$</span>
+<div class="flex gap-2 mb-6">
+  <span class="badge badge--primary"><Zap size="14" class="mr-1" /> $O(n)$ Time</span>
+  <span class="badge badge--success"><ShieldCheck size="14" class="mr-1" /> Radius Symmetry</span>
+  <span class="badge badge--info"><Layers size="14" class="mr-1" /> Space $O(n)$</span>
 </div>
 
 Manacher 算法（马拉车算法）是解决最长回文子串问题的最优线性算法。它通过预处理消除字符串长度的奇偶差异，并利用已知的对称性信息跳过冗余计算。
@@ -58,6 +56,7 @@ $$ d[i] = \min(d[j], R - i) \quad (\text{if } i < R) $$
 ## 3. 算法实现
 
 <CodeCollapse title="Manacher 模板与应用 (C++)" language="cpp">
+
 
 ```cpp
 vector<int> manacher(string s) {

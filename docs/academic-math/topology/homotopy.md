@@ -3,8 +3,6 @@ title: 同伦初步 (Basic Homotopy)
 description: 拓扑空间的连续形变，代数拓扑的起点。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Repeat, Waypoints, Circle, MoveRight } from 'lucide-react';
 
 # 同伦初步 (Basic Homotopy)
 
@@ -34,7 +32,7 @@ import { Repeat, Waypoints, Circle, MoveRight } from 'lucide-react';
 
 基本群是研究空间中“孔洞”结构的核心代数工具。
 
-### <Waypoints className="solknow-purple" size={20} inline /> 路径同伦
+### <Waypoints class="solknow-purple" size="20" inline /> 路径同伦
 
 设 $\gamma_0, \gamma_1: [0, 1] \to X$ 是两条具有相同端点的路径。若存在形变过程保持端点不动，则称它们**路径同伦**。
 
@@ -46,7 +44,7 @@ import { Repeat, Waypoints, Circle, MoveRight } from 'lucide-react';
 - **单位元**：常值回路 $c_{x_0}$。
 - **逆元**：反向路径 $\bar{\gamma}(s) = \gamma(1-s)$。
 
-### <Circle className="solknow-blue" size={20} inline /> 经典结论
+### <Circle class="solknow-blue" size="20" inline /> 经典结论
 
 1. **$S^1$ 的基本群**：$\pi_1(S^1) \cong \mathbb{Z}$。
    > 这意味着回路绕圆周的“圈数”是唯一的同伦不变量。
@@ -64,7 +62,7 @@ $$f_*: \pi_1(X, x_0) \to \pi_1(Y, y_0), \quad [\gamma] \mapsto [f \circ \gamma]$
 
 > **性质**：若 $f$ 是同胚（或同伦等价），则 $f_*$ 是群同构。
 
-### <MoveRight className="solknow-amber" size={20} inline /> 应用：Brouwer 不动点定理
+### <MoveRight class="solknow-amber" size="20" inline /> 应用：Brouwer 不动点定理
 
 **定理**：任何连续映射 $f: D^2 \to D^2$（闭圆盘到自身）必有不动点。
 

@@ -2,8 +2,6 @@
 title: 反常积分：敛散性判别与 Cauchy 主值 (Improper Integrals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { AreaChart, Activity, Percent, Crosshair, ChevronDownSquare } from 'lucide-react';
 
 # 反常积分：敛散性判别与 Cauchy 主值
 
@@ -13,9 +11,11 @@ import { AreaChart, Activity, Percent, Crosshair, ChevronDownSquare } from 'luci
 
 ### 1. 柯西收敛准则 (Cauchy Criterion)
 
-<KnowledgeCard type="warning" title={<><Activity className="inline-block mr-2" /> 核心准则</>}>
+<KnowledgeCard type="warning" title="核心准则">
+
 反常积分 $\int_a^{+\infty} f(x) dx$ 收敛的充要条件是：对任意 $\epsilon > 0$，存在 $A > a$，使得对于任意 $A_1, A_2 > A$，恒有：
 $$\left| \int_{A_1}^{A_2} f(x) dx \right| < \epsilon$$
+
 </KnowledgeCard>
 
 ### 2. 无穷限与瑕积分
@@ -33,11 +33,13 @@ $$\left| \int_{A_1}^{A_2} f(x) dx \right| < \epsilon$$
 
 ### 2. 变号函数的判别法
 
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-  <KnowledgeCard type="info" title={<><Crosshair className="inline-block mr-2" /> Dirichlet 判别法</>}>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <KnowledgeCard type="info" title="Dirichlet 判别法">
+
     1. $\int_a^A f(x)dx$ 有界；<br/>2. $g(x)$ 单调且 $g(x) \to 0$。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><AreaChart className="inline-block mr-2" /> Abel 判别法</>}>
+  <KnowledgeCard type="info" title="Abel 判别法">
+
     1. $\int_a^{+\infty} f(x)dx$ 收敛；<br/>2. $g(x)$ 单调有界。
   </KnowledgeCard>
 </div>

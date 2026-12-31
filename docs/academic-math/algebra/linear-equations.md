@@ -2,7 +2,6 @@
 title: 线性方程组 (Linear Equations)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 线性方程组 (Linear Equations)
 
@@ -54,7 +53,9 @@ $$
 （秩-零空间维数定理）。
 
 <KnowledgeCard type="info" title="结构理解">
+
 非齐次方程组的解集 = 任一特解 + 对应齐次方程组的通解。
+
 </KnowledgeCard>
 
 ## 4. 高斯消元与阶梯形

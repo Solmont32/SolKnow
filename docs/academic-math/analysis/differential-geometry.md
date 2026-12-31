@@ -2,15 +2,16 @@
 title: '微分几何：局部曲线论、曲面曲率与张量计算 (Differential Geometry: Curves, Surfaces & Tensors)'
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 微分几何：局部曲线论、曲面曲率与张量计算
 
 微分几何是利用微积分的工具研究几何图形局部与整体性质的学科。本章从空间曲线的 **Frenet 标架**出发，进阶至曲面的 **Weingarten 映射**与 **内蕴几何**初步，并引入 **张量计算**的基础，最后揭示连接局部曲率与整体拓扑的 **Gauss-Bonnet 定理**。
 
 <KnowledgeCard type="tip" title="现代几何观：从嵌入到内蕴">
+
 - **外在几何 (Extrinsic)**：研究图形如何“弯曲”在背景欧氏空间中（如第二基本形式）。
 - **内蕴几何 (Intrinsic)**：研究图形本身的度量属性，不依赖于外部空间（如 Gauss 绝妙定理）。
+
 </KnowledgeCard>
 
 ---
@@ -39,7 +40,9 @@ $$
 - **挠率 (Torsion)** $\tau$：描述曲线偏离密切平面的程度（$\tau=0$ 时为平面曲线）。
 
 <KnowledgeCard type="info" title="空间曲线基本定理">
+
 给定连续函数 $\kappa(s) > 0$ 和 $\tau(s)$，在空间中存在唯一的一条曲线（在刚体运动意义下），其曲率和挠率分别为 $\kappa(s)$ 和 $\tau(s)$。
+
 </KnowledgeCard>
 
 ---

@@ -3,7 +3,6 @@ title: 泛函分析：赋范空间、算子理论与谱分解 (Functional Analys
 description: 系统梳理泛函分析核心理论，涵盖 Banach 空间三大基本定理、Hilbert 空间几何结构及线性算子谱理论。
 ---
 
-import { BookOpen, Target, Infinity, Code2, Layers, Cpu } from 'lucide-react';
 
 # 泛函分析：无限维空间的几何与分析
 
@@ -13,38 +12,38 @@ import { BookOpen, Target, Infinity, Code2, Layers, Cpu } from 'lucide-react';
 
 ## 核心板块概览
 
-<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-  <div className="p-4 border border-blue-200 rounded-lg bg-blue-50/30">
-    <div className="flex items-center gap-2 mb-2">
-      <Infinity className="text-blue-500" size={24} />
-      <h3 className="m-0 text-blue-700">Banach 空间</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="p-4 border border-blue-200 rounded-lg bg-blue-50/30">
+    <div class="flex items-center gap-2 mb-2">
+      <Infinity class="text-blue-500" size="24" />
+      <h3 class="m-0 text-blue-700">Banach 空间</h3>
     </div>
-    <p className="text-sm text-gray-600 mb-0">
+    <p class="text-sm text-gray-600 mb-0">
       探讨完备赋范线性空间的拓扑性质。涵盖 Baire 纲定理、对偶空间与三大核心支柱。
     </p>
-    <a href="./banach-spaces" className="text-sm font-semibold text-blue-600 hover:underline">进入学习 →</a>
+    <a href="./banach-spaces" class="text-sm font-semibold text-blue-600 hover:underline">进入学习 →</a>
   </div>
 
-  <div className="p-4 border border-purple-200 rounded-lg bg-purple-50/30">
-    <div className="flex items-center gap-2 mb-2">
-      <Target className="text-purple-500" size={24} />
-      <h3 className="m-0 text-purple-700">Hilbert 空间</h3>
+  <div class="p-4 border border-purple-200 rounded-lg bg-purple-50/30">
+    <div class="flex items-center gap-2 mb-2">
+      <Target class="text-purple-500" size="24" />
+      <h3 class="m-0 text-purple-700">Hilbert 空间</h3>
     </div>
-    <p className="text-sm text-gray-600 mb-0">
+    <p class="text-sm text-gray-600 mb-0">
       引入内积结构，研究正交性、Riesz 表示定理及伴随算子。为物理提供标准数学框架。
     </p>
-    <a href="./hilbert-spaces" className="text-sm font-semibold text-purple-600 hover:underline">进入学习 →</a>
+    <a href="./hilbert-spaces" class="text-sm font-semibold text-purple-600 hover:underline">进入学习 →</a>
   </div>
 
-  <div className="p-4 border border-amber-200 rounded-lg bg-amber-50/30">
-    <div className="flex items-center gap-2 mb-2">
-      <Layers className="text-amber-500" size={24} />
-      <h3 className="m-0 text-amber-700">谱理论与分解</h3>
+  <div class="p-4 border border-amber-200 rounded-lg bg-amber-50/30">
+    <div class="flex items-center gap-2 mb-2">
+      <Layers class="text-amber-500" size="24" />
+      <h3 class="m-0 text-amber-700">谱理论与分解</h3>
     </div>
-    <p className="text-sm text-gray-600 mb-0">
+    <p class="text-sm text-gray-600 mb-0">
       研究线性算子的谱结构与自伴算子的对角化表示。深入理解无限维空间的动力学。
     </p>
-    <a href="./spectral-theory" className="text-sm font-semibold text-amber-600 hover:underline">进入学习 →</a>
+    <a href="./spectral-theory" class="text-sm font-semibold text-amber-600 hover:underline">进入学习 →</a>
   </div>
 </div>
 
@@ -75,7 +74,7 @@ import { BookOpen, Target, Infinity, Code2, Layers, Cpu } from 'lucide-react';
 
 ---
 
-## 计算验证：C++ 数值泛函（积分算子离散化） <Code2 className="inline-block ml-1" />
+## 计算验证：C++ 数值泛函（积分算子离散化） <Code2 class="inline-block ml-1" />
 
 泛函分析中的线性算子（如 Fredholm 积分算子）可以通过离散化转化为矩阵运算。
 
@@ -120,7 +119,7 @@ int main() {
 
 ---
 
-## 跨领域映射 <Layers className="inline-block ml-1" />
+## 跨领域映射 <Layers class="inline-block ml-1" />
 
 | 领域                 | 对应概念      | 说明                                                |
 | :------------------- | :------------ | :-------------------------------------------------- |

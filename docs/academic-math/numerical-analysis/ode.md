@@ -3,8 +3,6 @@ title: 常微分方程数值解法 (ODE Numerical Methods)
 description: 初值问题的单步法与多步法，Euler方法、Runge-Kutta方法及稳定性分析
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { TrendingUp, Activity, GitCommit, Target } from 'lucide-react';
 
 # 常微分方程数值解法
 
@@ -66,6 +64,7 @@ $$k_i = f\left(x_n + c_i h, y_n + h \sum_{j=1}^s a_{ij} k_j\right)$$
 ### 2.2 经典四阶 Runge-Kutta (RK4)
 
 <KnowledgeCard type="info" title="RK4 公式">
+
 $$y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$$
 
 其中：
@@ -73,6 +72,7 @@ $$y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$$
 - $k_2 = f(x_n + \frac{h}{2}, y_n + \frac{h}{2}k_1)$
 - $k_3 = f(x_n + \frac{h}{2}, y_n + \frac{h}{2}k_2)$
 - $k_4 = f(x_n + h, y_n + h k_3)$
+
 </KnowledgeCard>
 
 **局部截断误差**：$O(h^5)$
@@ -127,9 +127,11 @@ $$y_{n+1} = \sum_{i=0}^k \alpha_i y_{n-i} + h \sum_{i=-1}^k \beta_i f(x_{n-i}, y
 | RK4 | 有限区域，但比 Euler 大得多 |
 
 <KnowledgeCard type="warning" title="刚性问题 (Stiff Problems)">
+
 当方程中同时存在快变和慢变分量（如 $y' = -1000y + \sin(x)$$），显式方法需要极小的步长才能保证稳定，这种情况称为**刚性**。
 
 **解决方案**：使用 A-稳定的隐式方法，如向后 Euler、隐式 RK 等。
+
 </KnowledgeCard>
 
 ---
@@ -290,11 +292,13 @@ int main() {
 ---
 
 <KnowledgeCard type="tip" title="实践建议">
+
 1. **一般问题**：优先使用 RK4，它在精度和效率间取得了良好平衡。
 2. **刚性问题**：使用隐式方法，如向后 Euler 或隐式 RK。
 3. **高精度需求**：考虑更高阶的 RK 方法或外推法。
 4. **长时间积分**：使用对称方法（如隐式中点法）以保持能量守恒。
 5. **实际应用**：推荐使用成熟的 ODE 求解库，如 MATLAB 的 ode45、Python 的 scipy.integrate。
+
 </KnowledgeCard>
 
 ---

@@ -2,8 +2,6 @@
 title: 传输层 (Transport Layer)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { ArrowLeftRight, Shield, Zap, Layers } from 'lucide-react';
 
 # 传输层
 

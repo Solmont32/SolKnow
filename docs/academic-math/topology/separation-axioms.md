@@ -3,8 +3,6 @@ title: 分离公理 (Separation Axioms)
 description: 拓扑空间中点与集合之间“分离”程度的量化，从 T0 到 T4。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { ShieldCheck, Layers, Zap } from 'lucide-react';
 
 # 分离公理 (Separation Axioms)
 
@@ -63,21 +61,23 @@ import { ShieldCheck, Layers, Zap } from 'lucide-react';
 
 这是正规空间 ($T_4$) 如此强大的原因：它允许我们构造足够多的连续函数。
 
-### <Zap className="solknow-amber" size={20} inline /> Urysohn 引理 (Urysohn's Lemma)
+### <Zap class="solknow-amber" size="20" inline /> Urysohn 引理 (Urysohn's Lemma)
 
 设 $X$ 是正规空间，$A, B$ 是其两个不相交闭集。则存在连续函数 $f: X \to [0, 1]$ 使得 $f|_A = 0$ 且 $f|_B = 1$。
 
 > **推论**：所有的 $T_4$ 空间都是 $T_{3\frac{1}{2}}$ 的。
 
-### <Zap className="solknow-amber" size={20} inline /> Tietze 扩张定理
+### <Zap class="solknow-amber" size="20" inline /> Tietze 扩张定理
 
 设 $X$ 是正规空间，$A$ 是其闭子集。若 $f: A \to \mathbb{R}$ 是连续映射，则存在 $f$ 在 $X$ 上的连续扩张 $F: X \to \mathbb{R}$，使得 $F|_A = f$。
 
 ---
 
 <KnowledgeCard type="success" title="分离公理层级图">
+
 $$T_4 \implies T_{3\frac{1}{2}} \implies T_3 \implies T_2 \implies T_1 \implies T_0$$
 注意：反向推导通常不成立。例如，$T_2$ 不一定 $T_3$，$T_3$ 不一定 $T_4$。
+
 </KnowledgeCard>
 
 ---

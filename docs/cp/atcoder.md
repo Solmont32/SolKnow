@@ -2,8 +2,6 @@
 title: AtCoder 竞技指南：数学建模与算法之美
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Trophy, Infinity, Sigma, Zap, Library, BookOpen, Brain, FunctionSquare, LayoutGrid } from 'lucide-react';
 
 # AtCoder 竞技指南：数学建模与算法之美
 
@@ -130,8 +128,8 @@ void fwit_xor(vector<mint>& a, bool inv) {
 2.  **研究 ACL 源码**：ACL 代表了现代 C++ 在竞赛中的最高工业水平。
 3.  **专注 ABC/ARC**：ABC 提升手速，ARC 训练思维深度。
 
-<div style={{ textAlign: 'center', marginTop: '2rem' }}>
-  <a className="button button--primary button--lg" href="https://atcoder.jp" target="_blank">
-    开启 AtCoder 之旅 <Trophy size={20} style={{ marginLeft: '8px' }} />
+<div style="text-align: center; margin-top: 2rem">
+  <a class="button button--primary button--lg" href="https://atcoder.jp" target="_blank">
+    开启 AtCoder 之旅 <Trophy size="20" style="margin-left: 8px" />
   </a>
 </div>

@@ -20,9 +20,9 @@ SolKnow 不仅仅是一个文档库，它是一个**知识路由器**。我们�
 
 ## 🎨 工程与审美标准
 
-- **结构化导航**: 基于知识图谱 (Knowledge Graph) 的非线性下钻体验。
-- **现代化视觉**: 玻璃拟态 UI, Framer Motion 交互，Lucide 线性图标。
-- **工业级交付**: 严格的 TypeScript 类型检查、ESLint 与 Prettier 规范。
+- **结构化导航**: 基于侧边栏分组与本地全文搜索的层级化浏览体验。
+- **现代化视觉**: 玻璃拟态 UI、滚动入场动画、Lucide 线性图标。
+- **工业级交付**: 基于 Vue 3 单文件组件与 TypeScript 的类型友好实现。
 
 ---
 
@@ -43,11 +43,11 @@ SolKnow 不仅仅是一个文档库，它是一个**知识路由器**。我们�
 
 ## 🛠️ 技术架构 (Stack)
 
-- **SSG**: [Docusaurus 3.x](https://docusaurus.io/)
-- **UI**: React 18 + Vanilla CSS (Aesthetic Overdrive)
-- **Interaction**: Framer Motion + React Force Graph
-- **Icons**: Lucide React
-- **Math**: KaTeX (公式渲染)
+- **SSG**: [VitePress 1.x](https://vitepress.dev/) (基于 Vite)
+- **UI**: Vue 3 单文件组件 + Vanilla CSS
+- **Interaction**: IntersectionObserver 滚动入场 + CSS 过渡
+- **Icons**: [Lucide Vue Next](https://lucide.dev/)
+- **Math**: MathJax（`markdown-it-mathjax3` 公式渲染）
 - **Automation**: GitHub Actions + SolKnow Pulse Runner (v2.6)
 
 ---

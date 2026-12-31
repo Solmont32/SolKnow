@@ -3,17 +3,15 @@ title: 函数与导数 (Functions & Derivatives)
 sidebar_label: 函数与导数
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-import { TrendingUp, Activity, Calculator, ArrowRightCircle } from 'lucide-react';
 
-# <Activity className="inline-block mr-2 mb-1" size={32} /> 函数与导数 (Functions & Derivatives)
+# <Activity class="inline-block mr-2 mb-1" size="32" /> 函数与导数 (Functions & Derivatives)
 
 导数（Derivative）是现代数学研究函数局部变化率的核心工具，它将几何上的“切线斜率”与代数上的“变化率”完美统一。
 
 ## 1. 导数的定义与几何意义
 
-### <TrendingUp className="inline-block mr-1 mb-1" size={24} /> 1.1 平均变化率与瞬时变化率
+### <TrendingUp class="inline-block mr-1 mb-1" size="24" /> 1.1 平均变化率与瞬时变化率
 
 设函数 $y = f(x)$ 在区间 $[x_0, x_0 + \Delta x]$ 上有定义，则其平均变化率为：
 $$\frac{\Delta y}{\Delta x} = \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$
@@ -21,7 +19,7 @@ $$\frac{\Delta y}{\Delta x} = \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$
 当 $\Delta x \to 0$ 时，若该极限存在，则称此极限值为 $f(x)$ 在 $x_0$ 处的 **导数**，记作 $f'(x_0)$：
 $$f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$
 
-### <ArrowRightCircle className="inline-block mr-1 mb-1" size={24} /> 1.2 几何意义
+### <ArrowRightCircle class="inline-block mr-1 mb-1" size="24" /> 1.2 几何意义
 
 函数 $f(x)$ 在点 $P(x_0, f(x_0))$ 处的导数 $f'(x_0)$ 等于曲线 $y = f(x)$ 在该点处 **切线的斜率** $k$。
 切线方程为：
@@ -32,10 +30,12 @@ $$y - f(x_0) = f'(x_0)(x - x_0)$$
 ## 2. 导数与单调性判定
 
 <KnowledgeCard type="info" title="单调性判定定理">
+
 设 $f(x)$ 在区间 $(a, b)$ 内可导：
 1. 若 $f'(x) > 0$ 对于 $\forall x \in (a, b)$ 恒成立，则 $f(x)$ 在 $[a, b]$ 上 **单调递增**。
 2. 若 $f'(x) < 0$ 对于 $\forall x \in (a, b)$ 恒成立，则 $f(x)$ 在 $[a, b]$ 上 **单调递减**。
 3. 若 $f'(x) = 0$ 在区间内恒成立，则 $f(x)$ 为 **常值函数**。
+
 </KnowledgeCard>
 
 > **注意**：$f'(x) \ge 0$ 是 $f(x)$ 在区间上单调递增的 **必要不充分条件**（需满足导函数不恒等于 0）。
@@ -51,7 +51,7 @@ $$y - f(x_0) = f'(x_0)(x - x_0)$$
 
 ## 4. 深度例题解析
 
-### <Calculator className="inline-block mr-1 mb-1" size={24} /> 例题：参数取值范围问题
+### <Calculator class="inline-block mr-1 mb-1" size="24" /> 例题：参数取值范围问题
 
 已知函数 $f(x) = \ln x - ax$ 在其定义域 $(0, +\infty)$ 内单调递减，求实数 $a$ 的取值范围。
 

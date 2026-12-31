@@ -2,9 +2,8 @@
 title: 特征值、特征向量与 Jordan 标准形
 ---
 
-import { motion } from 'framer-motion';
 
-# <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>特征值、特征向量与 Jordan 标准形</motion.div>
+# 特征值、特征向量与 Jordan 标准形
 
 本章按“特征值计算-对角化判定-Jordan 分解”组织，目标是把线性变换的结构看清楚。
 

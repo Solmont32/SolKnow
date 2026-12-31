@@ -1,10 +1,7 @@
 ---
 title: '数据结构 (Data Structures): 信息的拓扑与优化'
-sidebar_position: 1
 ---
 
-import BilibiliEmbed from '@site/src/components/BilibiliEmbed';
-import { Trophy } from 'lucide-react';
 
 # 数据结构 (Data Structures): 信息的拓扑与优化
 
@@ -34,7 +31,7 @@ import { Trophy } from 'lucide-react';
 
 ## 📺 专题视频解析
 
-<div className="bilibili-embed-inner">
+<div class="bilibili-embed-inner">
   <BilibiliEmbed bvid="BV1pE41197be" />
 </div>
 

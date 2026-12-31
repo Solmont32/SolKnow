@@ -2,7 +2,6 @@
 title: 数值积分：Newton-Cotes 公式与复化求积
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 数值积分：Newton-Cotes 公式与复化求积
 
@@ -54,7 +53,9 @@ $$S_m = \frac{h}{3} \left[ f(a) + 4\sum_{i=1,3,\dots,m-1} f(x_i) + 2\sum_{i=2,4,
 **定义**：如果一个求积公式对于所有次数不超过 $k$ 的多项式都精确，但对于 $k+1$ 次多项式不精确，则称其具有 $k$ 次代数精度。
 
 <KnowledgeCard type="info" title="性质">
+
 $n$ 阶 Newton-Cotes 公式在 $n$ 为偶数时具有 $n+1$ 次代数精度；在 $n$ 为奇数时具有 $n$ 次代数精度。
+
 </KnowledgeCard>
 
 ---

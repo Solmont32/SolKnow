@@ -3,7 +3,6 @@ title: 数值分析 (Numerical Analysis)
 description: 致力于计算机与数学交叉领域的数值计算方法，涵盖插值、拟合、数值积分与线性方程组数值解。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 数值分析 (Numerical Analysis)
 
@@ -15,7 +14,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ## 核心章节 (Core Chapters)
 
-<div className="analysis-toc-grid">
+<div class="analysis-toc-grid">
 
 ### 1. 多项式插值 (Polynomial Interpolation)
 
@@ -57,7 +56,9 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 ## 🛠️ 工业级工具与组件
 
 <KnowledgeCard type="warning" title="算法稳定性 (Stability)">
+
 在数值计算中，算法的稳定性至关重要。一个不稳定的算法会放大舍入误差，导致结果完全偏离真值。本教程在推导公式的同时，将深度分析每种方法的条件数与误差传播特性。
+
 </KnowledgeCard>
 
 ---

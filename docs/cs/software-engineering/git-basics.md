@@ -2,9 +2,8 @@
 title: Git 基础 (Git Basics)
 ---
 
-import { GitBranch, Terminal, ShieldCheck } from 'lucide-react';
 
-# <GitBranch className="inline-block mr-2 mb-1" /> Git 基础
+# <GitBranch class="inline-block mr-2 mb-1" /> Git 基础
 
 Git 是目前世界上最先进的分布式版本控制系统。无论是在算法竞赛中保存代码版本，还是在大型工程中协同开发，Git 都是必不可少的工具。
 
@@ -16,7 +15,7 @@ Git 的工作流程围绕三个主要区域展开：
 2. **暂存区 (Staging Area / Index)**：准备提交的修改。
 3. **本地仓库 (Local Repository)**：保存所有版本历史的地方。
 
-## 2. 常用基础指令 <Terminal className="inline-block ml-1" />
+## 2. 常用基础指令 <Terminal class="inline-block ml-1" />
 
 | 指令                  | 说明                          |
 | :-------------------- | :---------------------------- |
@@ -27,7 +26,7 @@ Git 的工作流程围绕三个主要区域展开：
 | `git status`          | 查看当前工作区与暂存区的状态  |
 | `git log`             | 查看提交历史记录              |
 
-## 3. 最佳实践 <ShieldCheck className="inline-block ml-1" />
+## 3. 最佳实践 <ShieldCheck class="inline-block ml-1" />
 
 - **原子化提交**：每次提交只包含一个逻辑上的修改。
 - **清晰的提交信息**：使用 `feat:`, `fix:`, `chore:` 等前缀描述提交意图。

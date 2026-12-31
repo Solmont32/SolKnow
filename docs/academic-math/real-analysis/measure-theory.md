@@ -3,9 +3,6 @@ title: Lebesgue 测度：从长度到可测性的严格建立 (Measure Theory)
 description: 系统梳理外测度、可测集、零测集、Borel 集与 Cantor 集，作为 Lebesgue 积分的前置基础
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { motion } from "framer-motion";
-import { Ruler, Scissors, Box, Layers, Code } from "lucide-react";
 
 # Lebesgue 测度：从长度到可测性的严格建立
 
@@ -57,7 +54,9 @@ $$
 Cantor 集 $C$ 是闭、不可数、处处无内点且 $m(C)=0$ 的集合。它打破了“点数决定大小”的朴素认知。
 
 <KnowledgeCard type="success" title="测度收敛演示">
+
 第 $n$ 次构造后剩余长度为 $(2/3)^n$。当 $n \to \infty$ 时，$m(C) = 0$。
+
 </KnowledgeCard>
 
 ---

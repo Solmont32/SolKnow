@@ -40,7 +40,7 @@ $$Var(X) = E[(X - E(X))^2] = E(X^2) - [E(X)]^2$$
 
 ## 3. 经典例题
 
-:::info 例题 1
+::: info 例题 1
 设随机变量 $X \sim B(n, p)$，求 $E(X)$ 和 $Var(X)$。
 :::
 
@@ -59,7 +59,7 @@ $$Var(X) = E[(X - E(X))^2] = E(X^2) - [E(X)]^2$$
 
 </details>
 
-:::info 例题 2
+::: info 例题 2
 若 $X \sim P(\lambda)$，证明 $E(X) = \lambda$。
 :::
 

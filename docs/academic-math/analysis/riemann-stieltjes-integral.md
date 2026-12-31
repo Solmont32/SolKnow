@@ -3,7 +3,6 @@ title: Riemann-Stieltjes 积分 (The Riemann-Stieltjes Integral)
 description: 深入探讨 Riemann 积分的广义形式：引入测度函数 alpha(x)，统一离散与连续求和，包含 Darboux 和理论与严密证明。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # Riemann-Stieltjes 积分
 
@@ -41,8 +40,10 @@ $\overline{\int_a^b} f d\alpha = \inf_{P} U(P, f, \alpha)$, $\underline{\int_a^b
 ### 1. 可积性的 Cauchy 准则
 
 <KnowledgeCard type="info" title="定理：可积的充要条件">
+
 设 $\alpha$ 单调增加。$f \in \mathcal{R}(\alpha)$ 当且仅当对任意 $\epsilon > 0$，存在划分 $P$ 使得：
 $$U(P, f, \alpha) - L(P, f, \alpha) = \sum_{i=1}^n (M_i - m_i) \Delta \alpha_i < \epsilon$$
+
 </KnowledgeCard>
 
 ### 2. 存在性定理

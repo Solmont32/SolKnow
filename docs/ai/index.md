@@ -2,7 +2,6 @@
 title: 人工智能知识库 (Artificial Intelligence)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 人工智能 (Artificial Intelligence)
 
@@ -26,7 +25,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 AI 领域目前由数据驱动的**机器学习**、架构驱动的**深度学习**以及应用导向的**大语言模型**共同组成。
 
 <KnowledgeCard type="info" title="学习哲学">
+
 **“底层推导，高层抽象”**。建议在掌握基础优化理论（Convexity & BP）后，通过手写算子模拟来理解现代 AI 框架的运行本质。
+
 </KnowledgeCard>
 
 ### 基础版块

@@ -2,8 +2,6 @@
 title: 动态规划 (Dynamic Programming)
 ---
 
-import { Brain, Network, Workflow, Target, Zap, Microscope, BookOpen, Calculator, Code2 } from 'lucide-react';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 动态规划深度建模 (Dynamic Programming Deep Modeling)
 
@@ -11,25 +9,28 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Microscope className="inline-block mr-2" /> 1. DP 的公理化基础 (Axiomatic Foundations)
+## <Microscope class="inline-block mr-2" /> 1. DP 的公理化基础 (Axiomatic Foundations)
 
 一个问题能否使用动态规划求解，取决于其是否满足以下三个核心性质。我们将这些性质视为 DP 的“三要素”：
 
-<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
   <KnowledgeCard type="info" title="最优子结构">
+
     问题的最优解包含其子问题的最优解。即全局最优解可以通过局部最优解构造而成。
   </KnowledgeCard>
   <KnowledgeCard type="warning" title="无后效性">
+
     “未来与过去无关”。当前状态一旦确定，其后的决策仅受当前值影响，而不受历史路径干扰。
   </KnowledgeCard>
   <KnowledgeCard type="success" title="子问题重叠">
+
     在递归过程中，相同的子问题会被多次访问。通过存储结果，我们将复杂度从指数级降至多项式级。
   </KnowledgeCard>
 </div>
 
 ---
 
-## <BookOpen className="inline-block mr-2" /> 2. 教材化建模范式 (Textbook Modeling Paradigm)
+## <BookOpen class="inline-block mr-2" /> 2. 教材化建模范式 (Textbook Modeling Paradigm)
 
 在 SolKnow 体系中，我们遵循严密的 **"State-Transition-Initialization" (STI)** 建模流程：
 
@@ -44,7 +45,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Workflow className="inline-block mr-2" /> 3. 知识版图 (Knowledge Map)
+## <Workflow class="inline-block mr-2" /> 3. 知识版图 (Knowledge Map)
 
 我们将 DP 划分为以下核心模块，每个模块均配备严密的数学推导与 C++ 工业级实现：
 
@@ -60,7 +61,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-## <Calculator className="inline-block mr-2" /> 4. 从数学到工程的跨越
+## <Calculator class="inline-block mr-2" /> 4. 从数学到工程的跨越
 
 > "DP 的精髓不在于背诵方程，而在于**对问题阶段的深刻拆解**。"
 

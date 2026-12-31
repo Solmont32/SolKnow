@@ -1,16 +1,13 @@
 ---
 title: 模与域扩张 (Modules and Field Extensions)
-sidebar_position: 4
 ---
 
-import { Microscope, Zap, Share2, Binary, Layers } from 'lucide-react';
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-# <Microscope className="inline-block mr-2 mb-1" /> 模与域扩张
+# <Microscope class="inline-block mr-2 mb-1" /> 模与域扩张
 
 本章探讨模论 (Module Theory) 与域扩张 (Field Extensions)。模是向量空间的推广，而域扩张则是研究代数方程与对称性的核心工具。
 
-## 1. 模论基础 (Module Theory) <Layers className="inline-block ml-1" />
+## 1. 模论基础 (Module Theory) <Layers class="inline-block ml-1" />
 
 ### 1.1 定义
 
@@ -30,12 +27,14 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - **存在零因子相关现象**：例如在 $\mathbb{Z}$-模 $\mathbb{Z}_n$ 中，$n \cdot [1] = [0]$。
 
 <KnowledgeCard type="info" title="PID 上的有限生成模">
+
 **结构定理**: 若 $R$ 是主理想整环 (PID)，则任何有限生成 $R$-模 $M$ 都可以分解为自由部分与扭部分的直和：
 $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 其中 $a_1 \mid a_2 \mid \dots \mid a_k$。这是线性代数中 **Jordan 标准形** 的代数本质。
+
 </KnowledgeCard>
 
-## 2. 域扩张基础 (Field Extensions) <Microscope className="inline-block ml-1" />
+## 2. 域扩张基础 (Field Extensions) <Microscope class="inline-block ml-1" />
 
 ### 2.1 定义与扩张次数
 
@@ -48,7 +47,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 
 由单个元素 $\alpha$ 生成的扩张 $F(\alpha)$。若 $\alpha$ 是代数元且最小多项式次数为 $n$，则 $[F(\alpha):F] = n$，且 $\{1, \alpha, \dots, \alpha^{n-1}\}$ 是其一组基。
 
-## 3. 分裂域与正规扩张 <Binary className="inline-block ml-1" />
+## 3. 分裂域与正规扩张 <Binary class="inline-block ml-1" />
 
 ### 3.1 分裂域 (Splitting Field)
 
@@ -58,7 +57,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 
 若代数扩张 $K/F$ 使得 $K$ 中任何不可约多项式只要有一个根在 $K$ 中，则其所有根都在 $K$ 中，称 $K/F$ 为正规扩张。
 
-## 4. 可分扩张与 Galois 扩张 <Zap className="inline-block ml-1" />
+## 4. 可分扩张与 Galois 扩张 <Zap class="inline-block ml-1" />
 
 ### 4.1 可分扩张 (Separable Extension)
 
@@ -68,7 +67,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 
 若有限扩张 $K/F$ 既是正规的又是可分的，则称其为 **Galois 扩张**。
 
-## 5. Galois 理论基本定理 <Share2 className="inline-block ml-1" />
+## 5. Galois 理论基本定理 <Share2 class="inline-block ml-1" />
 
 设 $K/F$ 是 Galois 扩张，$G = \operatorname{Gal}(K/F)$ 是其 Galois 群（即所有保持 $F$ 不变的 $K$ 的自同构构成的群）。
 
@@ -80,7 +79,7 @@ $$ M \cong R^r \oplus R/(a_1) \oplus \dots \oplus R/(a_k) $$
 3. 扩张次数关系: $[K:E] = |H|$，$[E:F] = [G:H]$。
 4. **正规性**: $E/F$ 是正规扩张 $\iff \operatorname{Gal}(K/E) \trianglelefteq G$。
 
-## 6. 有限域构造 (Finite Fields) <Binary className="inline-block ml-1" />
+## 6. 有限域构造 (Finite Fields) <Binary class="inline-block ml-1" />
 
 ### 6.1 有限域的结构
 
@@ -98,7 +97,7 @@ $$\mathbb{F}_{p^n} \cong \mathbb{F}_p[x] / (f(x))$$
 
 ## 7. 经典例题
 
-:::info 例题 1 (扩张次数计算)
+::: info 例题 1 (扩张次数计算)
 求 $f(x) = x^3-2$ 在 $\mathbb{Q}$ 上的分裂域 $K$ 及其扩张次数 $[K:\mathbb{Q}]$。
 :::
 
@@ -114,7 +113,7 @@ $$\mathbb{F}_{p^n} \cong \mathbb{F}_p[x] / (f(x))$$
 
 </details>
 
-:::info 例题 2 (有限域构造)
+::: info 例题 2 (有限域构造)
 构造 4 元域 $\mathbb{F}_4$。
 :::
 
@@ -130,7 +129,7 @@ $$\mathbb{F}_{p^n} \cong \mathbb{F}_p[x] / (f(x))$$
 
 ## 8. 强化练习
 
-:::info 练习 1 (最小多项式)
+::: info 练习 1 (最小多项式)
 求 $\sqrt{2} + \sqrt{3}$ 在 $\mathbb{Q}$ 上的最小多项式。
 :::
 
@@ -144,7 +143,7 @@ $\implies x^4 - 10x^2 + 25 = 24 \implies x^4 - 10x^2 + 1 = 0$。
 
 </details>
 
-:::info 练习 2 (有限域逆元)
+::: info 练习 2 (有限域逆元)
 在 $\mathbb{F}_8 \cong \mathbb{F}_2[x]/(x^3+x+1)$ 中，求 $\alpha^2$ 的乘法逆元。
 :::
 

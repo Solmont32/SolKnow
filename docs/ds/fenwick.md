@@ -2,18 +2,18 @@
 title: 树状数组 (Fenwick Tree / BIT)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Sigma, Zap, Layers, BoxSelect, Binary, TrendingUp, CheckCircle2, ChevronRight } from 'lucide-react';
 
 # 树状数组 (BIT): 动态前缀和的高效抽象
 
 <KnowledgeCard type="info" title="数学背景：阿贝尔群 (Abelian Group)">
+
 树状数组本质上是维护一个**阿贝尔群** $(S, \oplus)$ 上的前缀和。
 1. **结合律**: $(a \oplus b) \oplus c = a \oplus (b \oplus c)$
 2. **交换律**: $a \oplus b = b \oplus a$
 3. **单位元**: 存在 $e$ 使得 $a \oplus e = a$
 4. **逆元 (Inverse)**: 对于任何查询，必须存在逆运算 $\ominus$ 使得 $(a \oplus b) \ominus b = a$。
 常见应用包括：加法群 $(\mathbb{Z}, +)$、异或群 $(\mathbb{Z}, \oplus)$。对于不满足逆元性质的操作（如 $\max, \min$），树状数组通常无法直接处理区间查询。
+
 </KnowledgeCard>
 
 ---

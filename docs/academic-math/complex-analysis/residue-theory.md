@@ -3,9 +3,6 @@ title: 留数理论、辐角原理与积分应用 (Residue Theory)
 description: 系统化全纯函数孤立奇点分类、留数计算准则与实变函数积分的复分析转化
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { motion } from "framer-motion";
-import { Calculator, Target, Zap, Waves, Code } from "lucide-react";
 
 # 留数理论、辐角原理与积分应用
 

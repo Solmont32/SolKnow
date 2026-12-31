@@ -3,7 +3,6 @@ title: map / set 常用技巧与坑点
 tags: [stl, map, set]
 ---
 
-import BilibiliEmbed from '@site/src/components/BilibiliEmbed';
 
 <BilibiliEmbed bvid="BV1iRf2BMEV3" page={1} />
 

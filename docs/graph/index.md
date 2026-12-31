@@ -1,12 +1,9 @@
 ---
 title: 图论算法精要：拓扑、流与对偶
-slug: /graph
 ---
 
-import { Network, GitBranch, Zap, GitMerge, Share2, Target, Sigma, Workflow, ShieldCheck, Layers } from 'lucide-react';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
-# <Network className="inline-block mr-2 mb-1 text-blue-600" /> 图论算法精要 (Graph Algorithms)
+# <Network class="inline-block mr-2 mb-1 text-blue-600" /> 图论算法精要 (Graph Algorithms)
 
 图论不仅是离散数学的基石，更是刻画现实世界复杂关联的有力工具。本板块致力于构建一个**教材级**的图论知识体系，涵盖从最短路、最小生成树到网络流与二分图匹配的深度理论、收敛性证明与 C++ 工业级实现。
 
@@ -14,49 +11,19 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ## 🗺️ 知识版块导航
 
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-<KnowledgeCard 
-  title="最短路理论体系" 
-  icon={<Zap className="text-amber-500" />}
-  description="从形式化松弛 (Relaxation) 到 Dioid 路径代数证明，深入探讨 Dijkstra、Bellman-Ford 与 Johnson 势能变换。"
-  link="/docs/graph/shortest-path"
-/>
+<KnowledgeCard title="最短路理论体系" description="从形式化松弛 (Relaxation) 到 Dioid 路径代数证明，深入探讨 Dijkstra、Bellman-Ford 与 Johnson 势能变换。" link="/docs/graph/shortest-path" />
 
-<KnowledgeCard 
-  title="最小生成树 (MST)" 
-  icon={<GitBranch className="text-green-500" />}
-  description="基于拟阵 (Matroid) 理论的切分与回路定理证明，探讨 Kruskal 重构树与有向树形图算法。"
-  link="/docs/graph/mst"
-/>
+<KnowledgeCard title="最小生成树 (MST)" description="基于拟阵 (Matroid) 理论的切分与回路定理证明，探讨 Kruskal 重构树与有向树形图算法。" link="/docs/graph/mst" />
 
-<KnowledgeCard 
-  title="网络流与对偶理论" 
-  icon={<GitMerge className="text-blue-500" />}
-  description="最大流最小割定理的严密证明，探讨 Ford-Fulkerson 算法的收敛性与 MCMF 建模技巧。"
-  link="/docs/graph/network-flow"
-/>
+<KnowledgeCard title="网络流与对偶理论" description="最大流最小割定理的严密证明，探讨 Ford-Fulkerson 算法的收敛性与 MCMF 建模技巧。" link="/docs/graph/network-flow" />
 
-<KnowledgeCard 
-  title="二分图匹配与覆盖" 
-  icon={<Layers className="text-purple-500" />}
-  description="基于 Berge 定理与 Hall 婚姻定理的匹配性质分析，涵盖 Kőnig 定理的对偶性证明。"
-  link="/docs/graph/bipartite-matching"
-/>
+<KnowledgeCard title="二分图匹配与覆盖" description="基于 Berge 定理与 Hall 婚姻定理的匹配性质分析，涵盖 Kőnig 定理的对偶性证明。" link="/docs/graph/bipartite-matching" />
 
-<KnowledgeCard 
-  title="连通性与 Tarjan 算法" 
-  icon={<Network className="text-indigo-500" />}
-  description="利用 DFS 树的时间戳 (dfn) 与追溯值 (low) 判定割点、桥及双连通分量，构建圆方树。"
-  link="/docs/graph/tarjan"
-/>
+<KnowledgeCard title="连通性与 Tarjan 算法" description="利用 DFS 树的时间戳 (dfn) 与追溯值 (low) 判定割点、桥及双连通分量，构建圆方树。" link="/docs/graph/tarjan" />
 
-<KnowledgeCard 
-  title="拓扑排序与 DAG 优化" 
-  icon={<Workflow className="text-orange-500" />}
-  description="探讨有向无环图 (DAG) 的拓扑排序性质、关键路径分析及基于拓扑序的 DP 优化。"
-  link="/docs/graph/topo-sort"
-/>
+<KnowledgeCard title="拓扑排序与 DAG 优化" description="探讨有向无环图 (DAG) 的拓扑排序性质、关键路径分析及基于拓扑序的 DP 优化。" link="/docs/graph/topo-sort" />
 
 </div>
 
@@ -83,10 +50,10 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ---
 
-<div className="flex items-center justify-center p-8 bg-blue-50 rounded-xl border border-blue-100 mt-8">
-  <Sigma className="text-blue-600 mr-4" size={32} />
+<div class="flex items-center justify-center p-8 bg-blue-50 rounded-xl border border-blue-100 mt-8">
+  <Sigma class="text-blue-600 mr-4" size="32" />
   <div>
-    <h3 className="text-blue-900 font-bold mb-1">“图论的精髓在于从局部拓扑约束中推导出全局一致性。”</h3>
-    <p className="text-blue-700 text-sm">—— SolKnow 算法委员会 (2026)</p>
+    <h3 class="text-blue-900 font-bold mb-1">“图论的精髓在于从局部拓扑约束中推导出全局一致性。”</h3>
+    <p class="text-blue-700 text-sm">—— SolKnow 算法委员会 (2026)</p>
   </div>
 </div>

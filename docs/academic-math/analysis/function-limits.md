@@ -3,17 +3,14 @@ title: 第三章 函数极限：连续与突变的边界 (Limits of Functions)
 description: 深入探讨函数极限的 ε-δ 定义、性质、判别准则及高阶计算技巧，对标华东师大第五版教材。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import EpsilonDeltaVisualizer from '@site/src/components/EpsilonDeltaVisualizer';
-import { Code2, Target, Zap, Sigma, Layers, HelpCircle } from 'lucide-react';
 
-# <Code2 className="inline-block mr-2 mb-1" /> 第三章 函数极限：连续与突变的边界
+# <Code2 class="inline-block mr-2 mb-1" /> 第三章 函数极限：连续与突变的边界
 
 如果说数列极限研究的是离散点集的终极趋势，那么函数极限则将我们的视野拉宽到了整个实数连续统。它是研究函数连续性、导数以及积分的先决条件。本章将以严密的逻辑和极具挑战性的实战，带你彻底征服函数极限。
 
 ---
 
-## <Target className="inline-block mr-2 mb-1" /> 一、 函数极限的严格理论框架
+## <Target class="inline-block mr-2 mb-1" /> 一、 函数极限的严格理论框架
 
 在分析学中，精确性优于直觉。我们需要将“趋近”这个动态过程转化为静态的不等式语言。
 
@@ -50,7 +47,7 @@ $$|f(x) - A| < \epsilon$$
 
 ---
 
-## <Layers className="inline-block mr-2 mb-1" /> 二、 函数极限的性质 (Basic Properties)
+## <Layers class="inline-block mr-2 mb-1" /> 二、 函数极限的性质 (Basic Properties)
 
 理解极限的内在性质，是进行复杂证明和计算的基石。
 
@@ -77,16 +74,18 @@ $$|f(x) - A| < \epsilon$$
 - $\lim \frac{f(x)}{g(x)} = \frac{A}{B}$ （前提 $B \neq 0$）
 
 <KnowledgeCard type="warning" title="常见陷阱：复合函数极限">
+
 若 $\lim_{x \to x_0} g(x) = u_0$ 且 $\lim_{u \to u_0} f(u) = A$，**不能直接推导**出 $\lim_{x \to x_0} f(g(x)) = A$。
 **必须满足以下条件之一**：
 1. $f(u)$ 在 $u_0$ 处连续（即 $f(u_0) = A$）。
 2. 在 $x_0$ 的某个去心邻域内，$g(x) \neq u_0$。
 *典型反例：$g(x) = x \sin(1/x)$，$f(u) = 0 (u \neq 0)$ 且 $f(0) = 1$。当 $x \to 0$ 时，$g(x) \to 0$，但 $g(x)$ 无限次取到 $0$，导致 $f(g(x))$ 在 $0$ 和 $1$ 之间跳动。*
+
 </KnowledgeCard>
 
 ---
 
-## <Sigma className="inline-block mr-2 mb-1" /> 三、 极限存在的深度判别准则
+## <Sigma class="inline-block mr-2 mb-1" /> 三、 极限存在的深度判别准则
 
 ### 1. 海涅定理 (Heine's Theorem) - 归结原则
 
@@ -104,7 +103,7 @@ $$|f(x_1) - f(x_2)| < \epsilon$$
 
 ---
 
-## <Zap className="inline-block mr-2 mb-1" /> 四、 极限计算的高阶武器库
+## <Zap class="inline-block mr-2 mb-1" /> 四、 极限计算的高阶武器库
 
 ### 1. 无穷小的阶与等价替换
 
@@ -114,11 +113,13 @@ $$|f(x_1) - f(x_2)| < \epsilon$$
 - **同阶无穷小**：$\lim \frac{f(x)}{g(x)} = C \neq 0$。若 $C=1$，则称**等价无穷小**，记作 $f(x) \sim g(x)$。
 
 <KnowledgeCard type="info" title="常用等价替换 ($x \to 0$)">
+
 - $\sin x \sim x, \tan x \sim x, \arcsin x \sim x, \arctan x \sim x$
 - $\ln(1+x) \sim x, e^x - 1 \sim x, a^x - 1 \sim x \ln a$
 - $1 - \cos x \sim \frac{1}{2}x^2$
 - $(1+x)^\alpha - 1 \sim \alpha x$
 - $x - \sin x \sim \frac{1}{6}x^3, \tan x - x \sim \frac{1}{3}x^3$
+
 </KnowledgeCard>
 
 ### 2. 泰勒公式 (Taylor's Formula)
@@ -128,7 +129,7 @@ $$|f(x_1) - f(x_2)| < \epsilon$$
 
 ---
 
-## <HelpCircle className="inline-block mr-2 mb-1" /> 五、 深度例题精讲 (Textbook Examples)
+## <HelpCircle class="inline-block mr-2 mb-1" /> 五、 深度例题精讲 (Textbook Examples)
 
 ### 练习 1：$\epsilon-\delta$ 语言的严密证明
 
@@ -212,7 +213,7 @@ _注意：本题中分子主项是 $x^2$，而分母是 $x^4$，故极限为无�
 
 ---
 
-## <Sigma className="inline-block mr-2 mb-1" /> 六、 计算机科学链接：渐近复杂度 (CS Link)
+## <Sigma class="inline-block mr-2 mb-1" /> 六、 计算机科学链接：渐近复杂度 (CS Link)
 
 在算法分析中，我们经常使用 **大 O 符号 (Big-O)** 来描述算法的复杂度。这本质上是函数极限的应用：
 

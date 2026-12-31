@@ -1,20 +1,14 @@
 ---
 title: 二分与三分算法 (Binary & Ternary Search)
-sidebar_position: 3
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Target, Zap, AlertTriangle, Lightbulb, Search, Ruler, ShieldCheck, TrendingUp, ChevronRight, Binary, CheckCircle2 } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 # 二分与三分算法 (Binary & Ternary Search)
 
-<KnowledgeCard 
-  title="算法核心范式" 
-  icon={Target}
-  color="#3b82f6"
->
+<KnowledgeCard title="算法核心范式">
+
   二分与三分算法是处理**有序性 (Order)** 与 **凸性 (Convexity)** 问题的核心范式。其本质是通过对决策空间的重复划分，实现搜索复杂度的对数级 ($O(\log n)$) 压缩。
+
 </KnowledgeCard>
 
 ---
@@ -37,8 +31,10 @@ import { motion } from 'framer-motion';
 - **贡献单调性**：证明随着自变量 $x$ 增加，其对目标的贡献是单调非减的。
 
 <KnowledgeCard type="warning" title="超越单调性：局部二分性">
+
 二分算法的本质是**二分性**。即使谓词 $P$ 不全局单调，只要我们能根据局部性质判定答案所在的一侧，二分依然有效。
 *典型案例：寻找山峰元素 —— 数组无序，但利用 $a[i] < a[i+1]$ 这一局部性质可引导搜索方向。*
+
 </KnowledgeCard>
 
 ---

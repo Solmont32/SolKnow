@@ -2,7 +2,6 @@
 title: 竞赛数论：原根、剩余与构造
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 竞赛数论：原根、剩余与构造
 
@@ -94,7 +93,9 @@ $$
 - 最后回代成最小正解。
 
 <KnowledgeCard type="tip" title="竞赛提醒">
+
 数论题先问三个问题：模数是否可分解？指数是否可降？目标是否可转成“是否存在”的剩余判定。对于不定方程，优先考虑模运算约束（如 $x^2 \equiv 0, 1 \pmod 4$）来排除解。
+
 </KnowledgeCard>
 
 ---

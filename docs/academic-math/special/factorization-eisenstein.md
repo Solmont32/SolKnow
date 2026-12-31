@@ -2,7 +2,6 @@
 title: 从因式分解到艾森斯坦判别法
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 从因式分解到艾森斯坦判别法
 
@@ -23,5 +22,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 则 $f(x)$ 在有理数域 $\mathbb{Q}$ 上是不可约的。
 
 <KnowledgeCard type="tip" title="应用实例">
+
 判别分圆多项式 $\Phi_p(x) = \frac{x^p-1}{x-1}$ 的不可约性时，常令 $x = y+1$ 构造符合艾森斯坦条件的式子。
+
 </KnowledgeCard>

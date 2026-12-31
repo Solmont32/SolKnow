@@ -2,8 +2,6 @@
 title: 事务与并发控制 (Transactions & Concurrency)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Lock, Unlock, RefreshCw, Shield, Clock, Users } from 'lucide-react';
 
 # 事务与并发控制
 

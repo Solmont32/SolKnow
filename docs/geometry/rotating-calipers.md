@@ -3,9 +3,6 @@ title: 旋转卡壳 (Rotating Calipers)
 description: 凸包对踵点维护、线性时间几何特性求解与拓扑证明。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import CodeCollapse from '@site/src/components/CodeCollapse';
-import { Waypoints, Zap, Activity, BookOpen, Scaling, ShieldAlert, Scale, Ruler } from 'lucide-react';
 
 # 旋转卡壳 (Rotating Calipers)
 
@@ -45,6 +42,7 @@ import { Waypoints, Zap, Activity, BookOpen, Scaling, ShieldAlert, Scale, Ruler 
 </KnowledgeCard>
 
 <CodeCollapse title="旋转卡壳求凸包直径" language="cpp">
+
 
 ```cpp
 DB getDiameter(const vector<Point>& h) {
@@ -86,6 +84,7 @@ DB getDiameter(const vector<Point>& h) {
 <summary>Check Solution</summary>
 
 <CodeCollapse title="最小面积外接矩形 (Rotating Calipers)" language="cpp">
+
 
 ```cpp
 DB minAreaRect(vector<Point>& h) {
@@ -143,6 +142,7 @@ DB minAreaRect(vector<Point>& h) {
 
 <CodeCollapse title="多边形宽度计算" language="cpp">
 
+
 ```cpp
 DB getWidth(const vector<Point>& h) {
     int n = h.size();
@@ -165,6 +165,6 @@ DB getWidth(const vector<Point>& h) {
 
 ## 🎯 模块导航
 
-- <Waypoints className="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何预处理。
-- <Scaling className="inline-block w-4 h-4 mr-1 text-emerald-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束。
-- <ShieldAlert className="inline-block w-4 h-4 mr-1 text-red-500" /> [计算几何基础](index) - 鲁棒性与精度。
+- <Waypoints class="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 几何预处理。
+- <Scaling class="inline-block w-4 h-4 mr-1 text-emerald-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束。
+- <ShieldAlert class="inline-block w-4 h-4 mr-1 text-red-500" /> [计算几何基础](index) - 鲁棒性与精度。

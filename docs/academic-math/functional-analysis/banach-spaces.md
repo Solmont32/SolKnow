@@ -3,7 +3,6 @@ title: Banach 空间：对偶与三大基本定理 (Banach Spaces)
 description: 严密推导泛函分析三大核心支柱：Hahn-Banach 定理、一致有界性原理（共鸣定理）与开映射/闭图像定理，并探讨对偶空间及其拓扑性质。
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # Banach 空间：对偶与三大基本定理
 
@@ -23,7 +22,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 $$ \|f\|_{X^\*} = \sup_{x\neq 0} \frac{|f(x)|}{\|x\|}. $$
 
 <KnowledgeCard type="success" title="对偶空间的完备性">
+
 无论 $X$ 是否完备，$X^*$ 在上述范数下始终是 Banach 空间。
+
 </KnowledgeCard>
 
 ### 3. 自反性 (Reflexivity)

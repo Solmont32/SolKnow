@@ -2,7 +2,6 @@
 title: 行列式 (Determinant)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 行列式 (Determinant)
 
@@ -26,7 +25,9 @@ $$
 - 三阶可用按行展开或 Sarrus 法（仅适用于三阶）。
 
 <KnowledgeCard type="info" title="几何意义">
+
 二维中 $|A|$ 是面积缩放倍数；三维中 $|A|$ 是体积缩放倍数。符号正负表示定向是否翻转。
+
 </KnowledgeCard>
 
 ## 2. 基本性质（教材常用）
@@ -86,7 +87,9 @@ $$
 其中 $A_i$ 把第 $i$ 列替换成常数列 $\mathbf{b}$。
 
 <KnowledgeCard type="tip" title="方法选择">
+
 克拉默法则适合理论推导与小规模手算；规模较大时优先高斯消元（复杂度更可控）。
+
 </KnowledgeCard>
 
 ## 6. 例题

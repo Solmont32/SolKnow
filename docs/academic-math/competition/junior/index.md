@@ -2,7 +2,6 @@
 title: 初中数学竞赛 (Junior High Math Competition)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 初中数学竞赛
 
@@ -37,5 +36,7 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - [竞赛组合：不变量与染色构造](./invariant-and-coloring.md)
 
 <KnowledgeCard type="info" title="学习要点">
+
 初中数竞非常强调运算准确性与证明严谨性。建议每道例题至少完成“独立重做一次 + 口述关键步骤一次”。
+
 </KnowledgeCard>

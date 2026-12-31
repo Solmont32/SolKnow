@@ -2,7 +2,6 @@
 title: 第十九章 含参量积分 (Parametric Integrals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第十九章 含参量积分
 
@@ -207,7 +206,7 @@ $\frac{\pi}{n \sin(a\pi/n)}$
 
 ## 五、 章内专题练习 (In-Chapter Exercises)
 
-:::tip 练习说明
+::: tip 练习说明
 含参量积分的关键在于积分号下求导与一致收敛性的判定。
 :::
 

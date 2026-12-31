@@ -2,8 +2,6 @@
 title: 关系型数据库理论 (Relational Database Theory)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { GitBranch, Table2, Sigma, Calculator } from 'lucide-react';
 
 # 关系型数据库理论
 

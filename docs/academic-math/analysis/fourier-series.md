@@ -2,9 +2,7 @@
 title: Fourier 级数 (Fourier Series)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-import { Code2, Infinity, Monitor, Youtube, BookOpen, PenTool, Lightbulb } from 'lucide-react';
 
 # Fourier 级数 (Fourier Series)
 
@@ -41,6 +39,7 @@ $$b_n = \frac{1}{\pi} \int_{-\pi}^\pi f(x) \sin nx \, dx, \quad n = 1, 2, \dots$
 Fourier 级数是否收敛于 $f(x)$ 是一个深刻的问题。Dirichlet 给出了最实用的判定准则。
 
 <KnowledgeCard type="warning" title="Dirichlet 收敛定理 (点收敛判定)">
+
 若 $f(x)$ 是周期为 $2\pi$ 的函数，且在一个周期内满足以下 **Dirichlet 条件**：
 1. **分段连续**：仅有有限个第一类间断点。
 2. **分段单调**：仅有有限个极值点。
@@ -104,7 +103,9 @@ $$\lim_{N \to \infty} S_N(x_{max}) = f(x_0+0) + \frac{h}{2} \left[ \frac{2}{\pi}
 - **本质分析**：Gibbs 现象揭示了用光滑正交基逼近非光滑信号时的能量分布特性。即使增加谐波项数，过冲幅度也不会消失，仅是过冲点向间断点无限靠拢。这体现了 $L^2$ 空间均方收敛并不保证点态一致收敛。
 
 <KnowledgeCard type="info" title="工程视角">
+
 在图像处理中，Gibbs 现象表现为“振铃效应”(Ringing artifacts)。在 JPEG 压缩等频域算法中，必须通过窗函数 (Windowing) 或低通滤波来抑制这种由于频谱截断引起的伪影。
+
 </KnowledgeCard>
 
 ---
@@ -212,12 +213,14 @@ $b_n = \frac{1}{\pi} \int_0^\pi \sin nx dx = \frac{1}{\pi n} (1 - \cos n\pi) = \
 5.  **挑战 (Riemann-Lebesgue)**：证明若 $f(x)$ 在 $[a, b]$ 上 Riemann 可积，则 $\lim_{n \to \infty} \int_a^b f(x) \sin nx dx = 0$。并解释该引理在 Fourier 级数系数趋于零中的作用。
 
 <KnowledgeCard type="success" title="学习总结">
+
 Fourier 级数不仅仅是一个数学公式，它代表了从**时间域**到**频率域**的视角转换。掌握它的关键在于深刻理解 Dirichlet 条件下的点收敛特性，以及 Parseval 等式所揭示的能量守恒本质。
+
 </KnowledgeCard>
 
 ---
 
-<div className="bilibili-embed-inner">
+<div class="bilibili-embed-inner">
   <iframe 
     src="//player.bilibili.com/player.html?bvid=BV18t411p734&page=1" 
     scrolling="no" 

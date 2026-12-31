@@ -1,19 +1,14 @@
 ---
 title: 贪心策略与证明 (Greedy Strategy & Proofs)
-sidebar_position: 9
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Zap, ShieldCheck, TrendingUp, GitMerge, Scale, Anchor, Layers, CheckCircle2 } from 'lucide-react';
 
 # 贪心策略与证明 (Greedy Strategy & Proofs)
 
-<KnowledgeCard 
-  title="贪心本质" 
-  icon={Zap}
-  color="#f59e0b"
->
+<KnowledgeCard title="贪心本质">
+
   贪心算法是一种在每一步选择中都采取当前状态下**局部最优**的策略，并希望通过局部最优导出**全局最优**。其核心挑战不在于代码实现，而在于**数学正确性证明**。
+
 </KnowledgeCard>
 
 ---

@@ -2,7 +2,6 @@
 title: 奥数几何：面积法与比例法
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 奥数几何：面积法与比例法
 
@@ -199,5 +198,7 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 </details>
 
 <KnowledgeCard type="tip" title="几何三步法">
+
 先画图标已知，再找“同高/同底/平行”，最后把长度比转成面积比。
+
 </KnowledgeCard>

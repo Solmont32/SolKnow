@@ -2,7 +2,6 @@
 title: 竞赛组合：计数、抽屉与构造
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 竞赛组合：计数、抽屉与构造
 
@@ -35,7 +34,9 @@ $$\binom{n+k-1}{k-1}.$$
 - 奇偶性、颜色数守恒、连通块结构常是关键不变量。
 
 <KnowledgeCard type="contest" title="实战策略">
+
 遇到组合题先写出“样本空间定义 + 分类标准”，再开始计算，可显著降低漏解和重计风险。
+
 </KnowledgeCard>
 
 ---

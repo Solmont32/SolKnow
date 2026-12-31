@@ -2,16 +2,14 @@
 title: 图的遍历与基础搜索
 ---
 
-import { Share2, Zap, Search, Waypoints, Activity, Compass } from 'lucide-react';
-import ComplexityAnalysis from '@site/src/components/ComplexityAnalysis';
 
-# <Share2 className="inline-block mr-2 mb-1 text-blue-500" /> 图的遍历 (Traversal)
+# <Share2 class="inline-block mr-2 mb-1 text-blue-500" /> 图的遍历 (Traversal)
 
 图的遍历是所有图论算法的基础。通过深度优先搜索 (DFS) 或广度优先搜索 (BFS)，我们能系统地探测图的拓扑结构，发现连通块，并寻找特定路径。
 
 ---
 
-## 一、 <Search className="inline-block mr-2 mb-1 text-blue-400" /> 深度优先搜索 (DFS)
+## 一、 <Search class="inline-block mr-2 mb-1 text-blue-400" /> 深度优先搜索 (DFS)
 
 ### 1. 原理与哲学
 
@@ -25,7 +23,7 @@ DFS 遵循“不撞南墙不回头”的贪心策略。它递归地访问每一�
 
 ---
 
-## 二、 <Waypoints className="inline-block mr-2 mb-1 text-blue-400" /> 广度优先搜索 (BFS)
+## 二、 <Waypoints class="inline-block mr-2 mb-1 text-blue-400" /> 广度优先搜索 (BFS)
 
 ### 1. 原理与扩张
 
@@ -41,7 +39,7 @@ BFS 遵循“逐层波及”的策略。从起点开始，先访问距离为 1 �
 
 ---
 
-## 三、 <Activity className="inline-block mr-2 mb-1 text-green-500" /> 工业级 C++ 实现
+## 三、 <Activity class="inline-block mr-2 mb-1 text-green-500" /> 工业级 C++ 实现
 
 ```cpp
 #include <vector>

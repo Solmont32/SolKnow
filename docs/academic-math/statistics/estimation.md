@@ -2,7 +2,6 @@
 title: 参数估计 (Estimation)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 参数估计 (Estimation)
 

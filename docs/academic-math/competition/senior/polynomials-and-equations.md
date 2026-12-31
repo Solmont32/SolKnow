@@ -2,7 +2,6 @@
 title: 竞赛代数：多项式与代数方程
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 竞赛代数：多项式与代数方程
 
@@ -53,7 +52,9 @@ $$
 - 变量替换后转化为标准函数零点问题。
 
 <KnowledgeCard type="tip" title="解题策略">
+
 先判“结构”：对称、倒数、齐次、递推；再选“工具”：Vieta、因式分解、导数单调、模运算。不要一开始就盲目展开。
+
 </KnowledgeCard>
 
 ---

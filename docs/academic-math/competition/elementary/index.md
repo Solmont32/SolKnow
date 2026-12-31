@@ -2,7 +2,6 @@
 title: 小学奥数 (Elementary Math Olympiad)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 小学奥数 (Elementary Math Olympiad)
 
@@ -34,5 +33,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - [`数阵与最值专题`](/docs/academic-math/competition/elementary/number-arrangement-and-extremes)
 
 <KnowledgeCard type="info" title="学习建议">
+
 每道题都要写出“模型识别 -> 列式理由 -> 验算结论”三步，而不是只给最终答案。
+
 </KnowledgeCard>

@@ -2,8 +2,6 @@
 title: DP 优化技术
 ---
 
-import { Microscope, Layers, Activity, ShieldCheck, Zap, TrendingUp, Maximize, LineChart, Binary, GitMerge, BookOpen, Code2 } from 'lucide-react';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 动态规划优化技术 (Dynamic Programming Optimization)
 
@@ -12,14 +10,16 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 ---
 
 <KnowledgeCard type="info" title="决策单调性的数学定义">
+
     设 $f[i]$ 的最优决策点为 $p_i = \text{argmin}_{j < i} \{ f[j] + w(j, i) \}$。
     <br/>
     若满足 $i_1 < i_2 \implies p_{i_1} \le p_{i_2}$，则称该 DP 具有**决策单调性**。这是斜率优化与四边形不等式优化的理论基石。
+
 </KnowledgeCard>
 
 ---
 
-## <Microscope className="inline-block mr-2" /> 1. 四边形不等式与决策单调性证明
+## <Microscope class="inline-block mr-2" /> 1. 四边形不等式与决策单调性证明
 
 决策单调性的优越性源于代价函数 $w(i, j)$ 的特殊代数性质。
 
@@ -47,7 +47,7 @@ $$f[k] + w(k, i') \le f[j] + w(j, i')$$
 
 ---
 
-## <LineChart className="inline-block mr-2" /> 2. 斜率优化 (Convex Hull Trick)
+## <LineChart class="inline-block mr-2" /> 2. 斜率优化 (Convex Hull Trick)
 
 斜率优化本质上是将 DP 转移方程转化为平面几何中的**直线截距极值问题**。
 
@@ -65,7 +65,7 @@ $$f[j] + d_j = (-a_i) \cdot b_j + (f[i] - c_i)$$
 
 ---
 
-## <GitMerge className="inline-block mr-2" /> 3. 分治优化 (Divide and Conquer Optimization)
+## <GitMerge class="inline-block mr-2" /> 3. 分治优化 (Divide and Conquer Optimization)
 
 **适用场景**：$f[i][j] = \min_{k < j} \{ f[i-1][k] + w(k, j) \}$，且 $w$ 满足决策单调性。
 
@@ -79,7 +79,7 @@ $$f[j] + d_j = (-a_i) \cdot b_j + (f[i] - c_i)$$
 
 ---
 
-## <ShieldCheck className="inline-block mr-2" /> 4. 教材化典型例题
+## <ShieldCheck class="inline-block mr-2" /> 4. 教材化典型例题
 
 ### 例题 1：[HNOI2008] 玩具装箱 (斜率优化入门)
 
@@ -137,7 +137,7 @@ int main() {
 
 ---
 
-## <Code2 className="inline-block mr-2" /> 5. 课后强化练习
+## <Code2 class="inline-block mr-2" /> 5. 课后强化练习
 
 ### 练习 1：再探邮局 (分治优化)
 使用分治优化将邮局问题的时间复杂度从 $O(N^2)$ 优化到 $O(K N \log N)$（当 $K$ 较小时更优）。

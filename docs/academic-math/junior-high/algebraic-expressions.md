@@ -2,7 +2,6 @@
 title: 整式与因式分解 (Algebraic Expressions & Factorization)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 整式与因式分解 (Algebraic Expressions & Factorization)
 
@@ -25,7 +24,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - **次数**：多项式中次数最高的项的次数。
 
 <KnowledgeCard type="info" title="整式定义">
+
 单项式与多项式统称为 **整式**。特别注意，分母中含有字母的式子（如 $\frac{1}{x}$）不是整式。
+
 </KnowledgeCard>
 
 ## 2. 整式的乘法与恒等式
@@ -57,7 +58,9 @@ $$ (a \pm b)^2 = a^2 \pm 2ab + b^2 $$
 4.  **分组分解法**：通过适当分组，使每组都能提取公因式或利用公式。
 
 <KnowledgeCard type="tip" title="分解原则">
+
 因式分解必须进行到 **每一个多项式因式都不能再分解为止**。
+
 </KnowledgeCard>
 
 ## 4. 启发式练习

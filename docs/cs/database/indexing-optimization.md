@@ -2,8 +2,6 @@
 title: 索引与查询优化 (Indexing & Query Optimization)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Search, Zap, GitBranch, BarChart3, Filter } from 'lucide-react';
 
 # 索引与查询优化
 

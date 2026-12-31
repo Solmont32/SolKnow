@@ -3,8 +3,6 @@ title: 抽象代数 (Abstract Algebra)
 description: 群、环、域与模的现代代数结构理论
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { Group, Circle, Square, Box, Layers } from 'lucide-react';
 
 # 抽象代数 (Abstract Algebra)
 
@@ -16,46 +14,56 @@ import { Group, Circle, Square, Box, Layers } from 'lucide-react';
 
 ## 核心代数结构
 
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-<KnowledgeCard type="info" title={<><Group className="inline-block mr-2" /> 群 (Group)</>}>
+<KnowledgeCard type="info" title="群 (Group)">
+
 具有一个二元运算的代数结构，满足结合律、单位元和逆元。群论是描述**对称性**的数学语言。
 
 **关键概念**：子群、陪集、正规子群、商群、同态、同构定理
 
 [进入群论 →](groups)
+
 </KnowledgeCard>
 
-<KnowledgeCard type="success" title={<><Circle className="inline-block mr-2" /> 环 (Ring)</>}>
+<KnowledgeCard type="success" title="环 (Ring)">
+
 具有加法和乘法两种运算的结构，是整数和多项式的抽象。理想理论是环论的核心。
 
 **关键概念**：理想、商环、素理想、极大理想、唯一分解整环
 
 [进入环论 →](rings)
+
 </KnowledgeCard>
 
-<KnowledgeCard type="warning" title={<><Square className="inline-block mr-2" /> 域 (Field)</>}>
+<KnowledgeCard type="warning" title="域 (Field)">
+
 乘法可交换且非零元可逆的环。域论研究方程的可解性和扩域结构。
 
 **关键概念**：域扩张、代数元、分裂域、Galois 理论
 
 [进入域扩张 →](modules-and-field-extensions)
+
 </KnowledgeCard>
 
-<KnowledgeCard type="tip" title={<><Box className="inline-block mr-2" /> 模 (Module)</>}>
+<KnowledgeCard type="tip" title="模 (Module)">
+
 环上的"向量空间"。将线性代数的方法推广到更一般的代数结构。
 
 **关键概念**：自由模、投射模、正合序列、张量积
 
 [进入模论 →](modules-and-field-extensions)
+
 </KnowledgeCard>
 
-<KnowledgeCard type="error" title={<><Layers className="inline-block mr-2" /> 格与布尔代数</>}>
+<KnowledgeCard type="error" title="格与布尔代数">
+
 偏序集与代数结构的结合，在逻辑学和计算机科学中有重要应用。
 
 **关键概念**：偏序、上确界/下确界、分配格、布尔代数
 
 [进入格论 →](lattices)
+
 </KnowledgeCard>
 
 </div>

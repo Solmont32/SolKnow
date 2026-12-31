@@ -1,5 +1,4 @@
 ---
-slug: 2026-03-07-major-upgrade
 title: SolKnow 审美与工程化重塑：全站 V2 升级总结
 authors: [solmont32]
 tags: [upgrade, aesthetics, engineering]
@@ -7,7 +6,7 @@ tags: [upgrade, aesthetics, engineering]
 
 今天，**SolKnow（知岛）** 迎来了一场从内到外的“换血式”升级。我们不仅确立了严谨的工业级开发标准，还在视觉体验上实现了向现代科技感的跨越。
 
-{/* truncate */}
+<!-- truncate -->
 
 ### 核心成就：审美与交互革命
 

@@ -2,7 +2,6 @@
 title: 非线性方程数值解：迭代与收敛
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 非线性方程数值解：迭代与收敛
 
@@ -52,9 +51,11 @@ $x_{k+1}$ 是曲线 $y = f(x)$ 在点 $(x_k, f(x_k))$ 处切线与 $x$ 轴交点
 **定理**：若 $x^*$ 是 $f(x)=0$ 的**单根**（即 $f'(x^*) \neq 0$），且 $f''(x)$ 连续，则 Newton 法在 $x^*$ 附近是**平方收敛**的（$p=2$）。
 
 <KnowledgeCard type="warning" title="重根陷阱">
+
 若 $x^*$ 是 $m$ 重根（$m > 1$），Newton 法将退化为线性收敛。此时可采用改进格式：
 $$x_{k+1} = x_k - m \frac{f(x_k)}{f'(x_k)}$$
 以恢复平方收敛。
+
 </KnowledgeCard>
 
 ---

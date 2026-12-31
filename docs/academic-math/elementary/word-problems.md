@@ -2,7 +2,6 @@
 title: 应用题 (Word Problems)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 应用题 (Word Problems)
 
@@ -17,8 +16,10 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 3.  **利润问题**：利润 = 售价 - 成本。
 
 <KnowledgeCard type="tip" title="建模思路">
+
 1. **审题**：理清已知量与未知量。
 2. **设元**：灵活设置未知数。
 3. **列式**：寻找等量关系。
 4. **求解并检验**。
+
 </KnowledgeCard>

@@ -2,20 +2,13 @@
 title: 矩阵加速：从线性递推到图论优化
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { motion } from 'framer-motion';
-import { Sigma, FunctionSquare, Zap, Cpu, Layers, Binary, Infinity, Code2, Hash, MoveRight } from 'lucide-react';
 
 # 矩阵加速 (Matrix Acceleration)
 
-<motion.div
-initial={{ opacity: 0, y: 20 }}
-animate={{ opacity: 1, y: 0 }}
-transition={{ duration: 0.5 }}
-className="text-gray-600 dark:text-gray-400 mb-8">
+
 
 本篇文档深入探讨矩阵快速幂在加速线性递推、处理非齐次关系以及图论最短路中的核心应用。矩阵不仅是数据的容器，更是线性空间的算子变换。
-</motion.div>
+
 
 ---
 
@@ -130,12 +123,7 @@ $$ \begin{bmatrix} f*{u,0} \\ f*{u,1} \end{bmatrix} = \begin{bmatrix} g*{u,0} & 
 
 </details>
 
-<motion.div
-initial={{ opacity: 0 }}
-whileInView={{ opacity: 1 }}
-className="mt-12 p-6 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-100 dark:border-amber-800"
-
-> <Zap className="text-amber-500 mb-2" />
+ <Zap class="text-amber-500 mb-2" />
 > **大师寄语**：矩阵是高维空间的华尔兹。当你把递推式写成矩阵的那一刻，时间复杂度已经完成了从线性到对数的跨越。
 
-</motion.div>
+

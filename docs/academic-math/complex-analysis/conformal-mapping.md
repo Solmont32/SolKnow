@@ -3,9 +3,6 @@ title: 共形映射及其应用 (Conformal Mapping)
 description: 探索复变函数的几何意义：保持角度不变的变换及其在物理中的应用
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { motion } from "framer-motion";
-import { Compass, Maximize, Move } from "lucide-react";
 
 # 共形映射及其应用
 
@@ -23,7 +20,9 @@ import { Compass, Maximize, Move } from "lucide-react";
 - **伸缩率不变性**：在 $z_0$ 的微小邻域内，所有方向的伸缩比例均为 $|f'(z_0)|$。
 
 <KnowledgeCard type="info" title="共形 (Conformal) 的充要条件">
+
 若 $f(z)$ 在区域 $D$ 内单叶（一一对应）且解析，则 $f(z)$ 是 $D$ 上的共形映射。
+
 </KnowledgeCard>
 
 ---

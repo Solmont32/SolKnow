@@ -2,7 +2,6 @@
 title: 多项式插值：Lagrange 与 Newton 公式
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 
 # 多项式插值：Lagrange 与 Newton 公式
@@ -50,8 +49,10 @@ Lagrange 插值的缺点在于：增加新节点时，所有基函数均需重�
 $$N_n(x) = f[x_0] + f[x_0, x_1](x - x_0) + \dots + f[x_0, \dots, x_n] \prod_{i=0}^{n-1} (x - x_i)$$
 
 <KnowledgeCard type="info" title="承袭性">
+
 Newton 插值具有很好的**承袭性**。若增加一个节点 $x_{n+1}$，只需在原有的 $N_n(x)$ 基础上增加一项即可：
 $$N_{n+1}(x) = N_n(x) + f[x_0, \dots, x_{n+1}] \omega_{n+1}(x)$$
+
 </KnowledgeCard>
 
 ---
@@ -61,7 +62,9 @@ $$N_{n+1}(x) = N_n(x) + f[x_0, \dots, x_{n+1}] \omega_{n+1}(x)$$
 在等距节点下增加插值阶数，并不一定能提高逼近精度。
 
 <KnowledgeCard type="warning" title="Runge 现象">
+
 对于函数 $f(x) = \frac{1}{1 + 25x^2}$ 在 $[-1, 1]$ 上进行等距插值，当 $n \to \infty$ 时，在区间边缘处插值多项式会出现剧烈的震荡。这启示我们：**高次多项式插值并不总是可靠的**，实际应用中常采用分段低次插值（如三次样条插值）。
+
 </KnowledgeCard>
 
 ---

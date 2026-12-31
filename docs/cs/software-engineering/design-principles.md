@@ -2,8 +2,6 @@
 title: 设计原则与SOLID (Design Principles)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Layers, Box, GitBranch, Shield, Zap, Puzzle } from 'lucide-react';
 
 # 设计原则与SOLID
 

@@ -2,7 +2,6 @@
 title: 第二十二章 曲面积分 (Surface Integrals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第二十二章 曲面积分
 
@@ -186,7 +185,7 @@ $$\int_\Omega d\omega = \int_{\partial \Omega} \omega$$
 
 ## 七、 章内专题练习 (In-Chapter Exercises)
 
-:::tip 练习说明
+::: tip 练习说明
 曲面积分的关键在于选择合适的公式（高斯/斯托克斯）以及正确判断法向量的方向。
 :::
 

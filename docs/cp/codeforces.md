@@ -2,8 +2,6 @@
 title: Codeforces 竞技指南：实战建模与思维 Trick
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Trophy, Lightbulb, Code2, Layout, Library, Target, Zap, ShieldAlert, Cpu, Repeat, Boxes } from 'lucide-react';
 
 # Codeforces 竞技指南：实战建模与思维 Trick
 
@@ -132,8 +130,8 @@ struct Matrix {
 2.  **补题 (Upsolving)**：每场比赛后至少补 2 道自己没做出来的题，哪怕看题解。
 3.  **阅读代码**：关注顶级选手（如 Tourist, Benq）对复杂模拟题的处理方式。
 
-<div style={{ textAlign: 'center', marginTop: '2rem' }}>
-  <a className="button button--primary button--lg" href="https://codeforces.com" target="_blank">
-    前往 Codeforces 战场 <Trophy size={20} style={{ marginLeft: '8px' }} />
+<div style="text-align: center; margin-top: 2rem">
+  <a class="button button--primary button--lg" href="https://codeforces.com" target="_blank">
+    前往 Codeforces 战场 <Trophy size="20" style="margin-left: 8px" />
   </a>
 </div>

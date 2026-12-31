@@ -1,10 +1,7 @@
 ---
 title: C++ 高速 I/O 技巧 (Fast I/O)
-sidebar_position: 1.5
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Zap, Terminal, AlertTriangle } from 'lucide-react';
 
 # C++ 高速 I/O 技巧 (Fast I/O)
 

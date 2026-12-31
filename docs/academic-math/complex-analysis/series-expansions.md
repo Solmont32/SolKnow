@@ -3,9 +3,6 @@ title: 级数展开与孤立奇点 (Series & Singularities)
 description: 从 Taylor 展开到 Laurent 展开，对解析函数在奇点附近的性状进行分类
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { motion } from "framer-motion";
-import { Layers, ScanFace, Zap } from "lucide-react";
 
 # 级数展开与孤立奇点
 
@@ -46,7 +43,9 @@ $$ c_n = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \, dz $$
 | **本性奇点** (Essential) | 无限多项不为 0 | 极限不存在且无意义 | $e^{1/z}$ at $z=0$          |
 
 <KnowledgeCard type="warning" title="Picard 大定理">
+
 在本性奇点 $z_0$ 的任意小邻域内，$f(z)$ 能够无限次地取到除一个值外的所有复数值。
+
 </KnowledgeCard>
 
 ---

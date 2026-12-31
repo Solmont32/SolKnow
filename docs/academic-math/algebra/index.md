@@ -3,8 +3,6 @@ title: 高等代数 (Higher Algebra)
 description: 线性代数与多项式理论的系统性学习路径
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { Grid, Box, Layers, GitCommit, Maximize, Activity } from 'lucide-react';
 
 # 高等代数 (Higher Algebra)
 
@@ -16,30 +14,42 @@ import { Grid, Box, Layers, GitCommit, Maximize, Activity } from 'lucide-react';
 
 ## 知识模块
 
-<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-<KnowledgeCard type="info" title={<><Grid className="inline-block mr-2" /> 矩阵与行列式</>}>
+<KnowledgeCard type="info" title="矩阵与行列式">
+
 矩阵运算、行列式计算、逆矩阵、矩阵的秩。线性方程组的矩阵表示与求解。
+
 </KnowledgeCard>
 
-<KnowledgeCard type="success" title={<><Box className="inline-block mr-2" /> 向量空间</>}>
+<KnowledgeCard type="success" title="向量空间">
+
 线性空间、基与维数、子空间、直和分解。线性映射与同构。
+
 </KnowledgeCard>
 
-<KnowledgeCard type="warning" title={<><Layers className="inline-block mr-2" /> 标准形理论</>}>
+<KnowledgeCard type="warning" title="标准形理论">
+
 特征值与特征向量、相似对角化、Jordan 标准形、有理标准形。
+
 </KnowledgeCard>
 
-<KnowledgeCard type="tip" title={<><GitCommit className="inline-block mr-2" /> 内积空间</>}>
+<KnowledgeCard type="tip" title="内积空间">
+
 欧氏空间、正交性、正交变换、对称变换。Gram-Schmidt 正交化。
+
 </KnowledgeCard>
 
-<KnowledgeCard type="error" title={<><Maximize className="inline-block mr-2" /> 二次型</>}>
+<KnowledgeCard type="error" title="二次型">
+
 二次型的矩阵表示、标准形、惯性定理、正定二次型。
+
 </KnowledgeCard>
 
-<KnowledgeCard type="contest" title={<><Activity className="inline-block mr-2" /> 多项式</>}>
+<KnowledgeCard type="contest" title="多项式">
+
 多项式环、因式分解、最大公因式、不可约多项式。
+
 </KnowledgeCard>
 
 </div>

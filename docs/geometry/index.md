@@ -3,9 +3,6 @@ title: 计算几何基础 (Geometry Basics)
 description: 系统化精度控制模型、代数一致性验证与几何鲁棒性分析。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import CodeCollapse from '@site/src/components/CodeCollapse';
-import { Trophy, Waypoints, Compass, Target, Circle, MoveRight, Sigma, Activity, ShieldAlert, Cpu, Scale, Ruler } from 'lucide-react';
 
 # 计算几何基础 (Geometry Basics)
 
@@ -22,6 +19,7 @@ import { Trophy, Waypoints, Compass, Target, Circle, MoveRight, Sigma, Activity,
 通过引入一个小量 $\epsilon$ ($10^{-9} \sim 10^{-11}$ )，我们将连续判定转化为区间判定。
 
 <CodeCollapse title="基础精度算子实现" language="cpp">
+
 
 ```cpp
 typedef double DB;
@@ -64,6 +62,7 @@ $$fl(x \circ y) = (x \circ y)(1 + \epsilon_{\circ})$$
 ### 2.1 全序关系保护 (Strict Weak Ordering)
 
 <KnowledgeCard type="warning" title="精度陷阱：传递性失效证明">
+
 **命题**：在浮点运算中，$(a = b) \land (b = c) \centernot\implies (a = c)$。
 **证明**：
 设 $a-b = 0.6\epsilon$ 且 $b-c = 0.6\epsilon$。
@@ -73,6 +72,7 @@ $$fl(x \circ y) = (x \circ y)(1 + \epsilon_{\circ})$$
 然而 $a-c = (a-b) + (b-c) = 1.2\epsilon > \epsilon$，故 $a \neq c$。
 **后果**：会导致 `std::sort` 崩溃（Segment Fault）或产生逻辑环。
 **准则**：在排序算子中，必须强制使用 `dcmp(a, b) < 0` 而非 `a <= b` 以满足严格弱序。
+
 </KnowledgeCard>
 
 ### 2.2 几何原语判定 (Geometric Predicates)
@@ -103,6 +103,7 @@ $\vec{a} \times \vec{b} = r_a r_b (\cos\alpha\sin\beta - \sin\alpha\cos\beta) = 
 
 <CodeCollapse title="向量类与核心算子封装" language="cpp">
 
+
 ```cpp
 struct Point {
     DB x, y;
@@ -130,10 +131,12 @@ DB cross(Vector A, Vector B) { return A.x * B.y - A.y * B.x; }
 在计算直线交点时，必须处理**近乎平行**的情况。
 
 <KnowledgeCard type="formula" title="直线交点通用公式">
+
 设直线 $L_1: P_1 + t\vec{v_1}$，$L_2: P_2 + u\vec{v_2}$。
 交点存在当且仅当 $\vec{v_1} \times \vec{v_2} \neq 0$。
 $$t = \frac{(P_2 - P_1) \times \vec{v_2}}{\vec{v_1} \times \vec{v_2}}$$
 **稳定性校验**：若 $|\vec{v_1} \times \vec{v_2}| < \epsilon \cdot |\vec{v_1}||\vec{v_2}|$，应判定为平行，避免除以极小值导致的结果溢出。
+
 </KnowledgeCard>
 
 ---
@@ -151,6 +154,7 @@ $$t = \frac{(P_2 - P_1) \times \vec{v_2}}{\vec{v_1} \times \vec{v_2}}$$
    故 $P$ 在线段 $AB$ 上。
 
 <CodeCollapse title="点在线段上判定实现" language="cpp">
+
 
 ```cpp
 bool onSegment(Point p, Point a, Point b) {
@@ -172,6 +176,7 @@ bool onSegment(Point p, Point a, Point b) {
 <summary>Check Solution</summary>
 
 <CodeCollapse title="多边形面积计算" language="cpp">
+
 
 ```cpp
 DB getArea(const vector<Point>& p) {
@@ -197,6 +202,7 @@ DB getArea(const vector<Point>& p) {
 <summary>Check Solution</summary>
 
 <CodeCollapse title="随机增量法实现" language="cpp">
+
 
 ```cpp
 Circle getSmallestCircle(vector<Point> p) {
@@ -232,7 +238,7 @@ Circle getSmallestCircle(vector<Point> p) {
 
 ## 🎯 模块导航
 
-- <Waypoints className="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 构建最小凸闭包与拓扑证明。
-- <Target className="inline-block w-4 h-4 mr-1 text-amber-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束与鲁棒性优化。
-- <MoveRight className="inline-block w-4 h-4 mr-1 text-emerald-500" /> [扫描线技巧 (Scanning Line)](scanning-line) - 降维打击与复杂度边界。
-- <Ruler className="inline-block w-4 h-4 mr-1 text-purple-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 极值问题与对踵点维护。
+- <Waypoints class="inline-block w-4 h-4 mr-1 text-blue-500" /> [凸包算法 (Convex Hull)](convex-hull) - 构建最小凸闭包与拓扑证明。
+- <Target class="inline-block w-4 h-4 mr-1 text-amber-500" /> [半平面交 (Half-plane Intersection)](half-plane-intersection) - 线性约束与鲁棒性优化。
+- <MoveRight class="inline-block w-4 h-4 mr-1 text-emerald-500" /> [扫描线技巧 (Scanning Line)](scanning-line) - 降维打击与复杂度边界。
+- <Ruler class="inline-block w-4 h-4 mr-1 text-purple-500" /> [旋转卡壳 (Rotating Calipers)](rotating-calipers) - 极值问题与对踵点维护。

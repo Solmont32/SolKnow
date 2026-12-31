@@ -2,7 +2,6 @@
 title: 机器学习 (Machine Learning)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 机器学习 (ML)
 
@@ -16,6 +15,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - **支持向量机 (SVM)**
 
 <KnowledgeCard type="tip" title="核心公式">
+
 最小二乘法损失函数：
 
 $$J(\theta) = \frac{1}{2m} \sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)})^2$$

@@ -2,9 +2,6 @@
 title: '第二章：数列极限 (Limits of Sequences)'
 ---
 
-import Details from '@theme/Details';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Code2, Layers } from 'lucide-react';
 
 # 第二章：数列极限
 
@@ -21,7 +18,9 @@ $$|a_n-A|<\epsilon,$$
 则称 $\lim_{n\to\infty}a_n=A$。
 
 <KnowledgeCard type="info" title="学习要点">
+
 定义中的量词顺序必须严格：先“任意 $\epsilon$”，再“存在 $N$”。证明题中交换顺序通常会导致错误结论。
+
 </KnowledgeCard>
 
 ### 2. 基本定理
@@ -45,7 +44,7 @@ $$|a_n-A|<\epsilon,$$
 
 证明 $\lim_{n\to\infty}\frac{3n-1}{2n+5}=\frac32$。
 
-:::note[点击查看解析与答案]
+::: info 点击查看解析与答案
 
 有
 
@@ -65,7 +64,7 @@ $$N>\frac{17}{4\epsilon},$$
 
 设 $x_1=1,\ x_{n+1}=\frac12\left(x_n+\frac{2}{x_n}\right)$，求极限。
 
-:::note[点击查看解析与答案]
+::: info 点击查看解析与答案
 
 先证下界：由 AM-GM，
 
@@ -89,7 +88,7 @@ $$L=\frac12\left(L+\frac2L\right)\Rightarrow L^2=2\Rightarrow L=\sqrt2.$$
 
 $$\lim_{n\to\infty}\frac{1^2+2^2+\cdots+n^2}{n^3}.$$
 
-:::note[点击查看解析与答案]
+::: info 点击查看解析与答案
 
 令
 
@@ -108,7 +107,7 @@ $$
 
 证明调和级数部分和 $H_n=\sum_{k=1}^n\frac1k$ 不收敛。
 
-:::note[点击查看解析与答案]
+::: info 点击查看解析与答案
 
 取 $m=2n$，则
 
@@ -146,7 +145,7 @@ $$H_{2n}-H_n=\frac1{n+1}+\cdots+\frac1{2n}>n\cdot\frac1{2n}=\frac12.$$
 **例题 5：证明乘积极限的严密性**  
 已知 $\lim a_n = A, \lim b_n = B$，证明 $\lim (a_n b_n) = AB$。
 
-:::note[点击查看严密证明过程]
+::: info 点击查看严密证明过程
 
 **分析**：我们需要控制 $|a_n b_n - AB| = |a_n b_n - A b_n + A b_n - AB| \le |b_n||a_n - A| + |A||b_n - B|$。
 
@@ -163,7 +162,7 @@ $$H_{2n}-H_n=\frac1{n+1}+\cdots+\frac1{2n}>n\cdot\frac1{2n}=\frac12.$$
 
 ---
 
-## 四、 计算验证：C++ 数值观测 <Code2 className="inline-block ml-1" />
+## 四、 计算验证：C++ 数值观测 <Code2 class="inline-block ml-1" />
 
 
 在分析学中，数值模拟能帮助我们直观感受收敛的速度。
@@ -205,7 +204,7 @@ int main() {
 
 ---
 
-## 五、 跨领域映射 <Layers className="inline-block ml-1" />
+## 五、 跨领域映射 <Layers class="inline-block ml-1" />
 
 | 领域 | 对应概念 | 说明 |
 | :--- | :--- | :--- |
@@ -222,7 +221,7 @@ int main() {
 
 用 $\epsilon$-$N$ 定义证明 $\lim\limits_{n\to\infty}\frac{n+1}{n}=1$。
 
-:::note[点击查看过程与答案]
+::: info 点击查看过程与答案
 
 $$\left|\frac{n+1}{n}-1\right|=\frac1n.$$
 
@@ -236,7 +235,7 @@ $$\left|\frac{n+1}{n}-1\right|=\frac1n.$$
 
 $$\lim_{n\to\infty}\frac{\sin n}{n}.$$
 
-:::note[点击查看过程与答案]
+::: info 点击查看过程与答案
 
 由 $-1\le\sin n\le1$，得
 
@@ -252,7 +251,7 @@ $$-\frac1n\le\frac{\sin n}{n}\le\frac1n.$$
 
 $$\frac{a_1+\cdots+a_n}{n}\to a.$$
 
-:::note[点击查看过程与答案]
+::: info 点击查看过程与答案
 
 设 $X_n=\sum_{k=1}^n a_k,\ Y_n=n$，用 Stolz：
 
@@ -264,7 +263,7 @@ $$\lim\frac{X_n}{Y_n}=\lim\frac{X_n-X_{n-1}}{Y_n-Y_{n-1}}=\lim a_n=a.$$
 
 设 $u_1>0$，$u_{n+1}=\frac{u_n+3}{u_n+1}$。证明其收敛并求极限。
 
-:::note[点击查看过程与答案]
+::: info 点击查看过程与答案
 
 极限候选由不动点方程
 

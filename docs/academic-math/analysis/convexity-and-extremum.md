@@ -2,7 +2,6 @@
 title: 凸函数、不等式与极值应用：分析学的几何灵魂 (Convexity and Extremum)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 凸函数、不等式与极值应用：分析学的几何灵魂
 

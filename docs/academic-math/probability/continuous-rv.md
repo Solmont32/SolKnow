@@ -2,7 +2,6 @@
 title: 连续型随机变量 (Continuous Random Variables)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 连续型随机变量 (Continuous Random Variables)
 
@@ -36,7 +35,7 @@ $$Var(X) = \int_{-\infty}^\infty (x - E(X))^2 f(x) \, dx = E(X^2) - [E(X)]^2$$
 
 ## 4. 经典例题
 
-:::info 例题 1
+::: info 例题 1
 设随机变量 $X \sim N(\mu, \sigma^2)$，证明 $E(X) = \mu$。
 :::
 
@@ -52,7 +51,7 @@ $$E(X) = 0 + \frac{\mu}{\sqrt{2\pi}} \cdot \sqrt{2\pi} = \mu$$
 
 </details>
 
-:::info 例题 2
+::: info 例题 2
 若 $X \sim Exp(\lambda)$，求其中位数。
 :::
 
@@ -69,10 +68,12 @@ $$m = \frac{\ln 2}{\lambda}$$
 ## 5. 正态分布的重要性质
 
 <KnowledgeCard type="info" title="68-95-99.7 法则">
+
 对于标准正态分布 $Z \sim N(0, 1)$：
 - $P(|Z| \leq 1) \approx 68.27\%$
 - $P(|Z| \leq 2) \approx 95.45\%$
 - $P(|Z| \leq 3) \approx 99.73\%$
+
 </KnowledgeCard>
 
 **中心极限定理的预兆**：独立随机变量之和的分布在一定条件下收敛于正态分布，这解释了正态分布在自然界中的普遍性。

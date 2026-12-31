@@ -2,15 +2,13 @@
 title: KMP 算法与周期理论
 ---
 
-import { Zap, ShieldCheck, Code2, Target, Cpu, Info, Layers, Workflow, Binary, Activity } from 'lucide-react';
-import CodeCollapse from '@site/src/components/CodeCollapse';
 
 # KMP 算法：前缀函数与周期性边界分析
 
-<div className="flex gap-2 mb-6">
-  <span className="badge badge--primary"><Zap size={14} className="mr-1" /> 线性匹配</span>
-  <span className="badge badge--success"><ShieldCheck size={14} className="mr-1" /> 势能分析证明</span>
-  <span className="badge badge--info"><Activity size={14} className="mr-1" /> 周期理论</span>
+<div class="flex gap-2 mb-6">
+  <span class="badge badge--primary"><Zap size="14" class="mr-1" /> 线性匹配</span>
+  <span class="badge badge--success"><ShieldCheck size="14" class="mr-1" /> 势能分析证明</span>
+  <span class="badge badge--info"><Activity size="14" class="mr-1" /> 周期理论</span>
 </div>
 
 KMP (Knuth-Morris-Pratt) 算法是字符串处理的基石，它通过挖掘模式串内部的**自我覆盖性质**，实现了在线性的时间内完成单模式匹配。本章将从形式化定义出发，探讨前缀函数、势能分析以及周期性引理。
@@ -78,6 +76,7 @@ $$
 ## 4. 算法实现与例题
 
 <CodeCollapse title="前缀函数与 KMP 自动机 (C++)" language="cpp">
+
 
 ```cpp
 // 前缀函数 (Next 数组)

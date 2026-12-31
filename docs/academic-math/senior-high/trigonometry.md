@@ -2,7 +2,6 @@
 title: 三角函数 (Trigonometry)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 三角函数 (Trigonometry)
 
@@ -28,7 +27,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
     - $\cos 2\alpha = \cos^2\alpha - \sin^2\alpha = 2\cos^2\alpha - 1 = 1 - 2\sin^2\alpha$
 
 <KnowledgeCard type="tip" title="解题秘籍">
+
 看到 $1 \pm \cos \alpha$，优先考虑使用二倍角公式进行 **降幂** 或 **升幂** 变换。
+
 </KnowledgeCard>
 
 ## 正弦定理与余弦定理

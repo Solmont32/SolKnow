@@ -3,7 +3,6 @@ title: 数学分析 (Mathematical Analysis) - 华东师大第五版同步体系
 description: 致力于打造计算机与数学交叉领域的集成式零基础学习系统，本章节对标华东师范大学数学科学学院编《数学分析》第五版。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 数学分析 (Mathematical Analysis)
 
@@ -15,7 +14,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ## 📘 上册：一元微积分与实数理论 (Volume 1)
 
-<div className="analysis-toc-grid">
+<div class="analysis-toc-grid">
 
 ### 第一部分：极限与连续 (Chapters 1-4)
 
@@ -44,7 +43,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 ## 📙 下册：级数与多元微积分 (Volume 2)
 
-<div className="analysis-toc-grid">
+<div class="analysis-toc-grid">
 
 ### 第四部分：级数理论 (Chapters 12-15)
 

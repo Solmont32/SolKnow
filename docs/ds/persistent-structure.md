@@ -2,16 +2,16 @@
 title: 可持久化数据结构 (Persistent Structures)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { History, Save, Layers, Share2, GitBranch, Clock, Database, Milestone, ShieldCheck } from 'lucide-react';
 
 # 可持久化数据结构: 时间与空间的博弈
 
 <KnowledgeCard type="info" title="核心逻辑：函数式更新与路径复制">
+
 可持久化数据结构（Persistent Data Structures）允许访问历史版本并支持分支化修改。
 - **Partial Persistence**: 允许查询历史，仅允许修改最新版本。
 - **Full Persistence**: 允许在任何版本上进行修改。
 - **核心机制**: **写时复制 (Copy-on-Write)** 与 **结构共享 (Structural Sharing)**。
+
 </KnowledgeCard>
 
 ---

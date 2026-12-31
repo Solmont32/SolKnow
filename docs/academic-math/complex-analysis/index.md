@@ -3,23 +3,15 @@ title: 复变函数：解析函数与留数理论 (Complex Analysis)
 description: 系统梳理复分析核心理论，从 Cauchy-Riemann 方程到留数定理的工业级导引
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { motion } from "framer-motion";
-import { Box, Code2, Infinity, Target, Zap, Layers } from "lucide-react";
 
 # 复变函数：解析函数与留数理论
 
-<motion.div
-initial={{ opacity: 0, y: 20 }}
-animate={{ opacity: 1, y: 0 }}
-transition={{ duration: 0.5 }}
 
->
 
   <blockquote>
     复变函数论不仅是数学分析在复数域的自然延伸，更展现了实分析中不具备的“刚性”与对称美。它是现代物理、信号处理与控制理论的数学基石。
   </blockquote>
-</motion.div>
+
 
 ---
 
@@ -27,17 +19,21 @@ transition={{ duration: 0.5 }}
 
 本模块系统地介绍了复分析的核心架构，建议按以下路径学习：
 
-<div className="card-container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '2rem' }}>
+<div class="card-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem">
   <KnowledgeCard type="info" title="1. 基础与导数">
+
     掌握复数域的拓扑性质与 <b>Cauchy-Riemann 方程</b>，理解解析性的本质。
   </KnowledgeCard>
   <KnowledgeCard type="success" title="2. 积分理论">
+
     深入 <b>Cauchy 积分公式</b>，领略解析函数在区域内的“全局决定性”。
   </KnowledgeCard>
   <KnowledgeCard type="warning" title="3. 级数与奇点">
+
     通过 <b>Laurent 展开</b> 分类孤立奇点，揭示函数在奇点附近的性状。
   </KnowledgeCard>
   <KnowledgeCard type="error" title="4. 留数与映射">
+
     利用 <b>留数定理</b> 解决实积分，并探索 <b>共形映射</b> 的几何变换之美。
   </KnowledgeCard>
 </div>
@@ -65,7 +61,9 @@ $$ f'(z*0) = \lim*{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} $
 存在且唯一，则称 $f(z)$ 在 $z_0$ 点**可导**。
 
 <KnowledgeCard type="info" title="解析 (Holomorphic) 的定义">
+
 若 $f(z)$ 在 $z_0$ 及其某个邻域内处处可导，则称 $f(z)$ 在 $z_0$ **解析**。
+
 </KnowledgeCard>
 
 ### 1. Cauchy-Riemann (C-R) 方程
@@ -95,7 +93,7 @@ $$
 
 ---
 
-## 四、计算验证：C++ 数值验证 C-R 方程 <Code2 className="inline-block ml-1" />
+## 四、计算验证：C++ 数值验证 C-R 方程 <Code2 class="inline-block ml-1" />
 
 解析函数的实部和虚部必须满足 Cauchy-Riemann 方程。我们可以通过数值微分来近似验证这一点。
 
@@ -139,7 +137,7 @@ int main() {
 
 ---
 
-## 五、跨领域映射 <Layers className="inline-block ml-1" />
+## 五、跨领域映射 <Layers class="inline-block ml-1" />
 
 | 领域         | 对应概念                 | 说明                                         |
 | :----------- | :----------------------- | :------------------------------------------- |
@@ -160,7 +158,7 @@ int main() {
 
 ## 🛠️ 辅助工具
 
-<div className="bilibili-embed-inner">
+<div class="bilibili-embed-inner">
   <iframe 
     src="//player.bilibili.com/player.html?bvid=BV1X7411m7uV&page=1&high_quality=1" 
     scrolling="no" 
@@ -169,9 +167,9 @@ int main() {
     framespacing="0" 
     allowfullscreen="true"
     loading="lazy"
-    style={{ width: '100%', aspectRatio: '16/9' }}
+    style="width: 100%; aspect-ratio: 16/9"
   ></iframe>
 </div>
-<p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-600)' }}>
+<p style="text-align: center; font-size: 0.8rem; color: var(--vp-c-text-2)">
   推荐资源：复变函数可视化导引
 </p>

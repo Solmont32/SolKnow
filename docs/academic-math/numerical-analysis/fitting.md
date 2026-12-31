@@ -2,7 +2,6 @@
 title: 函数拟合：最小二乘法 (Least Squares)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 函数拟合：最小二乘法 (Least Squares)
 
@@ -61,7 +60,9 @@ $$
 从线性代数的角度看，拟合问题是在由基函数 $\{\phi_j\}$ 张成的子空间中，寻找一个向量 $f$，使得观测向量 $y$ 到该子空间的距离最短。
 
 <KnowledgeCard type="info" title="几何直观">
+
 残差向量 $r = f - y$ 必须正交于基函数张成的空间。即对于所有的 $k$，都有 $\langle r, \phi_k \rangle = 0$。这直接导出了正规方程组。
+
 </KnowledgeCard>
 
 ---
@@ -71,8 +72,10 @@ $$
 当基函数选取为简单的幂函数 $1, x, x^2, \dots$ 时，正规方程组的系数矩阵（Hilbert 矩阵的离散形式）往往是高度**病态 (Ill-conditioned)** 的。
 
 <KnowledgeCard type="warning" title="数值风险">
+
 对于高阶多项式拟合，舍入误差会被极度放大。
 **解决方案**：采用**正交多项式**（如 Legendre 多项式或 Chebyshev 多项式）作为基函数，使得系数矩阵退化为对角阵，从而极大地提高数值稳定性。
+
 </KnowledgeCard>
 
 ---

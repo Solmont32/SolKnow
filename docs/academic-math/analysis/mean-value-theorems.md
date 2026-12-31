@@ -2,7 +2,6 @@
 title: 微分中值定理及其应用：从局部导数洞察整体趋势 (Mean Value Theorems)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 微分中值定理及其应用：从局部导数洞察整体趋势
 

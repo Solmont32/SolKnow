@@ -3,7 +3,6 @@ title: 第一章 实数集与函数 (Real Number System & Functions)
 description: 对标教材的实数完备性与函数基础方法论
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第一章 实数集与函数
 
@@ -19,7 +18,9 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - 若 $\beta$ 是 $A$ 的上界且任意上界 $M$ 都满足 $\beta\le M$，称 $\beta=\sup A$。
 
 <KnowledgeCard type="warning" title="确界存在定理">
+
 任一非空有上界实数集必有上确界；任一非空有下界实数集必有下确界。
+
 </KnowledgeCard>
 
 该定理本质上等价于实数完备性，后续单调有界定理、闭区间套、Bolzano-Weierstrass 都以此为基础。

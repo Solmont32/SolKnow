@@ -3,9 +3,6 @@ title: 系统数学理论体系：从极限理论到代数拓扑与实复分析 
 description: 系统化收敛性判定证明、流形结构一致性分析与解析性验证，配套多道折叠 C++ 数值模拟例题与练习。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import CodeCollapse from '@site/src/components/CodeCollapse';
-import { Code2, Infinity, Layers, Sigma, Box, Target, Zap, Cpu, Activity, BarChart3, Binary, Network, FastForward, Microscope, Globe } from 'lucide-react';
 
 # 系统数学理论体系：从微积分到现代数学精要
 
@@ -93,6 +90,7 @@ $$
 
 <CodeCollapse title="C-R 方程数值一致性校验" language="cpp">
 
+
 ```cpp
 #include <iostream>
 #include <complex>
@@ -135,6 +133,7 @@ int main() {
 验证 $\sum \frac{n^k}{n!}$ 的收敛性。
 
 <CodeCollapse title="级数收敛性比值验证" language="cpp">
+
 
 ```cpp
 #include <iostream>

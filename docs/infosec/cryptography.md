@@ -3,9 +3,6 @@ title: 现代密码学精要 (Modern Cryptography)
 description: 从数论硬核难题、对称/公钥体系到协议安全性证明与 CTF 实战建模
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Lock, Key, Hash, ShieldCheck, History, Zap, ShieldAlert, Binary, Sigma, Cpu, Network, Box, Layers } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 # 现代密码学：从数论难题到安全性约简证明
 

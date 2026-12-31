@@ -2,7 +2,6 @@
 title: 事件与概率公理化体系 (Events & Axiomatic Probability)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 事件与概率公理化体系 (Events & Axiomatic Probability)
 
@@ -17,10 +16,12 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
   - **不可能事件**：$\emptyset$。
 
 <KnowledgeCard type="info" title="σ-代数 (Sigma-algebra)">
+
 在测度论背景下，事件族 $\mathcal{F}$ 必须构成一个 $\sigma$-代数：
 1. $\Omega \in \mathcal{F}$
 2. 若 $A \in \mathcal{F}$，则 $A^c \in \mathcal{F}$
 3. 若 $A_n \in \mathcal{F} \quad (n=1,2,\dots)$，则 $\bigcup_{n=1}^\infty A_n \in \mathcal{F}$
+
 </KnowledgeCard>
 
 ## 2. 概率公理化定义
@@ -57,12 +58,14 @@ $$P(B_i|A) = \frac{P(B_i)P(A|B_i)}{\sum_{j=1}^n P(B_j)P(A|B_j)}$$
 - **似然 (Likelihood)**：$P(A|B_i)$，在已知原因 $B_i$ 的情况下，结果 $A$ 出现的概率。
 
 <KnowledgeCard type="info" title="贝叶斯思维：信息更新">
+
 贝叶斯公式揭示了人类认知的一种数学模型：**新证据 ($A$) 的出现如何改变我们对假设 ($B_i$) 的信任度**。后验概率正比于先验概率与似然的乘积。
+
 </KnowledgeCard>
 
 ## 4. 经典练习
 
-:::info 练习 1：全概率应用
+::: info 练习 1：全概率应用
 某工厂由甲、乙、丙三个车间生产同一种零件，产量占比分别为 25%, 35%, 40%，次品率分别为 5%, 4%, 2%。现从出厂零件中任取一件，求它是次品的概率。
 :::
 
@@ -78,7 +81,7 @@ $$P(A) = 0.25 \times 0.05 + 0.35 \times 0.04 + 0.40 \times 0.02 = 0.0125 + 0.014
 
 </details>
 
-:::info 练习 2：贝叶斯与疾病诊断
+::: info 练习 2：贝叶斯与疾病诊断
 某种疾病在人群中的发病率为 0.1%。现有一种检测手段，其**灵敏度**（患病者检出阳性的概率）为 99%，**特异性**（健康者检出阴性的概率）为 98%。若某人的检测结果呈阳性，求他真正患病的概率。
 :::
 

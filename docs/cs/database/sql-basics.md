@@ -2,8 +2,6 @@
 title: SQL语言详解 (SQL Fundamentals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Code, Database, Table, Filter, SortAsc, Group } from 'lucide-react';
 
 # SQL语言详解
 

@@ -2,7 +2,6 @@
 title: 导数与微分：瞬时变化的数学显微镜 (Derivatives and Differentials)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 导数与微分：瞬时变化的数学显微镜
 

@@ -2,7 +2,6 @@
 title: 奥数计数与组合：分类、分步与构造
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 奥数计数与组合：分类、分步与构造
 
@@ -201,5 +200,7 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 </details>
 
 <KnowledgeCard type="tip" title="计数检查清单">
+
 先判断“加法还是乘法”，再检查是否重计、漏计，最后做小规模代入验证。
+
 </KnowledgeCard>

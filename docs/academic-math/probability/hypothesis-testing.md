@@ -2,7 +2,6 @@
 title: 假设检验 (Hypothesis Testing)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 假设检验 (Hypothesis Testing)
 
@@ -30,7 +29,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 | **$H_0$ 为假** | **第二类错误 (取伪)** | 正确决策              |
 
 <KnowledgeCard type="warning" title="不可兼得">
+
 在样本容量 $n$ 固定时，减小 $\alpha$ (第一类错误概率) 通常会导致 $\beta$ (第二类错误概率) 增大。
+
 </KnowledgeCard>
 
 ## 3. 单正态总体的常用检验
@@ -58,7 +59,7 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 ## 5. 经典练习
 
-:::info 练习 1
+::: info 练习 1
 某批零件的直径服从正态分布 $N(\mu, 0.04^2)$。标准直径为 $1.20 \text{ cm}$。现随机抽查 16 个零件，测得平均直径为 $1.22 \text{ cm}$。取 $\alpha = 0.05$，问这批零件的平均直径是否有显著变化？ ($z_{0.025} = 1.96$)
 :::
 

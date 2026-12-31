@@ -2,22 +2,20 @@
 title: 最小生成树：贪心理论、重构树与连通性一致性证明
 ---
 
-import { TreeDeciduous, Zap, GitBranch, ShieldCheck, Activity, Layers, Target, Sigma, BookOpen, Clock, Workflow, Network } from 'lucide-react';
-import ComplexityAnalysis from '@site/src/components/ComplexityAnalysis';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
-# <TreeDeciduous className="inline-block mr-2 mb-1 text-green-600" /> 最小生成树 (Minimum Spanning Tree)
+# <TreeDeciduous class="inline-block mr-2 mb-1 text-green-600" /> 最小生成树 (Minimum Spanning Tree)
 
 最小生成树问题是**拟阵 (Matroid)** 理论在图论中的直观应用。本章不仅涵盖经典的 Kruskal 与 Prim 算法，更深入探讨连通性的一致性证明、Kruskal 重构树的瓶颈映射，以及有向图下的朱-刘算法。
 
 ---
 
-## 一、 <Sigma className="inline-block mr-2 mb-1 text-blue-500" /> 核心理论与连通性证明
+## 一、 <Sigma class="inline-block mr-2 mb-1 text-blue-500" /> 核心理论与连通性证明
 
 MST 的正确性建立在两个核心性质之上：**切分定理 (Cut Property)** 和 **回路定理 (Cycle Property)**。
 
 ### 1. 切分定理与贪心选择
-<KnowledgeCard title="切分定理 (Cut Property) 证明" icon={<ShieldCheck size={20} />}>
+<KnowledgeCard title="切分定理 (Cut Property) 证明">
+
 **定理**：对于图 $G$ 的任意切分 $(S, V \setminus S)$，割集中权值最小的边 $e = (u, v)$ 必属于某棵 MST。
 **证明 (替换法)**：
 假设存在一棵 MST $T$ 不包含 $e$。
@@ -26,6 +24,7 @@ MST 的正确性建立在两个核心性质之上：**切分定理 (Cut Property
 3. 由于 $w(e) \le w(e')$，故 $w(T') \le w(T)$。
 4. 因为 $T$ 已是 MST，$w(T')$ 必等于 $w(T)$。
 5. 因此 $T'$ 也是一棵包含 $e$ 的 MST。
+
 </KnowledgeCard>
 
 ### 2. 连通性一致性校验 (Connectivity Invariant)
@@ -35,7 +34,7 @@ MST 的正确性建立在两个核心性质之上：**切分定理 (Cut Property
 
 ---
 
-## 二、 <Workflow className="inline-block mr-2 mb-1 text-purple-500" /> 进阶结构：Kruskal 重构树
+## 二、 <Workflow class="inline-block mr-2 mb-1 text-purple-500" /> 进阶结构：Kruskal 重构树
 
 Kruskal 重构树 (ExKruskal Tree) 是处理**瓶颈路径问题**的利器。
 
@@ -52,7 +51,7 @@ Kruskal 重构树 (ExKruskal Tree) 是处理**瓶颈路径问题**的利器。
 
 ---
 
-## 三、 <Network className="inline-block mr-2 mb-1 text-indigo-500" /> 有向最小生成树：朱-刘算法
+## 三、 <Network class="inline-block mr-2 mb-1 text-indigo-500" /> 有向最小生成树：朱-刘算法
 
 ### 1. 核心思想：环路缩减 (Cycle Contraction)
 有向 MST（树形图）不能直接用贪心，因为入边选择受根节点制约。
@@ -86,7 +85,7 @@ void build_ex_kruskal() {
 
 ---
 
-## 五、 <Target className="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
+## 五、 <Target class="inline-block mr-2 mb-1 text-red-500" /> 精选练习与解析
 
 ### 练习 1：次小生成树 (Second Best MST)
 求权值之和严格大于 MST 且最小的生成树。

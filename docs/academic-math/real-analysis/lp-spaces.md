@@ -3,7 +3,6 @@ title: $L^p$ 空间：范数、完备性与核心不等式 (Lp Spaces)
 description: 系统梳理 $L^p$ 空间结构，覆盖范数、完备性、Hölder/Minkowski 不等式与收敛方式辨析
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # $L^p$ 空间：范数、完备性与核心不等式
 
@@ -45,7 +44,9 @@ $$
 满足 $\|f\|_\infty<\infty$ 的函数构成 $L^\infty(X)$。
 
 <KnowledgeCard type="info" title="等价类视角">
+
 $L^p$ 中函数按“几乎处处相等”识别为同一个元素：若 $f=g$ a.e.，则在 $L^p$ 中视为同一对象。
+
 </KnowledgeCard>
 
 ---
@@ -98,7 +99,9 @@ $$
 这相当于把欧氏空间的三角不等式推广到函数空间。
 
 <KnowledgeCard type="success" title="两条不等式的分工">
+
 Hölder 负责“乘积估计”，Minkowski 负责“和估计”。实变函数中的大量先验估计都由这两条不等式拼接得到。
+
 </KnowledgeCard>
 
 ---

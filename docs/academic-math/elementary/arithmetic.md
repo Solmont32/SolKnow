@@ -2,7 +2,6 @@
 title: 算术基础 (Arithmetic)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 算术基础 (Arithmetic)
 
@@ -19,7 +18,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
   - **算术基本定理**：每个大于 1 的自然数都可以唯一地分解为质数的乘积。
 
 <KnowledgeCard type="info" title="最大公约数与最小公倍数">
+
 - **GCD**: 两数公有的最大约数。
 - **LCM**: 两数公有的最小倍数。
 关系：$a \times b = GCD(a, b) \times LCM(a, b)$。
+
 </KnowledgeCard>

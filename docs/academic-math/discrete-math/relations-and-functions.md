@@ -41,7 +41,7 @@ $$[a]_R = \{x \in A \mid (a, x) \in R\}$$
 
 ## 4. 经典例题
 
-:::info 例题 1 (等价关系)
+::: info 例题 1 (等价关系)
 在整数集 $\mathbb{Z}$ 上定义关系 $R$：$(a, b) \in R \iff a \equiv b \pmod m$。证明 $R$ 是等价关系。
 :::
 
@@ -54,7 +54,7 @@ $$[a]_R = \{x \in A \mid (a, x) \in R\}$$
 得证。
 </details>
 
-:::info 例题 2 (偏序关系与 Hasse 图)
+::: info 例题 2 (偏序关系与 Hasse 图)
 设 $A = \{1, 2, 3, 6, 12\}$，偏序关系为整除关系 $|$。
 :::
 

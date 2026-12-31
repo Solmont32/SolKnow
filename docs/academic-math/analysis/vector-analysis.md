@@ -2,7 +2,6 @@
 title: 第二十三章 矢量分析与场论初步 (Vector Analysis)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第二十三章 矢量分析与场论初步
 

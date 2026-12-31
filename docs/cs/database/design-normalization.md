@@ -2,8 +2,6 @@
 title: 数据库设计与范式 (Design & Normalization)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Boxes, GitMerge, ArrowRightLeft, Layers } from 'lucide-react';
 
 # 数据库设计与范式
 

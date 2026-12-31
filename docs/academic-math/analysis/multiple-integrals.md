@@ -2,7 +2,6 @@
 title: 第二十章 重积分 (Multiple Integrals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第二十章 重积分
 
@@ -44,7 +43,9 @@ $$\Delta A = |\mathbf{a} \times \mathbf{b}| = \left| \det \begin{pmatrix} \frac{
 因此，面积元素的缩放因子即为 **雅可比行列式的绝对值**。
 
 <KnowledgeCard type="info" title="雅可比矩阵的物理意义">
+
 雅可比矩阵 $D\Phi$ 是线性逼近的核心。它将 $u-v$ 空间的一个无穷小正方体映射为 $x-y$ 空间的一个斜平行六面体。行列式则度量了这个局部映射对体积的拉伸或压缩程度。
+
 </KnowledgeCard>
 
 ---
@@ -81,7 +82,9 @@ $$J = \frac{\partial(x, y)}{\partial(u, v)} = \det \begin{pmatrix} 2u & -2v \\ 2
 这种变换常用于处理边界为抛物线的区域。
 
 <KnowledgeCard type="warning" title="雅可比行列式的零点问题">
+
 若在区域内 $J = 0$，变换可能不再是单射的，这会导致积分区域的叠加或遗漏。在实际应用中，必须确保变换在积分区域内部是“一一对应”的。
+
 </KnowledgeCard>
 
 ---
@@ -369,7 +372,7 @@ $3/4$
 
 ## 七、 章内专题练习 (In-Chapter Exercises)
 
-:::tip 练习说明
+::: tip 练习说明
 重积分的计算重点在于积分次序的选择、坐标变换及对称性的利用。
 :::
 

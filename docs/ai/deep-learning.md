@@ -2,7 +2,6 @@
 title: 深度学习 (Deep Learning)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 深度学习 (DL)
 
@@ -17,5 +16,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - **循环神经网络 (RNN/LSTM)**：用于序列数据。
 
 <KnowledgeCard type="info" title="数学基础">
+
 深度学习的底层是 **多元微积分**（梯度下降）和 **线性代数**（张量运算）。
+
 </KnowledgeCard>

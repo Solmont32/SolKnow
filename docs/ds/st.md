@@ -2,13 +2,13 @@
 title: ST 表 (Sparse Table)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Layers, Zap, Search, ShieldCheck } from 'lucide-react';
 
 # ST 表 (Sparse Table): 静态区间查询的巅峰
 
 <KnowledgeCard type="info" title="核心定义">
+
 ST 表（Sparse Table）是一种基于**倍增（Doubling）**思想的数据结构，专门用于解决**静态区间最值查询（RMQ）**。它通过 $O(N \log N)$ 的预处理，实现在 $O(1)$ 时间内响应任何区间的最值询问。
+
 </KnowledgeCard>
 
 ---

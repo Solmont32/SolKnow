@@ -3,11 +3,9 @@ title: 圆锥曲线 (Conic Sections)
 sidebar_label: 解析几何
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-import { Target, Zap, Circle, LayoutGrid, Focus } from 'lucide-react';
 
-# <Target className="inline-block mr-2 mb-1" size={32} /> 圆锥曲线 (Conic Sections)
+# <Target class="inline-block mr-2 mb-1" size="32" /> 圆锥曲线 (Conic Sections)
 
 解析几何的核心在于通过坐标法将几何问题代数化。圆锥曲线（椭圆、双曲线、抛物线）是平面解析几何中最具代表性的研究对象。
 
@@ -23,21 +21,21 @@ import { Target, Zap, Circle, LayoutGrid, Focus } from 'lucide-react';
 
 ## 2. 核心曲线性质对比
 
-### <Circle className="inline-block mr-1 mb-1" size={24} /> 2.1 椭圆 (Ellipse)
+### <Circle class="inline-block mr-1 mb-1" size="24" /> 2.1 椭圆 (Ellipse)
 
 - **定义**：$|PF_1| + |PF_2| = 2a \quad (2a > |F_1F_2|)$
 - **标准方程**：$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \quad (a > b > 0)$
 - **关系式**：$a^2 = b^2 + c^2$
 - **离心率**：$e = \frac{c}{a}$
 
-### <Zap className="inline-block mr-1 mb-1" size={24} /> 2.2 双曲线 (Hyperbola)
+### <Zap class="inline-block mr-1 mb-1" size="24" /> 2.2 双曲线 (Hyperbola)
 
 - **定义**：$||PF_1| - |PF_2|| = 2a \quad (2a < |F_1F_2|)$
 - **标准方程**：$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \quad (a, b > 0)$
 - **渐近线**：$y = \pm \frac{b}{a}x$
 - **关系式**：$c^2 = a^2 + b^2$
 
-### <LayoutGrid className="inline-block mr-1 mb-1" size={24} /> 2.3 抛物线 (Parabola)
+### <LayoutGrid class="inline-block mr-1 mb-1" size="24" /> 2.3 抛物线 (Parabola)
 
 - **定义**：点到焦点的距离等于点到准线的距离。
 - **标准方程**：$y^2 = 2px \quad (p > 0)$
@@ -48,16 +46,18 @@ import { Target, Zap, Circle, LayoutGrid, Focus } from 'lucide-react';
 ## 3. 焦点半径与几何性质
 
 <KnowledgeCard type="info" title="焦半径公式 (以椭圆为例)">
+
 对于椭圆 $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ 上的点 $P(x_0, y_0)$：
 - 左焦半径：$r_1 = |PF_1| = a + ex_0$
 - 右焦半径：$r_2 = |PF_2| = a - ex_0$
+
 </KnowledgeCard>
 
 ---
 
 ## 4. 深度例题：点差法与中点弦问题
 
-### <Focus className="inline-block mr-1 mb-1" size={24} /> 例题：弦中点轨迹
+### <Focus class="inline-block mr-1 mb-1" size="24" /> 例题：弦中点轨迹
 
 已知椭圆 $C: \frac{x^2}{4} + y^2 = 1$，求斜率为 $1$ 的平行弦的中点轨迹方程。
 

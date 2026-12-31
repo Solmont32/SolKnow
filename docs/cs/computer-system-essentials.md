@@ -2,15 +2,13 @@
 title: 计算机系统与 C++ 深度精要 (Deep Essentials)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Cpu, Network, Activity, Layers, Zap, HardDrive, Shield, Box, Code2, Infinity, Monitor, Youtube, Terminal, Workflow, Binary, MemoryStick, Microscope, ShieldCheck, Container, GitMerge, Lock, Key } from 'lucide-react';
 
 # 计算机系统与 C++ 深度精要：从底层内存管理、STL 源码分析到操作系统核心
 
-<div className="flex flex-wrap gap-2 mb-6">
-  <KnowledgeCard title="内存安全" icon={<ShieldCheck className="text-blue-500" />} description="空间与时间安全的形式化验证" />
-  <KnowledgeCard title="STL 深度剖析" icon={<Container className="text-purple-500" />} description="容器增长一致性与迭代器失效证明" />
-  <KnowledgeCard title="系统调用边界" icon={<GitMerge className="text-amber-500" />} description="Ring 3/0 切换与内核态安全契约" />
+<div class="flex flex-wrap gap-2 mb-6">
+  <KnowledgeCard title="内存安全" description="空间与时间安全的形式化验证" />
+  <KnowledgeCard title="STL 深度剖析" description="容器增长一致性与迭代器失效证明" />
+  <KnowledgeCard title="系统调用边界" description="Ring 3/0 切换与内核态安全契约" />
 </div>
 
 > **核心哲学**：高性能系统的构建依赖于对“零成本抽象 (Zero-cost Abstraction)”的深度认知。通过系统化指针安全分析、STL 容器一致性证明与系统调用边界验证，我们可以跨越应用层与内核层的鸿沟，理解计算机运行的核心律动。

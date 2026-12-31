@@ -3,7 +3,6 @@ title: 拓扑空间基础 (Topological Spaces)
 description: 抽象拓扑的定义，从度量空间的具体化到开集公理的普适化。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 拓扑空间基础 (Topological Spaces)
 
@@ -40,7 +39,9 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - **闭包 (Closure)**：$A$ 及其所有极限点的并集称为 $A$ 的闭包，记作 $\overline{A}$。
 
 <KnowledgeCard type="success" title="等价定义">
+
 $A$ 是闭集 $\iff A = \overline{A} \iff A^c \in \mathcal{T}$。
+
 </KnowledgeCard>
 
 ---
@@ -54,7 +55,9 @@ $A$ 是闭集 $\iff A = \overline{A} \iff A^c \in \mathcal{T}$。
 设 $(X, \mathcal{T})$ 为拓扑空间。子族 $\mathcal{B} \subset \mathcal{T}$ 称为 $\mathcal{T}$ 的一个**基 (Basis)**，如果每一个开集 $U \in \mathcal{T}$ 都可以表示为 $\mathcal{B}$ 中某些元素的并。
 
 <KnowledgeCard type="info" title="度量空间的基">
+
 对于度量空间 $(X, d)$，所有开球 $\mathcal{B} = \{ B(x, \epsilon) \mid x \in X, \epsilon > 0 \}$ 构成了其自然拓扑的基。
+
 </KnowledgeCard>
 
 ---

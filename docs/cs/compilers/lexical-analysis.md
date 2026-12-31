@@ -2,8 +2,6 @@
 title: 词法分析 (Lexical Analysis)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Regex, ArrowRight, Circle, Database } from 'lucide-react';
 
 # 词法分析
 

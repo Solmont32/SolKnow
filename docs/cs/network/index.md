@@ -2,8 +2,6 @@
 title: 计算机网络 (Computer Networking)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Network, Globe, Shield } from 'lucide-react';
 
 # 计算机网络
 
@@ -20,5 +18,7 @@ import { Network, Globe, Shield } from 'lucide-react';
 ---
 
 <KnowledgeCard type="warning" title="Endianness (字节序)">
+
 在网络编程中，**网络字节序 (Network Byte Order)** 统一规定为 **大端序 (Big-Endian)**。主机在发送和接收数据时必须调用 `htonl`/`ntohl` 系列函数进行转换。
+
 </KnowledgeCard>

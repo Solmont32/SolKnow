@@ -2,11 +2,8 @@
 title: 双线性型 (Bilinear Forms)
 ---
 
-import { Shield, Layers, Divide, Zap } from 'lucide-react';
-import { motion } from 'framer-motion';
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-# <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>双线性型 (Bilinear Forms)</motion.div>
+# 双线性型 (Bilinear Forms)
 
 双线性型是线性代数中研究两个向量之间标量关系的代数结构，是二次型的推广，也是算子理论的重要基础。
 
@@ -56,8 +53,10 @@ W^\perp = \{v \in V \mid B(w, v) = 0, \forall w \in W\}.
 $$
 
 <KnowledgeCard type="info" title="关键定理">
+
 若 $B$ 是非退化的对称双线性型，且 $W$ 是 $V$ 的非退化子空间（即 $B|_W$ 非退化），则有直和分解：
 $$ V = W \oplus W^\perp. $$
+
 </KnowledgeCard>
 
 ## 4. 典型标准形

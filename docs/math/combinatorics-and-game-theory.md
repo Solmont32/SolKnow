@@ -2,20 +2,13 @@
 title: 组合计数、线性基与博弈论系统
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { motion } from 'framer-motion';
-import { Sigma, FunctionSquare, Layers, Binary, Infinity, Zap, Cpu, Gamepad2, Target, Sword, FlaskConical, Scale, Shapes, Box, Component } from 'lucide-react';
 
 # 组合计数与博弈论 (Combinatorics & Game Theory)
 
-<motion.div
-initial={{ opacity: 0, y: 20 }}
-animate={{ opacity: 1, y: 0 }}
-transition={{ duration: 0.5 }}
-className="text-gray-600 dark:text-gray-400 mb-8">
+
 
 本篇文档系统化构建了从基础计数、容斥原理，到线性基、母函数与博弈均衡的完备体系。涵盖了代数恒等式证明与模型转换的核心逻辑。
-</motion.div>
+
 
 ---
 
@@ -228,6 +221,7 @@ void poly_inv(int *a, int *b, int n) {
 <details>
 <summary>Check Solution (核心转移)</summary>
 
+```cpp
 // ... 考虑每条边对总距离的贡献
 long long val = (long long)j * (k - j) * e[i].w + (long long)(sz[v] - j) * (n - k - (sz[v] - j)) * e[i].w;
 f[u][i] = max(f[u][i], f[u][i-j] + f[v][j] + val);
@@ -383,13 +377,10 @@ void solve() {
 
 </details>
 
-<motion.div
-initial={{ opacity: 0 }}
-whileInView={{ opacity: 1 }}
-className="mt-12 p-6 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800">
+
 
 ...
-<Shapes className="text-indigo-500 mb-2" />
+<Shapes class="text-indigo-500 mb-2" />
 **大师寄语**：组合数学不仅仅是计数，更是寻找集合间的映射。博弈论则告诉我们，所有的竞争在某种高度上都是一种代数结构的对抗。
-</motion.div>
+
 

@@ -2,11 +2,8 @@
 title: 人工智能精要：从机器学习、深度学习到大模型架构与自然语言处理
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import CodeCollapse from "@site/src/components/CodeCollapse";
-import { Brain, Cpu, Sigma, TrendingUp, Layers, Zap, Share2, Box, ShieldCheck, Target, Calculator, Link } from 'lucide-react';
 
-# <Brain className="inline-block mr-2 mb-1" /> 人工智能精要 (AI Essentials)
+# <Brain class="inline-block mr-2 mb-1" /> 人工智能精要 (AI Essentials)
 
 > **“智能的本质是高维空间的非线性映射、流形解缠与信息压缩。”** 本章节致力于建立从基础机器学习、深度学习原语到现代大模型（LLM）架构的严密教材化体系，确保理论推导、一致性证明与工程实现的闭环。
 
@@ -77,6 +74,7 @@ Transformer 的核心是缩放点积注意力，其语义收敛性决定了模�
 
 <CodeCollapse title="Python: Sympy 验证逻辑回归梯度" language="python">
 
+
 ```python
 import sympy as sp
 
@@ -96,6 +94,7 @@ print(f"dL/dz: {grad}")
 ### 4.2 C++ 实现自注意力算子的数值一致性校验
 
 <CodeCollapse title="C++: Attention 算子一致性校验" language="cpp">
+
 
 ```cpp
 #include <iostream>

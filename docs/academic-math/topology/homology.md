@@ -3,9 +3,6 @@ title: 同调论基础：拓扑不变量的代数化 (Homology Theory)
 description: 从单纯形、链复形到同调群，构建空间连通性与孔洞结构的严格代数刻画
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { motion } from "framer-motion";
-import { Layers, Share2, Grid3X3, Binary, Code } from "lucide-react";
 
 # 同调论基础：拓扑不变量的代数化
 

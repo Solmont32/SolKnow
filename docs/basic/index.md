@@ -1,9 +1,7 @@
 ---
 title: 基础算法原语 (Basic Algorithmic Primitives)
-sidebar_position: 1
 ---
 
-import { Code2, Zap, Target, Layers, GitBranch, Binary, Repeat, Trophy } from 'lucide-react';
 
 # 基础算法原语 (Basic Algorithmic Primitives)
 
@@ -13,37 +11,37 @@ import { Code2, Zap, Target, Layers, GitBranch, Binary, Repeat, Trophy } from 'l
 
 ## 核心知识板块
 
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-  <div className="solknow-card border border-blue-200 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-    <h3 className="flex items-center gap-2 text-blue-600">
-      <Target size={20} /> 二分与三分 (Search)
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="solknow-card border border-blue-200 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+    <h3 class="flex items-center gap-2 text-blue-600">
+      <Target size="20" /> 二分与三分 (Search)
     </h3>
-    <p className="text-sm text-gray-600">利用单调性与凸性实现决策空间的对数级压缩。包含整数/实数二分及函数极值寻找。</p>
-    <a href="./binary-search" className="text-xs font-bold text-blue-500 hover:underline">进入学习 →</a>
+    <p class="text-sm text-gray-600">利用单调性与凸性实现决策空间的对数级压缩。包含整数/实数二分及函数极值寻找。</p>
+    <a href="./binary-search" class="text-xs font-bold text-blue-500 hover:underline">进入学习 →</a>
   </div>
 
-  <div className="solknow-card border border-purple-200 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-    <h3 className="flex items-center gap-2 text-purple-600">
-      <Zap size={20} /> 贪心与双指针 (Greedy)
+  <div class="solknow-card border border-purple-200 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+    <h3 class="flex items-center gap-2 text-purple-600">
+      <Zap size="20" /> 贪心与双指针 (Greedy)
     </h3>
-    <p className="text-sm text-gray-600">局部最优推导全局最优。利用单调性优化暴力枚举，实现线性时间复杂度的飞跃。</p>
-    <a href="./greedy" className="text-xs font-bold text-purple-500 hover:underline">进入学习 →</a>
+    <p class="text-sm text-gray-600">局部最优推导全局最优。利用单调性优化暴力枚举，实现线性时间复杂度的飞跃。</p>
+    <a href="./greedy" class="text-xs font-bold text-purple-500 hover:underline">进入学习 →</a>
   </div>
 
-  <div className="solknow-card border border-amber-200 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-    <h3 className="flex items-center gap-2 text-amber-600">
-      <Layers size={20} /> 前缀和与差分 (Prefix & Diff)
+  <div class="solknow-card border border-amber-200 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+    <h3 class="flex items-center gap-2 text-amber-600">
+      <Layers size="20" /> 前缀和与差分 (Prefix & Diff)
     </h3>
-    <p className="text-sm text-gray-600">离散数学中的“积分”与“求导”。通过预处理实现区间查询与修改的 $O(1)$ 均衡。</p>
-    <a href="./prefix-sum" className="text-xs font-bold text-amber-500 hover:underline">进入学习 →</a>
+    <p class="text-sm text-gray-600">离散数学中的“积分”与“求导”。通过预处理实现区间查询与修改的 $O(1)$ 均衡。</p>
+    <a href="./prefix-sum" class="text-xs font-bold text-amber-500 hover:underline">进入学习 →</a>
   </div>
 
-  <div className="solknow-card border border-red-200 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-    <h3 className="flex items-center gap-2 text-red-600">
-      <GitBranch size={20} /> 分治思想 (Divide & Conquer)
+  <div class="solknow-card border border-red-200 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+    <h3 class="flex items-center gap-2 text-red-600">
+      <GitBranch size="20" /> 分治思想 (Divide & Conquer)
     </h3>
-    <p className="text-sm text-gray-600">将大问题化归为结构相同的子问题。归并、快速排序及主定理的深度应用。</p>
-    <a href="./divide-and-conquer" className="text-xs font-bold text-red-500 hover:underline">进入学习 →</a>
+    <p class="text-sm text-gray-600">将大问题化归为结构相同的子问题。归并、快速排序及主定理的深度应用。</p>
+    <a href="./divide-and-conquer" class="text-xs font-bold text-red-500 hover:underline">进入学习 →</a>
   </div>
 </div>
 
@@ -65,8 +63,8 @@ import { Code2, Zap, Target, Layers, GitBranch, Binary, Repeat, Trophy } from 'l
 >
 > 在本章的学习中，请务必关注**系统化证明（如单调性、最优子结构）**与**时空收敛分析**。每一个看似简单的原语，在组合应用时都能爆发巨大的威力。
 
-<div className="mt-8 p-4 bg-gray-50 rounded-xl border border-dashed border-gray-300">
-  <p className="text-xs text-gray-500 mb-0 italic text-center">
+<div class="mt-8 p-4 bg-gray-50 rounded-xl border border-dashed border-gray-300">
+  <p class="text-xs text-gray-500 mb-0 italic text-center">
     本板块由 SolKnow 团队维护，更新于 2026-03-14。对标工业级算法竞赛教材规范。
   </p>
 </div>

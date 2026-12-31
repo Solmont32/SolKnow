@@ -3,8 +3,6 @@ title: 函数序列与一致收敛：极限与结构的交织 (Function Sequence
 description: 系统化探讨函数序列的点收敛与一致收敛，解析极限号与连续、积分、求导算子交换的核心判准。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Eye, Zap, RefreshCcw, ArrowLeftRight, CheckCircle, AlertTriangle } from 'lucide-react';
 
 # 函数序列与一致收敛：极限与结构的交织
 
@@ -26,8 +24,10 @@ import { Eye, Zap, RefreshCcw, ArrowLeftRight, CheckCircle, AlertTriangle } from
 $$|f_n(x) - f(x)| < \epsilon$$
 记作 $f_n \rightrightarrows f$。
 
-<KnowledgeCard type="info" title={<><Eye className="inline-block mr-2" /> 几何直观</>}>
+<KnowledgeCard type="info" title="几何直观">
+
 一致收敛意味着：当 $n$ 充分大时，函数 $f_n(x)$ 的图像被完全包裹在极限函数 $f(x)$ 的 $\epsilon$-管道（$\epsilon$-tube）内。
+
 </KnowledgeCard>
 
 ---
@@ -57,16 +57,19 @@ $$f_n \rightrightarrows f \iff \lim_{n \to \infty} \sigma_n = 0$$
 
 这是数学分析中最重要的三个“交换”定理。
 
-<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-  <KnowledgeCard type="success" title={<><RefreshCcw className="inline-block mr-2" /> 连续性交换</>}>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <KnowledgeCard type="success" title="连续性交换">
+
     若 $f_n \in C(D)$ 且 $f_n \rightrightarrows f$，则 $f \in C(D)$。
     $$\lim_{x \to x_0} \lim_{n \to \infty} f_n(x) = \lim_{n \to \infty} \lim_{x \to x_0} f_n(x)$$
   </KnowledgeCard>
-  <KnowledgeCard type="warning" title={<><ArrowLeftRight className="inline-block mr-2" /> 积分交换</>}>
+  <KnowledgeCard type="warning" title="积分交换">
+
     若 $f_n \rightrightarrows f$ 且 $f_n$ 可积，则 $f$ 可积且：
     $$\int_a^b \lim_{n \to \infty} f_n(x) dx = \lim_{n \to \infty} \int_a^b f_n(x) dx$$
   </KnowledgeCard>
-  <KnowledgeCard type="danger" title={<><Zap className="inline-block mr-2" /> 求导交换</>}>
+  <KnowledgeCard type="danger" title="求导交换">
+
     若 $f_n$ 可导，$f_n'$ **一致收敛**，且某点 $f_n(x_0)$ 收敛，则：
     $$\left( \lim_{n \to \infty} f_n(x) \right)' = \lim_{n \to \infty} f_n'(x)$$
   </KnowledgeCard>

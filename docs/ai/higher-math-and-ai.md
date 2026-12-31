@@ -2,8 +2,6 @@
 title: 高等数学与人工智能：从代数结构到深度学习原语
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import CodeCollapse from "@site/src/components/CodeCollapse";
 
 # 高等数学与人工智能 (Math & AI)
 
@@ -25,9 +23,11 @@ import CodeCollapse from "@site/src/components/CodeCollapse";
 张量（Tensor）是线性空间及其对偶空间的笛卡尔积。在计算图中，张量是信息的载体。
 
 <KnowledgeCard type="info" title="数学定义">
+
 一个 $(p, q)$ 型张量是一个多重线性映射：
 $$T: \underbrace{V^* \times \dots \times V^*}_{p} \times \underbrace{V \times \dots \times V}_{q} \to \mathbb{R}$$
 而在工程实现中，我们通常将其简化为 $n$ 维数组。
+
 </KnowledgeCard>
 
 ---
@@ -86,6 +86,7 @@ $$a = \sigma(Wx + b)$$
 在 AI 推理中，矩阵乘法 (GEMM) 是耗时占比最高的操作。
 
 <CodeCollapse title="C++ 实现：高效矩阵乘法" language="cpp">
+
 
 ```cpp
 #include <iostream>
@@ -159,6 +160,7 @@ int main() {
 手动推导并实现一元线性回归的参数更新。
 
 <CodeCollapse title="C++ 实现：线性回归 SGD" language="cpp">
+
 
 ```cpp
 #include <iostream>

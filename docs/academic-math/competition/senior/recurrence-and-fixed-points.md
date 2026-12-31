@@ -2,7 +2,6 @@
 title: 竞赛代数：递推、函数迭代与不动点
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 竞赛代数：递推、函数迭代与不动点
 
@@ -38,7 +37,9 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - 含平方根迭代常用“构造界 + 夹逼”。
 
 <KnowledgeCard type="tip" title="解题抓手">
+
 先判断题目是“求通项”还是“求极限”。求通项优先结构代换；求极限优先单调有界或压缩映射。
+
 </KnowledgeCard>
 
 ---

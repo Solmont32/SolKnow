@@ -3,8 +3,6 @@ title: 实数的完备性 (Completeness of Real Numbers)
 description: 深入探讨实数系的七大等价公理及其证明逻辑，构建环形证明链路，奠定数学分析的逻辑基石。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { ShieldCheck, Layers, Target, ZoomIn, Box, Infinity, Repeat, Anchor, CheckCircle2 } from 'lucide-react';
 
 # 实数的完备性：分析学的根基
 
@@ -14,26 +12,33 @@ import { ShieldCheck, Layers, Target, ZoomIn, Box, Infinity, Repeat, Anchor, Che
 
 ## 1. 七大基本定理 (The Seven Fundamental Theorems)
 
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-  <KnowledgeCard type="info" title={<><ShieldCheck className="inline-block mr-2" size={20} />1. 确界原理 (Supremum Principle)</>}>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <KnowledgeCard type="info" title="1. 确界原理 (Supremum Principle)">
+
     非空有上界的数集必有上确界。这是 $\mathbb{R}$ 作为一个完备有序域的公理化定义。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><Target className="inline-block mr-2" size={20} />2. 单调有界原理 (Monotone Convergence)</>}>
+  <KnowledgeCard type="info" title="2. 单调有界原理 (Monotone Convergence)">
+
     单调有界数列必有极限。它将数集的静态性质转化为数列的动态逼近。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><Layers className="inline-block mr-2" size={20} />3. 闭区间套定理 (Nested Intervals)</>}>
+  <KnowledgeCard type="info" title="3. 闭区间套定理 (Nested Intervals)">
+
     若一列闭区间 $[a_n, b_n]$ 满足嵌套关系且长度趋于 0，则其交集有且仅有一个实数点。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><ZoomIn className="inline-block mr-2" size={20} />4. 聚点定理 (Bolzano-Weierstrass)</>}>
+  <KnowledgeCard type="info" title="4. 聚点定理 (Bolzano-Weierstrass)">
+
     有界无限点集至少有一个聚点。这反映了实数在有限空间内的“无限拥挤”性质。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><Box className="inline-block mr-2" size={20} />5. 有限覆盖定理 (Heine-Borel)</>}>
+  <KnowledgeCard type="info" title="5. 有限覆盖定理 (Heine-Borel)">
+
     闭区间的任何开覆盖必存在有限子覆盖。这是紧致性 (Compactness) 的核心刻画。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><Repeat className="inline-block mr-2" size={20} />6. 柯西收敛准则 (Cauchy Criterion)</>}>
+  <KnowledgeCard type="info" title="6. 柯西收敛准则 (Cauchy Criterion)">
+
     数列收敛的充要条件是其为柯西序列。这是在不依赖极限值的情况下判定收敛的内在标准。
   </KnowledgeCard>
-  <KnowledgeCard type="info" title={<><Infinity className="inline-block mr-2" size={20} />7. 戴德金分割定理 (Dedekind Cut)</>}>
+  <KnowledgeCard type="info" title="7. 戴德金分割定理 (Dedekind Cut)">
+
     实数集的任何分割必产生一个确定的实数边界。
   </KnowledgeCard>
 </div>

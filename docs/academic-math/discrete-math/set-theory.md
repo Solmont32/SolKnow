@@ -41,7 +41,7 @@ description: 从集合运算到关系、函数与可数性
 
 ## 3. 经典例题
 
-:::info 例题 1 (幂集)
+::: info 例题 1 (幂集)
 设 $A = \{1, \{2, 3\}, \varnothing\}$，求 $\mathcal{P}(A)$。
 :::
 
@@ -53,7 +53,7 @@ $\mathcal{P}(A) = \{ \varnothing, \{1\}, \{\{2, 3\}\}, \{\varnothing\}, \{1, \{2
 
 </details>
 
-:::info 例题 2 (集合包含关系证明)
+::: info 例题 2 (集合包含关系证明)
 证明：$A \cap (B \setminus C) = (A \cap B) \setminus C$。
 :::
 

@@ -1,10 +1,7 @@
 ---
 title: 离散化技巧 (Discretization)
-sidebar_position: 10
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Shuffle, Filter, Map, Layers } from 'lucide-react';
 
 # 离散化技巧 (Discretization)
 

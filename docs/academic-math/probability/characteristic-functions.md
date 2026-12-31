@@ -2,7 +2,6 @@
 title: 特征函数 (Characteristic Functions)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 特征函数 (Characteristic Functions)
 
@@ -27,9 +26,11 @@ $$\phi_X(t) = E(e^{itX}) = \int_{-\infty}^\infty e^{itx} \, dF(x), \quad t \in \
    _注：这使得卷积运算转化为了简单的乘法运算。_
 
 <KnowledgeCard type="warning" title="矩与特征函数的关系">
+
 若 $X$ 的 $k$ 阶矩 $E(X^k)$ 存在，则 $\phi(t)$ 在 $t=0$ 处可导至 $k$ 阶，且：
 $$E(X^k) = \frac{\phi^{(k)}(0)}{i^k}$$
 这为计算高阶矩提供了一种解析方法。
+
 </KnowledgeCard>
 
 ## 3. 常见分布的特征函数
@@ -50,7 +51,7 @@ $$E(X^k) = \frac{\phi^{(k)}(0)}{i^k}$$
 
 ## 5. 经典练习
 
-:::info 练习 1：利用特征函数证明正态分布的再生性
+::: info 练习 1：利用特征函数证明正态分布的再生性
 设 $X_1 \sim N(\mu_1, \sigma_1^2)$ 与 $X_2 \sim N(\mu_2, \sigma_2^2)$ 相互独立。证明 $X_1 + X_2 \sim N(\mu_1 + \mu_2, \sigma_1^2 + \sigma_2^2)$。
 :::
 

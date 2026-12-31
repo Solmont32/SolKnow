@@ -3,8 +3,6 @@ title: 线性方程组数值解法 (Linear Systems)
 description: 直接法与迭代法求解大规模线性系统，包括Gauss消元、LU分解、Jacobi与Gauss-Seidel迭代
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { Matrix, Iteration, Calculator, Target } from 'lucide-react';
 
 # 线性方程组数值解法
 
@@ -32,11 +30,13 @@ import { Matrix, Iteration, Calculator, Target } from 'lucide-react';
 ### 1.2 列主元消元法
 
 <KnowledgeCard type="warning" title="数值稳定性问题">
+
 当主元 $a_{kk}^{(k)}$ 很小时，消元过程会放大舍入误差。
 
 **解决方案**：在第 $k$ 步消元前，选取列主元
 $$|a_{i_k,k}^{(k)}| = \max_{k \leq i \leq n} |a_{i,k}^{(k)}|$$
 然后交换第 $k$ 行与第 $i_k$ 行。
+
 </KnowledgeCard>
 
 ### 1.3 LU 分解
@@ -110,10 +110,12 @@ $$x_i^{(k+1)} = (1-\omega)x_i^{(k)} + \frac{\omega}{a_{ii}}\left(b_i - \sum_{j <
 - $1 < \omega < 2$：超松弛（加速收敛）
 
 <KnowledgeCard type="info" title="收敛性定理">
+
 若 $A$ 对称正定，则：
 - Jacobi 迭代收敛的充要条件是 $2D - A$ 也正定
 - Gauss-Seidel 迭代一定收敛
 - SOR 迭代当 $0 < \omega < 2$ 时收敛
+
 </KnowledgeCard>
 
 ---
@@ -257,10 +259,12 @@ int main() {
 ---
 
 <KnowledgeCard type="tip" title="学习要点">
+
 1. **直接法**适用于中小规模问题，注意数值稳定性（选主元）。
 2. **迭代法**适用于大规模稀疏问题，关键是保证收敛性。
 3. 对称正定矩阵优先使用 Cholesky 分解或 Gauss-Seidel 迭代。
 4. 实际工程中常使用预条件共轭梯度法 (PCG) 等高级算法。
+
 </KnowledgeCard>
 
 ---

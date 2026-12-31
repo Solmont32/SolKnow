@@ -2,7 +2,6 @@
 title: 竞赛代数：高阶恒等变形与根式
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 竞赛代数：高阶恒等变形与根式
 
@@ -31,8 +30,10 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - 二次根式套根式：设为 $(\sqrt m\pm\sqrt n)^2$ 反推 $m+n,mn$。
 
 <KnowledgeCard type="tip" title="解题秘籍">
+
 看到 $a^2+b^2+c^2-ab-bc-ca$，可立刻改写为
 $\frac12[(a-b)^2+(b-c)^2+(c-a)^2]$，用于非负性与最值判断。
+
 </KnowledgeCard>
 
 ---

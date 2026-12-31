@@ -2,7 +2,6 @@
 title: 奥数逻辑推理：列表、假设与排除
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 奥数逻辑推理：列表、假设与排除
 
@@ -34,7 +33,9 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - 任一条件不满足，立即回到上一步修正。
 
 <KnowledgeCard type="tip" title="逻辑题三步法">
+
 先“整理条件”，再“推出结论”，最后“代回验证”。不要跳步。
+
 </KnowledgeCard>
 
 ## 二、教材化例题

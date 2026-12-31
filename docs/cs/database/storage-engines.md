@@ -2,8 +2,6 @@
 title: 存储引擎原理 (Storage Engine Internals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { HardDrive, FileText, Layers, Database, RotateCcw } from 'lucide-react';
 
 # 存储引擎原理
 

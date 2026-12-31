@@ -2,10 +2,8 @@
 title: 奇异值分解 (Singular Value Decomposition, SVD)
 ---
 
-import { motion } from 'framer-motion';
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
-# <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>奇异值分解 (Singular Value Decomposition, SVD)</motion.div>
+# 奇异值分解 (Singular Value Decomposition, SVD)
 
 SVD 是线性代数中最强大的分解定理之一，它不仅适用于方阵，还适用于任意形状的矩阵。它是图像压缩、推荐系统（如协同过滤）以及主成分分析 (PCA) 的数学核心。
 
@@ -32,8 +30,10 @@ SVD 说明任何线性变换都可以分解为三步：
 3. **再次旋转** ($U$): 将缩放后的结果旋转到输出空间的最终位置。
 
 <KnowledgeCard type="tip" title="SVD vs 对角化">
+
 - **对角化** ($A=PDP^{-1}$)：要求 $A$ 是方阵，且基是特征向量。
 - **SVD** ($A=U\Sigma V^T$)：适用于任何矩阵，基（$U, V$）是标准正交的。
+
 </KnowledgeCard>
 
 ## 3. 紧凑型与截断 SVD

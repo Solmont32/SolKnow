@@ -3,9 +3,6 @@ title: 解析函数与全纯性质 (Holomorphic Properties)
 description: 探讨解析函数的“刚性”特征，包括 Cauchy 积分公式、Liouville 定理与最大模原理
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { motion } from "framer-motion";
-import { Infinity, ShieldCheck, Target } from "lucide-react";
 
 # 解析函数与全纯性质
 
@@ -27,7 +24,9 @@ $$ \oint_C f(z) \, dz = 0 $$
 若 $f(z)$ 在区域 $D$ 内解析，$C$ 为其内部包围 $z_0$ 的闭曲线，则：
 $$ f(z_0) = \frac{1}{2\pi i} \oint_C \frac{f(z)}{z - z_0} \, dz $$
 <KnowledgeCard type="success" title="全纯函数的决定性">
+
 解析函数在边界上的值唯一确定了其内部所有点的值。
+
 </KnowledgeCard>
 
 ---

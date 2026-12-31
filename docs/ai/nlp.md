@@ -2,11 +2,8 @@
 title: 自然语言处理 (NLP)：从统计语言模型到大语言模型
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import CodeCollapse from "@site/src/components/CodeCollapse";
-import { MessageSquare, Languages, Database, Search } from 'lucide-react';
 
-# <Languages className="inline-block mr-2 mb-1" /> 自然语言处理 (NLP)
+# <Languages class="inline-block mr-2 mb-1" /> 自然语言处理 (NLP)
 
 > **“NLP 的核心是将离散的符号转换为连续的概率空间。”** 本章节系统化梳理了从统计方法到现代大模型（LLM）的演进逻辑。
 
@@ -56,6 +53,7 @@ $$P(x_1, \dots, x_n) = \prod_{i=1}^n P(x_i | x_1, \dots, x_{i-1})$$
 手动实现一个基于频率的 2-gram 语言模型。
 
 <CodeCollapse title="C++ 实现：Bigram 语言模型模拟" language="cpp">
+
 
 ```cpp
 #include <iostream>

@@ -2,7 +2,6 @@
 title: 平面几何与逻辑证明 (Plane Geometry & Proof)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 平面几何与逻辑证明 (Plane Geometry & Proof)
 
@@ -21,11 +20,13 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - **结论 (Conclusion)**：逻辑推导的结果。
 
 <KnowledgeCard type="code" title="推理链示例">
+
 **目标**：证明 $L_1 \parallel L_2$。
 1. $\because \angle 1 = \angle 2$（已知）
 2. 又 $\because \angle 2 = \angle 3$（对顶角相等）
 3. $\therefore \angle 1 = \angle 3$（等量代换）
 4. $\therefore L_1 \parallel L_2$（内错角相等，两直线平行）
+
 </KnowledgeCard>
 
 ## 2. 三角形的全等与相似
@@ -48,9 +49,11 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 3.  **反证法 (Proof by Contradiction)**：假设结论不成立，推导出矛盾。
 
 <KnowledgeCard type="tip" title="辅助线 (Auxiliary Lines)">
+
 辅助线是沟通已知与未知的桥梁。常见策略：
 - 看到中点，考虑 **中位线** 或 **倍长中线**。
 - 看到角平分线，考虑 **轴对称反射** 或 **作垂线**。
+
 </KnowledgeCard>
 
 ## 4. 启发式练习

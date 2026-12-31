@@ -2,15 +2,13 @@
 title: 后缀结构：SAM 与 SA
 ---
 
-import { Layers, GitBranch, Cpu, Search, Share2, Box, Zap, Info, ShieldCheck, Target, Activity } from 'lucide-react';
-import CodeCollapse from '@site/src/components/CodeCollapse';
 
 # 后缀结构：后缀自动机与后缀数组
 
-<div className="flex gap-2 mb-6">
-  <span className="badge badge--primary"><Layers size={14} className="mr-1" /> Suffix Structure</span>
-  <span className="badge badge--success"><ShieldCheck size={14} className="mr-1" /> $O(N)$ Construction</span>
-  <span className="badge badge--info"><Activity size={14} className="mr-1" /> Endpos Theory</span>
+<div class="flex gap-2 mb-6">
+  <span class="badge badge--primary"><Layers size="14" class="mr-1" /> Suffix Structure</span>
+  <span class="badge badge--success"><ShieldCheck size="14" class="mr-1" /> $O(N)$ Construction</span>
+  <span class="badge badge--info"><Activity size="14" class="mr-1" /> Endpos Theory</span>
 </div>
 
 后缀结构是字符串算法的巅峰。本章深入探讨**后缀自动机 (SAM)** 与 **后缀数组 (SA)**，它们能在 $O(N)$ 时间内提取字符串的全局子串拓扑与序信息。
@@ -52,6 +50,7 @@ SAM 的状态图（DAWG）是一个 DAG，其拓扑序具有重要意义：
 ## 3. 算法实现
 
 <CodeCollapse title="SAM 增量构建与拓扑排序 (C++)" language="cpp">
+
 
 ```cpp
 struct SAM {

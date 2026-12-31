@@ -3,7 +3,6 @@ title: 连通性 (Connectedness)
 description: 拓扑空间是否“连在一起”，介值定理的拓扑基础。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 连通性 (Connectedness)
 
@@ -38,8 +37,10 @@ $X$ 中连接 $x, y$ 的一条路径是指连续映射 $f: [0, 1] \to X$ 满足 
 如果 $X$ 中任意两点间都存在路径，则称 $X$ 是**路径连通的**。
 
 <KnowledgeCard type="warning" title="路径连通 vs 连通">
+
 **路径连通 $\implies$ 连通**。
 但反之不真。最著名的反例是 **拓扑学家的正弦曲线 (Topologist's Sine Curve)**。
+
 </KnowledgeCard>
 
 ---

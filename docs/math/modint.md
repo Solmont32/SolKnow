@@ -2,20 +2,13 @@
 title: 模运算与同余系统 (Modular Arithmetic)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { motion } from 'framer-motion';
-import { Hash, Zap, ShieldCheck, Scale, Cpu, Binary } from 'lucide-react';
 
 # 模运算与同余系统
 
-<motion.div
-initial={{ opacity: 0, y: 20 }}
-animate={{ opacity: 1, y: 0 }}
-transition={{ duration: 0.5 }}
-className="text-gray-600 dark:text-gray-400 mb-8">
+
 
 模运算（Modular Arithmetic）是数论的基础，也是现代密码学和计算机科学的基石。它不仅定义了整数集合上的等价关系，还通过同余类构成了环与域的代数结构。
-</motion.div>
+
 
 ---
 
@@ -126,12 +119,7 @@ long long CRT() {
 5. 答案为 $g^X \pmod P$。
 </details>
 
-<motion.div
-initial={{ opacity: 0 }}
-whileInView={{ opacity: 1 }}
-className="mt-12 p-6 bg-purple-50 dark:bg-purple-900/20 rounded-xl border border-purple-100 dark:border-purple-800"
-
-> <Binary className="text-purple-500 mb-2" />
+ <Binary class="text-purple-500 mb-2" />
 > **大师寄语**：在模的世界里，无穷被折叠进了有限。理解逆元，就是理解如何在旋转的钟表盘上寻找退回起点的路径。
 
-</motion.div>
+

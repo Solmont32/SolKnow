@@ -3,8 +3,6 @@ title: 数理统计 (Mathematical Statistics)
 description: 统计推断的核心理论，涵盖抽样分布、参数估计、假设检验与回归分析
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
-import { Database, Target, GitBranch, TrendingUp, Calculator } from 'lucide-react';
 
 # 数理统计 (Mathematical Statistics)
 
@@ -14,22 +12,30 @@ import { Database, Target, GitBranch, TrendingUp, Calculator } from 'lucide-reac
 
 ## 知识架构
 
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-<KnowledgeCard type="info" title={<><Database className="inline-block mr-2" /> 抽样分布</>}>
+<KnowledgeCard type="info" title="抽样分布">
+
 从总体到样本的过渡。掌握 $\chi^2$ 分布、$t$ 分布、$F$ 分布的构造与性质，这是统计推断的基石。
+
 </KnowledgeCard>
 
-<KnowledgeCard type="success" title={<><Target className="inline-block mr-2" /> 参数估计</>}>
+<KnowledgeCard type="success" title="参数估计">
+
 点估计（矩估计、极大似然估计）与区间估计。评价标准：无偏性、有效性、相合性。
+
 </KnowledgeCard>
 
-<KnowledgeCard type="warning" title={<><GitBranch className="inline-block mr-2" /> 假设检验</>}>
+<KnowledgeCard type="warning" title="假设检验">
+
 显著性检验原理、正态总体参数检验、拟合优度检验。理解第一类与第二类错误。
+
 </KnowledgeCard>
 
-<KnowledgeCard type="tip" title={<><TrendingUp className="inline-block mr-2" /> 回归分析</>}>
+<KnowledgeCard type="tip" title="回归分析">
+
 一元与多元线性回归、最小二乘估计、模型诊断与预测。
+
 </KnowledgeCard>
 
 </div>

@@ -2,8 +2,6 @@
 title: 代码生成 (Code Generation)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Cpu, MemoryStick, Layers, Settings } from 'lucide-react';
 
 # 代码生成
 

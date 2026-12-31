@@ -2,7 +2,6 @@
 title: 整式方程 (Polynomial Equations)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 整式方程 (Polynomial Equations)
 
@@ -15,7 +14,9 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 - **解法**：去分母、去括号、移项、合并同类项、系数化为 1。
 
 <KnowledgeCard type="warning" title="常见错误">
+
 去分母时，方程中不含分母的项 **也必须乘以** 最小公倍数，且分子如果是多项式应加上括号。
+
 </KnowledgeCard>
 
 ## 2. 一元二次方程 (Quadratic Equations)
@@ -45,7 +46,9 @@ $$ x_1 + x_2 = -\frac{b}{a} $$
 $$ x_1 \cdot x_2 = \frac{c}{a} $$
 
 <KnowledgeCard type="tip" title="韦达定理的应用">
+
 不解方程求两根之和、两根之积，或构造已知两根的新方程。
+
 </KnowledgeCard>
 
 ## 4. 启发式练习

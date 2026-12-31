@@ -2,16 +2,16 @@
 title: STL 深度优化与工程实践
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Cpu, Zap, Box, Layers, Settings, FastForward } from 'lucide-react';
 
 # STL 深度优化: 从通用模板到工业级性能
 
 <KnowledgeCard type="info" title="核心哲学：零成本抽象 (Zero-Cost Abstraction)">
+
 C++ STL 的设计目标是提供不比手动实现更慢的通用工具。但在算法竞赛与高频交易场景中，默认的行为（如动态分配、边界检查）往往成为瓶颈。
 - **空间局部性**: 连续内存高于一切。
 - **时间分摊**: 减少 `malloc/free` 的调用频次。
 - **内联优化**: 消除虚函数与非内联调用的开销。
+
 </KnowledgeCard>
 
 ---

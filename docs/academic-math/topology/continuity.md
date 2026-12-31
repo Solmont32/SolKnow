@@ -3,7 +3,6 @@ title: 连续映射与同胚 (Continuity & Homeomorphisms)
 description: 拓扑空间之间的“保结构”映射，连续性的拓扑本质。
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 连续映射与同胚 (Continuity & Homeomorphisms)
 
@@ -18,7 +17,9 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 设 $f: X \to Y$ 是两个拓扑空间之间的映射。称 $f$ 在 $X$ 上是**连续的**，如果对于 $Y$ 中的每一个开集 $V$，其原像 $f^{-1}(V)$ 都是 $X$ 中的开集。
 
 <KnowledgeCard type="warning" title="常见误区">
+
 连续性要求**开集的原像**是开集。注意：**开集的像**不一定是开集（例如 $f(x)=x^2$ 将 $(-1, 1)$ 映射为 $[0, 1)$）。
+
 </KnowledgeCard>
 
 ---
@@ -50,7 +51,9 @@ $f: X \to Y$ 连续 $\iff$ 对于每个 $x \in X$ 及 $f(x)$ 的任意邻域 $V$
 3. 其逆映射 $f^{-1}$ 也连续。
 
 <KnowledgeCard type="info" title="拓扑性质 (Topological Property)">
+
 由同胚保持的性质称为拓扑性质。例如：紧致性、连通性、分离公理（$T_2$ 等）。距离和长度**不是**拓扑性质。
+
 </KnowledgeCard>
 
 ---

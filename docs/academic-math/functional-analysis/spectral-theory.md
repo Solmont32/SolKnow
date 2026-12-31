@@ -3,7 +3,6 @@ title: 算子谱理论：谱分解与自伴算子 (Spectral Theory)
 description: 深入探讨线性算子的谱结构，包括自伴算子的性质、紧算子的 Riesz-Schauder 理论以及谱定理。
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 算子谱理论：谱分解与自伴算子
 
@@ -34,9 +33,11 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 在 Hilbert 空间 $H$ 中，自伴算子 ($T=T^*$) 拥有极为优美的性质，类比于对称矩阵。
 
 <KnowledgeCard type="warning" title="核心定理">
+
 1. 自伴算子的谱 $\sigma(T)$ 必落在实轴上 ($\sigma(T) \subset \mathbb{R}$)。
 2. 自伴算子的剩余谱为空集 ($\sigma_r(T) = \emptyset$)。
 3. 不同特征值的特征向量必相互正交。
+
 </KnowledgeCard>
 
 ---

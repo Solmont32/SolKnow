@@ -2,7 +2,6 @@
 title: 奥数应用题：数学建模的艺术
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 奥数应用题：数学建模的艺术
 
@@ -149,5 +148,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 3. 用一个方程闭合，再代回验证条件。
 
 <KnowledgeCard type="tip" title="应用题通关口诀">
+
 先建模，再列式；先关系，后计算；最后一定验算单位与条件。
+
 </KnowledgeCard>

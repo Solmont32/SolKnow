@@ -2,7 +2,6 @@
 title: 竞赛代数：三角与复数方法
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 竞赛代数：三角与复数方法
 
@@ -43,7 +42,9 @@ $$
 - 常用于求高次根、三角恒等式证明与等分圆问题。
 
 <KnowledgeCard type="contest" title="竞赛策略">
+
 遇到“复数 + 长度/角度”问题，先换成模与幅角；遇到“三角 + 高次幂”问题，优先考虑复指数或 De Moivre。
+
 </KnowledgeCard>
 
 ---

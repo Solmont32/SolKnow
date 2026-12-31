@@ -2,7 +2,6 @@
 title: 第二十一章 曲线积分 (Line Integrals)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 第二十一章 曲线积分
 
@@ -181,7 +180,7 @@ $$\oint_L P dx + Q dy = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\pa
 
 ## 五、 章内专题练习 (In-Chapter Exercises)
 
-:::tip 练习说明
+::: tip 练习说明
 曲线积分的解题核心在于参数化曲线以及选择合适的积分类型（路径无关性判别）。
 :::
 

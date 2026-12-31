@@ -1,10 +1,7 @@
 ---
 title: 分治理论与复杂度收敛 (Divide and Conquer)
-sidebar_position: 8
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { GitBranch, GitMerge, Calculator, Terminal, Box, Binary, Network, Zap, CheckCircle2 } from 'lucide-react';
 
 # 分治理论与复杂度收敛 (Divide and Conquer)
 
@@ -45,7 +42,9 @@ import { GitBranch, GitMerge, Calculator, Terminal, Box, Binary, Network, Zap, C
 - **Case 3**: $f(n) = \Omega(n^{\log_b a + \epsilon}) \implies T(n) = \Theta(f(n))$
 
 <KnowledgeCard type="info" title="优化核心：减小系数 a">
+
 Karatsuba 乘法通过将 $a$ 从 4 减小到 3，使大整数乘法复杂度从 $O(n^2)$ 降至 $O(n^{1.58})$。
+
 </KnowledgeCard>
 
 ---

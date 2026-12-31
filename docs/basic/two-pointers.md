@@ -1,19 +1,14 @@
 ---
 title: 双指针技巧与单调性分析 (Two Pointers)
-sidebar_position: 10
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Shuffle, MoveHorizontal, ArrowRightLeft, Target, Zap, ShieldCheck, TrendingUp } from 'lucide-react';
 
 # 双指针技巧与单调性分析 (Two Pointers)
 
-<KnowledgeCard 
-  title="双指针核心思想" 
-  icon={MoveHorizontal}
-  color="#f59e0b"
->
+<KnowledgeCard title="双指针核心思想">
+
   双指针算法是一种通过维护两个具有**单调性关系**的指针，将 $O(N^2)$ 的暴力枚举优化至 $O(N)$ 的高效技巧。
+
 </KnowledgeCard>
 
 ---

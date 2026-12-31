@@ -2,18 +2,16 @@
 title: 数据库系统 (Database Systems)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Database, Table, Lock, Zap, Search, Server, Layers, Shield } from 'lucide-react';
 
 # 数据库系统
 
 数据库系统是计算机科学中管理数据的核心技术，涵盖从数据建模、存储到查询优化的完整技术栈。
 
-<div className="flex flex-wrap gap-2 mb-6">
-  <KnowledgeCard title="关系模型" icon={<Table className="text-blue-500" />} description="基于集合论的数据组织方式" />
-  <KnowledgeCard title="事务ACID" icon={<Lock className="text-green-500" />} description="原子性、一致性、隔离性、持久性" />
-  <KnowledgeCard title="查询优化" icon={<Zap className="text-yellow-500" />} description="基于代价模型的执行计划选择" />
-  <KnowledgeCard title="索引技术" icon={<Search className="text-purple-500" />} description="B+树、哈希、倒排索引" />
+<div class="flex flex-wrap gap-2 mb-6">
+  <KnowledgeCard title="关系模型" description="基于集合论的数据组织方式" />
+  <KnowledgeCard title="事务ACID" description="原子性、一致性、隔离性、持久性" />
+  <KnowledgeCard title="查询优化" description="基于代价模型的执行计划选择" />
+  <KnowledgeCard title="索引技术" description="B+树、哈希、倒排索引" />
 </div>
 
 ## 核心知识模块

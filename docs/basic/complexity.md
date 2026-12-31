@@ -1,10 +1,7 @@
 ---
 title: 算法复杂度分析 (Complexity Analysis)
-sidebar_position: 2
 ---
 
-import { Clock, HardDrive, Zap, Binary, BarChart3, Calculator, Repeat, Layers, CheckCircle2 } from 'lucide-react';
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 算法复杂度分析 (Complexity Analysis)
 

@@ -2,8 +2,6 @@
 title: NoSQL数据库 (NoSQL Databases)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Database, Layers, Share2, Hash, FileJson, Grid } from 'lucide-react';
 
 # NoSQL数据库
 

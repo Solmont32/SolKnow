@@ -2,7 +2,6 @@
 title: 内积空间 (Inner Product Spaces)
 ---
 
-import KnowledgeCard from "@site/src/components/KnowledgeCard";
 
 # 内积空间 (Inner Product Spaces)
 
@@ -23,11 +22,13 @@ import KnowledgeCard from "@site/src/components/KnowledgeCard";
 由内积诱导的范数（长度）定义为 $\|v\| = \sqrt{\langle v, v \rangle}$。
 
 <KnowledgeCard type="warning" title="重要不等式">
+
 **Cauchy-Schwarz 不等式**：
 $$
 |\langle u, v \rangle| \le \|u\| \cdot \|v\|
 $$
 等号成立当且仅当 $u, v$ 线性相关。
+
 </KnowledgeCard>
 
 ## 2. 正交性与 Gram-Schmidt 正交化
@@ -83,7 +84,9 @@ $$
 - **Hermitian 矩阵**（复）：$A = A^*$。
 
 <KnowledgeCard type="info" title="谱定理">
+
 实对称矩阵（或 Hermitian 矩阵）的特征值全为实数，且必存在标准正交基使其对角化。
+
 </KnowledgeCard>
 
 ### 例题 2：正交对角化

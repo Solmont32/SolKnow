@@ -2,7 +2,6 @@
 title: 奥数数论全景：从整除到余数
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 奥数数论全景：从整除到余数
 
@@ -120,5 +119,7 @@ import KnowledgeCard from '@site/src/components/KnowledgeCard';
 - 余数题先判断是否能写成“公倍数 + 常数”的形式。
 
 <KnowledgeCard type="tip" title="解题顺序建议">
+
 先判定（整除/余数）再构造（设数）最后验算（代回条件）。
+
 </KnowledgeCard>

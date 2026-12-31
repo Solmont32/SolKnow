@@ -2,9 +2,6 @@
 title: 竞赛进阶策略：从 AtCoder/Codeforces 战术、高级模板库到性能优化
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import ComplexityAnalysis from '@site/src/components/ComplexityAnalysis';
-import { Trophy, Zap, Bug, Code2, Clock, ShieldCheck, Factory, Lightbulb, Brain, Gauge, Repeat, SearchCheck, Target, Layers, Cpu, Milestone, Terminal, FlaskConical, Database, Timer, Activity } from 'lucide-react';
 
 # 竞赛进阶策略：战术、模板与性能全链路
 
@@ -247,8 +244,8 @@ void update(int &rt, int l, int r, int val) {
 2.  **多维复盘**：分析赛后前十名代码，提取其工程化 Trick。
 3.  **速度即生命**：深刻理解指令级并行与内存分级。
 
-<div style={{ textAlign: 'center', marginTop: '2rem' }}>
-  <a className="button button--primary button--lg" href="/docs/cp/codeforces">
-    深入 Codeforces 战术体系 <Terminal size={20} style={{ marginLeft: '8px' }} />
+<div style="text-align: center; margin-top: 2rem">
+  <a class="button button--primary button--lg" href="/docs/cp/codeforces">
+    深入 Codeforces 战术体系 <Terminal size="20" style="margin-left: 8px" />
   </a>
 </div>

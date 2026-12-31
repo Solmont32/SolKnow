@@ -2,7 +2,6 @@
 title: 回归分析与方差分析 (Regression & ANOVA)
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
 
 # 回归分析与方差分析 (Regression & ANOVA)
 

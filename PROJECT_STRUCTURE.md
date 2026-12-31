@@ -1,8 +1,10 @@
 # SolKnow（知岛）项目结构文档
 
-> **项目定位**：基于 Docusaurus 3 构建的集成式零基础学习系统，覆盖计算机科学、系统数学及其交叉领域（算法竞赛、人工智能、信息安全、量化交易、金融）。
+> **项目定位**：基于 VitePress（Vite）构建的集成式零基础学习系统，覆盖计算机科学、系统数学及其交叉领域（算法竞赛、人工智能、信息安全、量化交易、金融）。
 >
-> **统计口径**：基于 2026-12-30 当前工作区内容统计（含尚未提交的新增/修改文档）。
+> **统计口径**：基于 2026-12-31 当前工作区内容统计。
+>
+> **迁移说明**：本站点已由 Docusaurus 3 全量迁移至 VitePress 1.6，React/MDX 内容改写为 Vue 3 单文件组件与纯 Markdown，知识图谱（Knowledge Graph）相关页面与数据已移除。
 
 ---
 
@@ -10,14 +12,14 @@
 
 | 类别 | 选型 |
 |------|------|
-| 站点框架 | Docusaurus 3.9.2（`@docusaurus/core`、`preset-classic`） |
-| UI | React 19 + TypeScript 5.6 + Vanilla CSS |
-| 动效与图标 | Framer Motion、Lucide React |
-| 知识图谱 | `react-force-graph-2d`、`d3-force` |
-| 数学公式 | `remark-math` + `rehype-katex`（KaTeX CDN 样式） |
-| 本地搜索 | `@easyops-cn/docusaurus-search-local`（已安装依赖，当前 `docusaurus.config.ts` 尚未启用插件） |
-| 代码高亮 | Prism（github / dracula 双主题，含 cpp、python、java、bash、sql、latex） |
-| 代码规范 | ESLint 9 + Prettier 3 |
+| 站点框架 | VitePress 1.6.x（内置 Vite 5） |
+| UI | Vue 3.5 单文件组件（SFC）+ TypeScript + Vanilla CSS |
+| 动效与图标 | IntersectionObserver 滚动入场、CSS 过渡、`lucide-vue-next` |
+| 数学公式 | `markdown-it-mathjax3`（VitePress `markdown.math`） |
+| 本地搜索 | VitePress 内置 `local` provider（MiniSearch） |
+| 代码高亮 | VitePress 内置 Shiki |
+| 内容格式 | 纯 Markdown（无需 MDX） |
+| 脚本工具 | `cross-env`（跨平台设置 `NODE_OPTIONS`） |
 | 自动化部署 | GitHub Actions → GitHub Pages |
 | 运行环境 | Node.js >= 20 |
 
@@ -27,12 +29,29 @@
 
 ```text
 SolKnow/
-├── docs/                       # 知识库核心（326 篇 .md/.mdx 文档）
+├── .vitepress/                 # VitePress 站点配置与主题
+│   ├── config.ts               # 站点主配置（导航、页脚、搜索、Markdown 选项）
+│   ├── sidebar.ts              # 全部侧边栏定义（TypeScript 模块）
+│   └── theme/
+│       ├── index.ts            # 主题入口：全局注册组件与图标
+│       ├── style.css           # 全局样式（由原 Docusaurus custom.css 迁移）
+│       ├── components/         # Vue 单文件组件
+│       │   ├── KnowledgeCard.vue
+│       │   ├── CodeCollapse.vue
+│       │   ├── ComplexityAnalysis.vue
+│       │   ├── BilibiliEmbed.vue
+│       │   ├── EpsilonDeltaVisualizer.vue
+│       │   ├── HomePage.vue    # 首页
+│       │   ├── VideosPage.vue  # 视频页
+│       │   └── icons.ts        # 60 个 lucide 图标统一导出
+│       └── composables/
+│           └── useReveal.ts    # 滚动进入视口的淡入上移动画
+├── docs/                       # 知识库核心（326 篇 .md）
 │   ├── intro.md                # 知识库总入口
 │   ├── academic-math/          # 系统数学（154 篇）
 │   ├── cs/                     # 计算机科学（53 篇）
 │   ├── quant/                  # 量化交易（27 篇）
-│   ├── ds/                     # 数据结构（13 篇，含 stl/map-set.mdx）
+│   ├── ds/                     # 数据结构（13 篇）
 │   ├── basic/                  # 基础算法（10 篇）
 │   ├── finance/                # 金融（10 篇）
 │   ├── graph/                  # 图论（10 篇）
@@ -45,33 +64,32 @@ SolKnow/
 │   ├── infosec/                # 信息安全（4 篇）
 │   ├── search/                 # 搜索与启发式（2 篇）
 │   └── resources/              # 资源导航（1 篇）
-├── blog/                       # 博客文章与作者/标签配置
-├── src/
-│   ├── components/             # 自定义 React 组件
-│   ├── data/                   # 知识图谱数据
-│   ├── css/                    # 全局样式
-│   └── pages/                  # 独立页面（首页、图谱、视频、Markdown 页）
-├── static/                     # 静态资源（图片、favicon、.nojekyll）
+├── blog/                       # 博客文章（2 篇正文 + index.md 索引页）
+├── index.md                    # 站点首页（挂载 HomePage 组件）
+├── videos.md                   # 视频页（挂载 VideosPage 组件）
+├── public/                     # 静态资源（原 static/，构建时原样拷贝）
+│   ├── .nojekyll               # GitHub Pages 所需
+│   └── img/                    # favicon.ico、logo.svg
 ├── textbook/                   # PDF 教材（数学分析上下册）
-├── build/                      # 生产构建产物（git 忽略）
-├── .docusaurus/                # Docusaurus 缓存与生成文件（git 忽略）
+├── .vitepress/dist/            # 生产构建产物（git 忽略）
+├── .vitepress/cache/           # 构建缓存（git 忽略）
 ├── node_modules/               # 依赖目录（git 忽略）
 ├── .github/workflows/          # GitHub Actions 部署工作流
 ├── .claude/                    # Claude Code 本地设置
 ├── .gemini/                    # Gemini 工具设置
 ├── har_and_cookies/            # 自动化工具的会话与密钥数据
-├── docusaurus.config.ts        # 站点主配置
-├── sidebars.ts                 # 文档侧边栏配置
 ├── package.json                # 依赖与脚本
-├── tsconfig.json               # TypeScript 配置
-├── eslint.config.js            # ESLint 配置
+├── tsconfig.json               # TypeScript 配置（编辑器体验）
 ├── .prettierrc                 # Prettier 配置
+├── build_output.log            # 构建输出的重定向日志
 ├── infinite_runner.ps1         # 自动化任务循环脚本
 ├── runner_config.json          # 自动化运行参数
 ├── ADVICES.md / GEMINI.md      # 项目风格与规范指引
 ├── TASKS.md / AUTOMATION_LOG.md# 自动化任务清单与日志
-└── PROJECT_ANALYSIS.md         # 早期项目分析报告
+└── PROJECT_ANALYSIS.md         # 早期项目分析报告（已过时）
 ```
+
+> VitePress 的站点根目录为仓库根目录，因此 `docs/`、`blog/` 保留原目录名，路由 `/docs/xxx`、`/blog/xxx` 与迁移前保持一致。
 
 ---
 
@@ -79,13 +97,13 @@ SolKnow/
 
 | 文件 | 作用 |
 |------|------|
-| `docusaurus.config.ts` | 站点标题、URL（`/SolKnow/`）、导航栏（知识库/资源导航/知识图谱/博客/视频）、页脚、KaTeX、代码高亮、文档编辑链接等配置 |
-| `sidebars.ts` | 定义 8 个侧边栏：`algoSidebar`、`mathSidebar`、`csSidebar`、`aiSidebar`、`infosecSidebar`、`quantSidebar`、`financeSidebar`、`resourceSidebar`，控制各领域的层级与排序 |
-| `package.json` | 依赖清单与 npm 脚本 |
-| `tsconfig.json` | TypeScript 编译配置（继承 `@docusaurus/tsconfig`） |
-| `eslint.config.js` / `.eslintrc.js` | 代码检查规则（两份配置并存，`npm run lint` 走 ESLint 9 flat config） |
+| `.vitepress/config.ts` | 站点标题、`base: '/SolKnow/'`、导航栏（知识库/资源导航/博客/视频）、页脚、本地搜索、`markdown.math` 与容器标签、`srcExclude` 排除仓库根目录的说明类 Markdown |
+| `.vitepress/sidebar.ts` | 全部侧边栏分组与排序（TypeScript 模块，导出 `sidebar`） |
+| `.vitepress/theme/index.ts` | 主题入口：继承默认主题，`enhanceApp` 中注册 6 个业务组件与 60 个图标组件 |
+| `package.json` | 依赖清单与 npm 脚本（`dev`/`start`/`build`/`preview`） |
+| `tsconfig.json` | TypeScript 编译配置（仅用于编辑器体验，`noEmit`） |
 | `.prettierrc` | 代码格式化规则（单引号、分号、2 空格、printWidth 100） |
-| `.gitignore` | 忽略 `node_modules`、`build`、`.docusaurus`、`*.log`、`.claude/` 等 |
+| `.gitignore` | 忽略 `node_modules`、`.vitepress/dist`、`.vitepress/cache`、`*.log`、`.claude/` 等 |
 | `runner_config.json` | 自动化脚本参数：检查间隔 60s、同步冷却 10s、日志/任务文件、重试策略（3 次 / 5s） |
 
 ---
@@ -155,56 +173,46 @@ docs/cs/
 - `finance/`（10 篇）：金融，含 `basics/`、`markets/`、`investment/`、`equity/`、`fixed-income/`、`derivatives/`、`corporate/`、`behavioral/`、`math/`。
 - `resources/`（1 篇）：资源导航。
 
-### 4.5 侧边栏与文档一致性
-
-- `sidebars.ts` 共引用 **303** 个文档 ID，全部能在 `docs/` 下找到对应文件（无失效引用）。
-- **23 篇文档未出现在任何侧边栏**中（不配置 `sidebarPath` 时会生成 `/docs/<path>` 路由但无法从导航进入）：
-  - `academic-math/probability/` 下 9 篇：`index`、`events`、`discrete-rv`、`continuous-rv`、`characteristic-functions`、`limit-theorems`、`parameter-estimation`、`hypothesis-testing`、`sampling-distributions`
-  - `academic-math/statistics/` 下 5 篇：`index`、`estimation`、`hypothesis-testing`、`regression`、`sampling`
-  - `academic-math/numerical-analysis/` 下 2 篇：`linear-systems`、`ode`
-  - `basic/` 下 2 篇：`discretization`、`divide-and-conquer`
-  - 其余 5 篇：`ds/scanning-line`、`math/index`、`math/matrix-fast-pow`、`math/modint`、`string/suffix-structure`
-- 侧边栏中仅 **20 篇**文档带 `sidebar_position` front matter，其余依赖 `sidebars.ts` 中的显式顺序。
-- `docs/` 中 `mdx` 文件仅 1 篇：`ds/stl/map-set.mdx`。
-
 ---
 
-## 5. `src/` 源码结构
+## 5. `.vitepress/` 站点源码
 
-### 5.1 页面 `src/pages/`
+### 5.1 页面
 
 | 文件 | 路由 | 说明 |
 |------|------|------|
-| `index.tsx` + `index.module.css` | `/` | 站点首页（Framer Motion 动效 + Lucide 图标） |
-| `graph.tsx` | `/graph` | 知识图谱页面，挂载 `KnowledgeGraph` 组件 |
-| `videos.tsx` | `/videos` | 视频专栏汇总页，内置 2 条视频数据（`docPath` + `bvid`） |
-| `markdown-page.md` | `/markdown-page` | Markdown 独立页面 |
+| `index.md` | `/` | 站点首页，`layout: page`，挂载 `<HomePage />` |
+| `videos.md` | `/videos` | 视频专栏汇总页，挂载 `<VideosPage />` |
+| `blog/index.md` | `/blog/` | 博客索引页 |
+| `docs/**/*.md` | `/docs/...` | 知识库文档（由 `sidebar.ts` 组织导航） |
 
-### 5.2 组件 `src/components/`
+### 5.2 组件 `.vitepress/theme/components/`
 
-| 组件 | 行数 | 文档中调用次数 | 说明 |
-|------|-----:|---------------:|------|
-| `KnowledgeCard.tsx` | 241 | 247 | 知识卡片（`type`/`title` 属性），全站最高频组件 |
-| `KnowledgeGraph.tsx` | 434 | — | 知识图谱可视化（2D 力导向图） |
-| `CodeCollapse.tsx` | 103 | 32 | 可折叠代码块 |
-| `ComplexityAnalysis.tsx` | 177 | 3 | 复杂度分析展示 |
-| `BilibiliEmbed.tsx` | 99 | 3 | 嵌入 B 站视频（`bvid`），用于 `docs/intro.md`、`docs/ds/index.md`、`docs/ds/stl/map-set.mdx` |
-| `EpsilonDeltaVisualizer.tsx` | 285 | 1 | ε-δ 语言交互可视化（用于 `academic-math/analysis/function-limits.md`） |
+| 组件 | 说明 |
+|------|------|
+| `KnowledgeCard.vue` | 知识卡片（`type`/`title`/`collapsible`/`defaultOpen`），全站最高频组件 |
+| `CodeCollapse.vue` | 可折叠代码块 |
+| `ComplexityAnalysis.vue` | 复杂度分析展示 |
+| `BilibiliEmbed.vue` | 嵌入 B 站视频（`bvid`） |
+| `EpsilonDeltaVisualizer.vue` | ε-δ 语言交互可视化 |
+| `HomePage.vue` | 首页（特性网格 + 学习路线，滚动入场动画） |
+| `VideosPage.vue` | 视频页（复用 `BilibiliEmbed`） |
+| `icons.ts` | 统一导出 60 个 `lucide-vue-next` 图标，供正文内联使用 |
 
-> 文档通过 `import X from '@site/src/components/X'` 引入组件，共 208 篇文档引用了自定义组件。
+> 组件在 `theme/index.ts` 的 `enhanceApp` 中全局注册，文档内直接书写 `<KnowledgeCard>…</KnowledgeCard>` 即可，无需逐文件 `import`。
 
-### 5.3 数据与样式
+### 5.3 组合式函数与样式
 
-- `src/data/graphData.ts`（331 行）：知识图谱的节点与连线数据，包含 **68 个节点**（`domain` 8、`category` 25、`doc` 35）与 **90 条连线**。
-- `src/css/custom.css`（199 行）：全局样式（玻璃拟态导航、卡片阴影、首页光晕等）。
+- `.vitepress/theme/composables/useReveal.ts`：基于 `IntersectionObserver` 的一次性淡入上移动画。
+- `.vitepress/theme/style.css`：全局样式，使用 VitePress 设计令牌（`--vp-c-brand-1`、`--vp-c-bg-soft`、`--vp-c-text-1/2/3` 等）。
 
 ---
 
 ## 6. 静态资源与内容
 
-- `static/img/`：logo（`logo.svg`）、favicon（`favicon.ico`）、社交卡片图（`docusaurus-social-card.jpg`）、占位插画（`docusaurus.png`、`undraw_docusaurus_*.svg`）。
-- `static/.nojekyll`：GitHub Pages 部署所需。
-- `blog/`：博客文章 2 篇（`2026-02-08-hello.md`、`2026-03-07-major-upgrade.md`），配置 `authors.yml`、`tags.yml`。
+- `public/img/`：logo（`logo.svg`）、favicon（`favicon.ico`）。
+- `public/.nojekyll`：GitHub Pages 部署所需。
+- `blog/`：博客文章 2 篇（`2026-02-08-hello.md`、`2026-03-07-major-upgrade.md`）+ `index.md` 索引页。
 - `textbook/`：2 本 PDF 教材（《数学分析》第五版 上/下册，华东师范大学版，含书签）。
 
 ---
@@ -213,7 +221,7 @@ docs/cs/
 
 ### 7.1 GitHub Actions
 
-`.github/workflows/deploy.yml`：推送到 `main` 分支或手动触发时，使用 Node 24 执行 `npm ci` → `npm run build`（`NODE_OPTIONS=--max-old-space-size=6144`、`DOCUSAURUS_SSR_CONCURRENCY=1`），再通过 `actions/deploy-pages@v4` 发布到 GitHub Pages（并发组 `pages`，自动取消进行中的任务）。
+`.github/workflows/deploy.yml`：推送到 `main` 分支或手动触发时，使用 Node 执行 `npm ci` → `npm run build`（`NODE_OPTIONS=--max-old-space-size=6144`），上传 `.vitepress/dist` 并通过 `actions/deploy-pages@v4` 发布到 GitHub Pages（并发组 `pages`，自动取消进行中的任务）。
 
 ### 7.2 本地自动化脚本
 
@@ -227,15 +235,10 @@ docs/cs/
 ## 8. 常用命令
 
 ```bash
-npm start            # 启动本地开发服务器
-npm run build        # 生产构建（6GB 内存上限）
-npm run serve        # 本地预览构建产物
-npm run clear        # 清除 Docusaurus 缓存
-npm run clean-build  # 清除缓存后重新构建
-npm run typecheck    # TypeScript 全量类型检查
-npm run lint         # ESLint 检查 src 下代码
-npm run format       # Prettier 格式化
-npm run deploy       # Docusaurus 部署命令
+npm run dev      # 启动本地开发服务器（vitepress dev）
+npm start        # 同 dev
+npm run build    # 生产构建（6GB 内存上限，输出到 .vitepress/dist）
+npm run preview  # 本地预览构建产物
 ```
 
 ---
@@ -258,16 +261,17 @@ npm run deploy       # Docusaurus 部署命令
 | `docs/search/` | 2 |
 | `docs/resources/` | 1 |
 | `docs/intro.md` | 1 |
-| **合计** | **326** |
+| **`docs/` 合计** | **326** |
+| `blog/` | 3 |
 
 ---
 
 ## 10. 已知结构性问题（供后续治理参考）
 
-1. **23 篇文档未挂载到侧边栏**：`academic-math/probability/`、`academic-math/statistics/`、`academic-math/numerical-analysis/` 及部分 `basic/`、`math/`、`ds/`、`string/` 文档，用户无法从导航到达。
+1. **部分文档未挂载到侧边栏**：`academic-math/probability/`、`academic-math/statistics/`、`academic-math/numerical-analysis/` 及部分 `basic/`、`math/`、`ds/`、`string/` 文档，用户无法从导航到达。
 2. **`ds/scanning-line.md` 与 `geometry/scanning-line.md` 主题重复**，且前者未在侧边栏出现。
-3. **搜索插件未启用**：`@easyops-cn/docusaurus-search-local` 已安装但 `docusaurus.config.ts` 未配置 `themes`，站点当前无本地搜索。
-4. **两份 ESLint 配置并存**：`.eslintrc.js`（旧版）与 `eslint.config.js`（flat config）规则重复，建议保留其一。
+3. **`sidebar.ts` 头部注释声明“由 `scripts/gen-sidebar.mjs` 自动生成”，但仓库中不存在该脚本**，侧边栏实际需手动维护。
+4. **组件内 Markdown 的缩进陷阱**：VitePress 中，自定义组件的 Slot 内容若在空行后缩进 ≥ 4 个空格，会被 Markdown 解析为缩进代码块，导致组件闭合标签被吞入代码块。修改 `KnowledgeCard` 等组件的书写格式时需保持缩进 < 4 空格。
 5. **敏感文件目录 `har_and_cookies/` 未在 `.gitignore` 中**，包含密钥文件，存在误提交风险。
-6. **`videos.tsx` 中 `bvid` 为占位值**（`BV1xxxxxxxx`），视频页尚无真实视频。
-7. **`PROJECT_ANALYSIS.md` 已过时**（仍描述 React 18、`HomepageFeatures/` 等早期结构）。
+6. **`VideosPage.vue` 中 `bvid` 为占位值**（`BV1xxxxxxxx`），视频页尚无真实视频。
+7. **`PROJECT_ANALYSIS.md` 已过时**（仍描述 Docusaurus / React 结构）。

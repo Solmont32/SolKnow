@@ -1,17 +1,16 @@
 ---
 title: 扫描线技巧 (Scanning Line)
-sidebar_position: 9
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { MoveRight, LayoutTemplate, BoxSelect, Maximize, Activity, Calculator, MousePointer2, Cuboid } from 'lucide-react';
 
 # 扫描线技巧 (Scanning Line): 降维打击的代数实现
 
 <KnowledgeCard type="info" title="核心思想：空间到时间的转换">
+
 **扫描线（Scanning Line）** 是一种将 $d$ 维几何问题转化为 $d-1$ 维动态维护问题的通用范式。
 - **几何变换**: 想象一条直线（或平面）在空间中扫过，并在特定的**事件点 (Events)** 停止。
 - **代数本质**: 维护区间权值的动态积分 $ \int L(x) dx $。线段树作为积分器，在 $O(\log N)$ 时间内处理离散事件。
+
 </KnowledgeCard>
 
 ---

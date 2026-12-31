@@ -1,19 +1,14 @@
 ---
 title: 前缀和与差分 (Prefix Sum & Difference)
-sidebar_position: 5
 ---
 
-import KnowledgeCard from '@site/src/components/KnowledgeCard';
-import { Layers, Shuffle, Maximize, Target, Grid, Ruler } from 'lucide-react';
 
 # 前缀和与差分 (Prefix Sum & Difference)
 
-<KnowledgeCard 
-  title="离散微积分视角" 
-  icon={Layers}
-  color="#ef4444"
->
+<KnowledgeCard title="离散微积分视角">
+
   前缀和与差分是处理**区间贡献**与**区间修改**的对称算子。在离散数学中，它们分别对应于连续数学中的**积分 (Integral)** 与 **导数 (Derivative)**。
+
 </KnowledgeCard>
 
 ---
