@@ -243,6 +243,7 @@ const year = new Date().getFullYear();
   position: relative;
   margin: 0 0 1.5rem;
   font-size: 4.5rem;
+  line-height: 1.1;
   font-weight: 900;
   letter-spacing: -0.02em;
   background: linear-gradient(135deg, var(--vp-c-brand-1) 0%, #0ea5e9 100%);
@@ -298,6 +299,7 @@ const year = new Date().getFullYear();
 .section-title {
   margin: 0 0 4rem;
   font-size: 2.8rem;
+  line-height: 1.2;
   font-weight: 800;
   letter-spacing: -0.01em;
   text-align: center;
@@ -343,6 +345,7 @@ const year = new Date().getFullYear();
 .feature-title {
   margin: 0 0 1rem;
   font-size: 1.5rem;
+  line-height: 1.35;
   font-weight: 800;
   border: none;
 }
@@ -401,6 +404,7 @@ const year = new Date().getFullYear();
 .roadmap-header h4 {
   margin: 0;
   font-size: 1.25rem;
+  line-height: 1.3;
   font-weight: 800;
   border: none;
 }

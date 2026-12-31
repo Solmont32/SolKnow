@@ -152,6 +152,7 @@ const { el, revealed } = useReveal();
   position: relative;
   margin: 0 0 1.5rem;
   font-size: 3.5rem;
+  line-height: 1.15;
   font-weight: 900;
   letter-spacing: -0.02em;
   background: linear-gradient(135deg, var(--vp-c-brand-1) 0%, #0ea5e9 100%);
@@ -235,6 +236,7 @@ const { el, revealed } = useReveal();
 .video-card h3 {
   margin: 0 0 1rem;
   font-size: 1.5rem;
+  line-height: 1.35;
   font-weight: 800;
   border: none;
 }
