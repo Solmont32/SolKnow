@@ -48,7 +48,7 @@ SolKnow 不仅仅是一个文档库，它是一个**知识路由器**。我们�
 - **Interaction**: IntersectionObserver 滚动入场 + CSS 过渡
 - **Icons**: [Lucide Vue Next](https://lucide.dev/)
 - **Math**: MathJax（`markdown-it-mathjax3` 公式渲染）
-- **Automation**: GitHub Actions + SolKnow Pulse Runner (v2.6)
+- **CI/CD**: GitHub Actions 自动构建并部署至 GitHub Pages
 
 ---
 

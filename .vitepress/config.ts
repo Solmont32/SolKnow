@@ -9,16 +9,7 @@ export default defineConfig({
 
   // 站点内容位于仓库根目录下的 docs/ 与 blog/，路由分别为 /docs/xxx 与 /blog/xxx。
   // srcExclude 用于排除仓库根目录中仅作说明、不参与站点渲染的 Markdown。
-  srcExclude: [
-    'Auto_Run.md',
-    'AUTOMATION_LOG.md',
-    'ERROR_LOG.md',
-    'GEMINI.md',
-    'Model_Change.md',
-    'PROJECT_STRUCTURE.md',
-    'README.md',
-    'TASKS.md',
-  ],
+  srcExclude: ['PROJECT_STRUCTURE.md', 'README.md'],
 
   // 失效链接仅告警，不中断构建
   ignoreDeadLinks: true,

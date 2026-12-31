@@ -74,21 +74,13 @@ SolKnow/
 ├── .vitepress/cache/           # 构建缓存（git 忽略）
 ├── node_modules/               # 依赖目录（git 忽略）
 ├── .github/workflows/          # GitHub Actions 部署工作流
-├── .claude/                    # Claude Code 本地设置（git 忽略）
-├── .gemini/                    # Gemini 工具设置
 ├── .workbuddy-ai/              # 协作工具本地记忆（未提交）
 ├── har_and_cookies/            # 自动化工具会话与密钥数据（git 忽略）
 ├── package.json                # 依赖与脚本
 ├── tsconfig.json               # TypeScript 配置（编辑器体验）
 ├── .prettierrc                 # Prettier 配置
-├── build_output.log            # 构建输出日志（git 忽略）
-├── infinite_runner.ps1         # 自动化任务循环脚本
-├── runner_config.json          # 自动化运行参数
-├── GEMINI.md / Model_Change.md # AI 工具规范与模型变更记录
-├── Auto_Run.md                 # 自动化启动命令
-├── TASKS.md                    # 自动化任务清单
-├── AUTOMATION_LOG.md           # 自动化运行日志
-└── ERROR_LOG.md                # 自动化错误日志
+├── README.md                   # 项目说明（不参与站点渲染）
+└── PROJECT_STRUCTURE.md        # 本文件：项目结构文档（不参与站点渲染）
 ```
 
 > VitePress 的站点根目录为仓库根目录，`docs/`、`blog/` 直接映射为 `/docs/xxx`、`/blog/xxx` 路由。
@@ -105,8 +97,7 @@ SolKnow/
 | `package.json` | 依赖清单与 npm 脚本（`dev`/`start`/`build`/`preview`） |
 | `tsconfig.json` | TypeScript 编译配置（仅用于编辑器体验，`noEmit`） |
 | `.prettierrc` | 代码格式化规则（单引号、分号、2 空格、printWidth 100） |
-| `.gitignore` | 忽略 `node_modules`、`.vitepress/dist`、`.vitepress/cache`、`*.log`、`.claude/`、`har_and_cookies/` 等 |
-| `runner_config.json` | 自动化脚本参数：检查间隔 60s、同步冷却 10s、日志/任务文件、重试策略（3 次 / 5s） |
+| `.gitignore` | 忽略 `node_modules`、`.vitepress/dist`、`.vitepress/cache`、`*.log`、`har_and_cookies/` 等 |
 
 ---
 
@@ -223,7 +214,7 @@ docs/cs/
 
 > ⚠️ 项目**未安装 Tailwind**，也不存在 `tailwind.config.*` / `postcss.config.*`，因此 `flex`、`grid-cols-2`、`mb-4`、`text-gray-600` 等类名不会生效；`row`、`col--6`、`button button--primary`、`badge--success` 等 Infima 类名在 VitePress 下同样无样式。
 
-> 📌 `BilibiliEmbed` 组件外层需包裹 `bilibili-embed-inner` 类，以启用统一的悬停反馈（见 `GEMINI.md` 约定）。
+> 📌 `BilibiliEmbed` 组件外层需包裹 `bilibili-embed-inner` 类，以启用统一的悬停反馈。
 
 
 ---
@@ -243,12 +234,10 @@ docs/cs/
 
 `.github/workflows/deploy.yml`：推送到 `main` 分支或手动触发时，使用 Node 执行 `npm ci` → `npm run build`（`NODE_OPTIONS=--max-old-space-size=6144`），上传 `.vitepress/dist` 并通过 `actions/deploy-pages@v5` 发布到 GitHub Pages（并发组 `pages`，自动取消进行中的任务）。
 
-### 7.2 本地自动化脚本
+### 7.2 仓库精简
 
-- `infinite_runner.ps1`：PowerShell 自动化循环脚本，读取 `runner_config.json`。
-- `TASKS.md`：任务清单；`AUTOMATION_LOG.md`：运行日志；`ERROR_LOG.md`：错误记录；`Auto_Run.md`：启动命令。
 - `har_and_cookies/`：自动化工具会话与密钥数据，已加入 `.gitignore` 并取消 git 跟踪（历史提交中仍含密钥，建议轮换作废）。
-- `.claude/settings.local.json`、`.gemini/settings.json`：各 AI 工具的项目级设置（`.claude/`、`har_and_cookies/` 已被 `.gitignore` 忽略）。
+- 已删除全部自动化运行器遗留：`infinite_runner.ps1`、`runner_config.json`、`Auto_Run.md`、`TASKS.md`、`AUTOMATION_LOG.md`、`ERROR_LOG.md`、`Model_Change.md`、`GEMINI.md`、`.codex_runner.lock`、`.claude/`、`.gemini/`。
 
 ---
 
