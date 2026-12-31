@@ -24,18 +24,18 @@ description: 以 ADT 形式化定义、不变量与操作契约为核心的数�
     <h3><BookOpen class="solknow-icon" /> 理论主线（本页）</h3>
     <p>ADT 公理化定义、平衡不变量证明、下界与均摊分析。</p>
     <ul>
-      <li><a href="/docs/ds/index">数据结构实战总览</a></li>
-      <li><a href="/docs/ds/stl/index">STL 概览与容器选型</a></li>
-      <li><a href="/docs/ds/persistent-structure">可持久化结构：路径复制</a></li>
+      <li><a href="../../ds/index">数据结构实战总览</a></li>
+      <li><a href="../../ds/stl/index">STL 概览与容器选型</a></li>
+      <li><a href="../../ds/persistent-structure">可持久化结构：路径复制</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Terminal class="solknow-icon" /> 实战主线（竞赛板块）</h3>
     <p>可直接落地的模板、常数优化与对拍技巧。</p>
     <ul>
-      <li><a href="/docs/ds/segtree">线段树 (Segment Tree)</a></li>
-      <li><a href="/docs/ds/fenwick">树状数组 (Fenwick Tree)</a></li>
-      <li><a href="/docs/ds/balanced-tree">平衡树 (Balanced Tree)</a></li>
+      <li><a href="../../ds/segtree">线段树 (Segment Tree)</a></li>
+      <li><a href="../../ds/fenwick">树状数组 (Fenwick Tree)</a></li>
+      <li><a href="../../ds/balanced-tree">平衡树 (Balanced Tree)</a></li>
     </ul>
   </div>
 </div>
@@ -44,17 +44,17 @@ description: 以 ADT 形式化定义、不变量与操作契约为核心的数�
   <div class="solknow-col">
     <h3><Layers class="solknow-icon" /> 关联实战页面（一）</h3>
     <ul>
-      <li><a href="/docs/ds/heap">堆与优先队列</a></li>
-      <li><a href="/docs/ds/monotonic">单调栈与单调队列</a></li>
-      <li><a href="/docs/ds/trie">字典树 (Trie)</a></li>
+      <li><a href="../../ds/heap">堆与优先队列</a></li>
+      <li><a href="../../ds/monotonic">单调栈与单调队列</a></li>
+      <li><a href="../../ds/trie">字典树 (Trie)</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Layers class="solknow-icon" /> 关联实战页面（二）</h3>
     <ul>
-      <li><a href="/docs/ds/dsu">并查集 (DSU)</a></li>
-      <li><a href="/docs/ds/st">Sparse Table (ST 表)</a></li>
-      <li><a href="/docs/ds/scanning-line">扫描线技巧</a></li>
+      <li><a href="../../ds/dsu">并查集 (DSU)</a></li>
+      <li><a href="../../ds/st">Sparse Table (ST 表)</a></li>
+      <li><a href="../../ds/scanning-line">扫描线技巧</a></li>
     </ul>
   </div>
 </div>

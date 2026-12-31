@@ -17,7 +17,7 @@ title: 字符串算法 (String Algorithms)
     </div>
     <p class="solknow-text-sm solknow-muted">从 $O(nm)$ 的暴力匹配到 $O(n)$ 的 KMP 算法，深入理解前缀函数、势能分析以及 **Weak Periodicity Lemma**。</p>
     <div class="solknow-mt">
-      <a href="/docs/string/kmp" class="solknow-blue solknow-hover-underline solknow-text-sm solknow-medium">进入 KMP 专题 →</a>
+      <a href="./kmp" class="solknow-blue solknow-hover-underline solknow-text-sm solknow-medium">进入 KMP 专题 →</a>
     </div>
   </div>
 
@@ -28,7 +28,7 @@ title: 字符串算法 (String Algorithms)
     </div>
     <p class="solknow-text-sm solknow-muted">利用回文串的对称性，Manacher 算法可以在线性时间内提取所有最长回文子串，掌握回文半径与对称中心的关系。</p>
     <div class="solknow-mt">
-      <a href="/docs/string/manacher" class="solknow-purple solknow-hover-underline solknow-text-sm solknow-medium">进入 Manacher 专题 →</a>
+      <a href="./manacher" class="solknow-purple solknow-hover-underline solknow-text-sm solknow-medium">进入 Manacher 专题 →</a>
     </div>
   </div>
 
@@ -39,7 +39,7 @@ title: 字符串算法 (String Algorithms)
     </div>
     <p class="solknow-text-sm solknow-muted">字符串哈希是 $O(1)$ 判定子串相等的利器，理解生日悖论下的碰撞概率评估与双哈希防御策略。</p>
     <div class="solknow-mt">
-      <a href="/docs/string/hashing" class="solknow-amber solknow-hover-underline solknow-text-sm solknow-medium">进入哈希专题 →</a>
+      <a href="./hashing" class="solknow-amber solknow-hover-underline solknow-text-sm solknow-medium">进入哈希专题 →</a>
     </div>
   </div>
 
@@ -50,7 +50,7 @@ title: 字符串算法 (String Algorithms)
     </div>
     <p class="solknow-text-sm solknow-muted">AC 自动机将 Trie 树与 KMP 思想结合，构建出处理多模式匹配的高效 DFA，掌握 Fail 树拓扑优化。</p>
     <div class="solknow-mt">
-      <a href="/docs/string/ac-automaton" class="solknow-red solknow-hover-underline solknow-text-sm solknow-medium">进入 AC 自动机专题 →</a>
+      <a href="./ac-automaton" class="solknow-red solknow-hover-underline solknow-text-sm solknow-medium">进入 AC 自动机专题 →</a>
     </div>
   </div>
 </div>
@@ -63,7 +63,7 @@ title: 字符串算法 (String Algorithms)
   <p class="solknow-muted solknow-leading solknow-mb-4">
     后缀自动机 (SAM) 与后缀数组 (SA) 是处理字符串子串性质的巅峰。它们能够在线性或线性对数时间内完成子串统计、最长公共子串、不同子串个数等复杂任务，深度掌握 **Endpos 等价类** 与 **Parent Tree** 理论。
   </p>
-  <a href="/docs/string/suffix-structure" class="solknow-inline-flex solknow-items-center solknow-justify-center solknow-px-4 solknow-py-2 solknow-bg-emerald-solid solknow-text-white solknow-round solknow-transition">
+  <a href="./suffix-structure" class="solknow-inline-flex solknow-items-center solknow-justify-center solknow-px-4 solknow-py-2 solknow-bg-emerald-solid solknow-text-white solknow-round solknow-transition">
     探索后缀结构
   </a>
 </div>

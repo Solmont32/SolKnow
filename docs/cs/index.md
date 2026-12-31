@@ -22,20 +22,20 @@ description: 从编程语言、体系结构、操作系统到网络、数据库�
     <h3><Code2 class="solknow-icon" /> 维度 I：编程语言与系统编程</h3>
     <p>从脚本语言的抽象便利到底层手动内存管理，建立对调用约定、栈帧与资源生命周期的直觉。</p>
     <ul>
-      <li><a href="/docs/cs/linux/index">Linux 操作系统</a></li>
-      <li><a href="/docs/cs/c/index">C 语言程序设计</a></li>
-      <li><a href="/docs/cs/cpp/index">C++ 面向对象程序设计</a></li>
-      <li><a href="/docs/cs/python/index">Python 脚本编程</a></li>
+      <li><a href="./linux/index">Linux 操作系统</a></li>
+      <li><a href="./c/index">C 语言程序设计</a></li>
+      <li><a href="./cpp/index">C++ 面向对象程序设计</a></li>
+      <li><a href="./python/index">Python 脚本编程</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Cpu class="solknow-icon" /> 维度 II：计算机系统与体系结构</h3>
     <p>深入冯诺依曼架构、流水线与存储层次，理解「程序如何真正跑起来」。</p>
     <ul>
-      <li><a href="/docs/cs/organization/index">计算机组成原理</a></li>
-      <li><a href="/docs/cs/os/index">操作系统原理</a></li>
-      <li><a href="/docs/cs/network/index">计算机网络</a></li>
-      <li><a href="/docs/cs/computer-system-essentials">计算机系统与 C++ 深度精要</a></li>
+      <li><a href="./organization/index">计算机组成原理</a></li>
+      <li><a href="./os/index">操作系统原理</a></li>
+      <li><a href="./network/index">计算机网络</a></li>
+      <li><a href="./computer-system-essentials">计算机系统与 C++ 深度精要</a></li>
     </ul>
   </div>
 </div>
@@ -45,16 +45,16 @@ description: 从编程语言、体系结构、操作系统到网络、数据库�
     <h3><GitBranch class="solknow-icon" /> 维度 III：数据结构与算法</h3>
     <p>以渐近复杂度与不变式为语言，研究数据的组织方式与计算的下界。</p>
     <ul>
-      <li><a href="/docs/cs/ds/index">数据结构 (理论篇)</a></li>
+      <li><a href="./ds/index">数据结构 (理论篇)</a></li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Layers class="solknow-icon" /> 维度 IV：软件工程与系统构建</h3>
     <p>从关系代数到语法分析，掌握构建与维护大型软件系统的方法论。</p>
     <ul>
-      <li><a href="/docs/cs/database/index">数据库系统</a></li>
-      <li><a href="/docs/cs/compilers/index">编译原理</a></li>
-      <li><a href="/docs/cs/software-engineering/index">软件工程</a></li>
+      <li><a href="./database/index">数据库系统</a></li>
+      <li><a href="./compilers/index">编译原理</a></li>
+      <li><a href="./software-engineering/index">软件工程</a></li>
     </ul>
   </div>
 </div>
@@ -162,7 +162,7 @@ description: 从编程语言、体系结构、操作系统到网络、数据库�
 4. **边界探索**：刻意制造 Cache Miss、页错误、TCP 重传等极端场景，观察系统在压力下的真实行为。
 
 <div class="solknow-center">
-  <a class="VPButton big brand" href="/docs/cs/linux/index">开始学习</a>
+  <a class="VPButton big brand" href="./linux/index">开始学习</a>
 </div>
 
 ---

@@ -129,17 +129,17 @@ print(nums)                 # [1, 3]
   <div class="solknow-col">
     <h3><Layers class="solknow-icon" /> 横向关联</h3>
     <ul>
-      <li><a href="/docs/cs/ds/index">数据结构（理论篇）</a>：对照 Python 内建容器的 ADT 定义</li>
-      <li><a href="/docs/ds/stl/index">STL 概览</a>：比较 C++ 与 Python 的容器设计取舍</li>
-      <li><a href="/docs/ai/index">人工智能知识库</a>：Python 作为 AI 工程的主力语言</li>
+      <li><a href="../ds/index">数据结构（理论篇）</a>：对照 Python 内建容器的 ADT 定义</li>
+      <li><a href="../../ds/stl/index">STL 概览</a>：比较 C++ 与 Python 的容器设计取舍</li>
+      <li><a href="../../ai/index">人工智能知识库</a>：Python 作为 AI 工程的主力语言</li>
     </ul>
   </div>
   <div class="solknow-col">
     <h3><Target class="solknow-icon" /> 纵向进阶</h3>
     <ul>
-      <li><a href="/docs/cp/index">算法竞赛</a>：用 Python 快速验证算法原型</li>
-      <li><a href="/docs/basic/index">基础算法</a>：复杂度分析是两者共同的语言</li>
-      <li><a href="/docs/cs/computer-system-essentials">计算机系统精要</a>：理解解释器之下的机器</li>
+      <li><a href="../../cp/index">算法竞赛</a>：用 Python 快速验证算法原型</li>
+      <li><a href="../../basic/index">基础算法</a>：复杂度分析是两者共同的语言</li>
+      <li><a href="../computer-system-essentials">计算机系统精要</a>：理解解释器之下的机器</li>
     </ul>
   </div>
 </div>

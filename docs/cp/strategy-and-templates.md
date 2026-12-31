@@ -245,7 +245,7 @@ void update(int &rt, int l, int r, int val) {
 3.  **速度即生命**：深刻理解指令级并行与内存分级。
 
 <div style="text-align: center; margin-top: 2rem">
-  <a class="VPButton brand big" href="/docs/cp/codeforces">
+  <a class="VPButton brand big" href="./codeforces">
     深入 Codeforces 战术体系 <Terminal size="20" style="margin-left: 8px" />
   </a>
 </div>
