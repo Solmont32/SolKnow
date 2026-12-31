@@ -224,7 +224,7 @@ docs/cs/
 
 ### 7.1 GitHub Actions
 
-`.github/workflows/deploy.yml`：推送到 `main` 分支或手动触发时，使用 Node 执行 `npm ci` → `npm run build`（`NODE_OPTIONS=--max-old-space-size=6144`），上传 `.vitepress/dist` 并通过 `actions/deploy-pages@v4` 发布到 GitHub Pages（并发组 `pages`，自动取消进行中的任务）。
+`.github/workflows/deploy.yml`：推送到 `main` 分支或手动触发时，使用 Node 执行 `npm ci` → `npm run build`（`NODE_OPTIONS=--max-old-space-size=6144`），上传 `.vitepress/dist` 并通过 `actions/deploy-pages@v5` 发布到 GitHub Pages（并发组 `pages`，自动取消进行中的任务）。
 
 ### 7.2 本地自动化脚本
 
