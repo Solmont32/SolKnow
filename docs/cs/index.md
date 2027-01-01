@@ -99,6 +99,7 @@ description: 从编程语言、体系结构、操作系统到网络、数据库�
       <li><a href="./cloud/index">云计算与虚拟化</a></li>
       <li><a href="./cloud/virtualization">虚拟化原理</a></li>
       <li><a href="./cloud/containers-and-orchestration">容器与编排</a></li>
+      <li><a href="./cloud/service-models-and-deployment">云服务模型与部署实践</a></li>
     </ul>
   </div>
 </div>

@@ -1497,6 +1497,10 @@ const cs: SidebarItem[] = [
           {
             "text": "容器与编排 (Containers & Orchestration)",
             "link": "/docs/cs/cloud/containers-and-orchestration"
+          },
+          {
+            "text": "云服务模型与部署实践 (Service Models & Deployment)",
+            "link": "/docs/cs/cloud/service-models-and-deployment"
           }
         ]
       },

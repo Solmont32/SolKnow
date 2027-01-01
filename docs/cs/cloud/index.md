@@ -47,10 +47,12 @@ description: 从 Hypervisor 与硬件辅助虚拟化，到容器命名空间、�
     <h3><Shapes class="solknow-icon" /> 维度 III：云服务模型</h3>
     <p>从「租一台机器」到「租一次函数调用」：抽象层级每升高一层，用户让渡的控制权与承担的责任就少一分。</p>
     <ul>
+      <li><a href="./service-models-and-deployment">云服务模型与部署实践 (Service Models &amp; Deployment)</a></li>
       <li>IaaS：虚拟机、块存储与虚拟网络</li>
       <li>PaaS：以应用运行时与中间件为交付边界</li>
       <li>SaaS / FaaS：从租资源到租调用</li>
       <li>责任共担模型 (Shared Responsibility)</li>
+      <li>部署管线、发布策略与部署成功跟踪</li>
     </ul>
   </div>
   <div class="solknow-col">
@@ -96,7 +98,7 @@ description: 从 Hypervisor 与硬件辅助虚拟化，到容器命名空间、�
 
 <KnowledgeCard type="warning" title="维度 III：云服务模型的分界线是「谁负责什么」">
 
-选择 IaaS / PaaS / SaaS 并非技术先进性问题，而是**责任边界**问题：IaaS 下你要自己打内核补丁、配置扩缩容；PaaS 下你交出了操作系统与运行时，换来免运维；FaaS 下你连常驻进程都没有，只按请求付费。抽象层级越高，**弹性与密度**越强，**可定制性与可移植性**越弱。
+选择 IaaS / PaaS / SaaS 并非技术先进性问题，而是**责任边界**问题：IaaS 下你要自己打内核补丁、配置扩缩容；PaaS 下你交出了操作系统与运行时，换来免运维；FaaS 下你连常驻进程都没有，只按请求付费。抽象层级越高，**弹性与密度**越强，**可定制性与可移植性**越弱。发布环节同理：滚动、蓝绿、金丝雀只是**风险暴露面**的三种定价方式，而「部署成功」必须由健康探针、指标对比、日志聚类与 SLO 预算四层证据链**程序化判定**。完整推导见 **[云服务模型与部署实践](./service-models-and-deployment)** 专页。
 
 </KnowledgeCard>
 
@@ -138,6 +140,9 @@ Kubernetes 的 etcd 是 Raft 共识的典型实现，控制器把「期望状态
 - [ ] namespaces 与 cgroups 各负责「看得见」还是「用多少」？
 - [ ] 容器镜像的 digest 是如何计算出来的？为什么分层能加速分发？
 - [ ] 一个 Deployment 发布后 Pod 处于 `Pending`，你会按什么顺序排查？
+- [ ] IaaS / PaaS / FaaS 下「给内核打补丁」「升级依赖 CVE」分别归谁负责？哪项责任任何模型下都不可转嫁？
+- [ ] 滚动、蓝绿、金丝雀各用什么换回滚速度？金丝雀的样本量由什么决定？
+- [ ] 「部署成功」的四层证据链是什么？为什么进程活着不等于部署成功？
 
 ---
 
@@ -199,8 +204,9 @@ kubectl describe pod <name>  # 查看事件、探针失败原因与调度信息
 
 1. **虚拟化原理**：先建立「特权级 → 敏感指令 → 陷入-模拟 → 硬件辅助」的推导链，再用 EPT 与 virtio 理解内存与 I/O 虚拟化，最后用 namespaces / cgroups 认识容器隔离的机制底座。
 2. **容器与编排**：从 OCI 镜像与 Dockerfile 入手，理解分层缓存与写时复制；再沿 runc → containerd → kubelet 的运行时栈上行；最后进入 Kubernetes 的对象模型、调度器与自动扩缩。
-3. **实践对齐**：在本地用 `unshare` 与 cgroup v2 手工搭建一个「最小容器」，再对照 `docker run` 与 `kubectl apply` 观察每一步究竟发生了什么。
-4. **回环巩固**：回到[操作系统原理](../os/index)复习页表、中断与文件系统，会发现自己对「内核」的理解被这套技术彻底刷新。
+3. **云服务模型与部署实践**：沿「责任共担 → 服务模型选型 → 部署管线 → 发布策略 → 部署成功跟踪」主线，把前两步的机制知识落到「一次可追溯、可回滚、可判定成功的发布」上。
+4. **实践对齐**：在本地用 `unshare` 与 cgroup v2 手工搭建一个「最小容器」，再对照 `docker run` 与 `kubectl apply` 观察每一步究竟发生了什么。
+5. **回环巩固**：回到[操作系统原理](../os/index)复习页表、中断与文件系统，会发现自己对「内核」的理解被这套技术彻底刷新。
 
 <div class="solknow-center">
   <a class="VPButton big brand" href="./virtualization">开始学习</a>
@@ -217,4 +223,5 @@ kubectl describe pod <name>  # 查看事件、探针失败原因与调度信息
 | 系统虚拟化 | 《系统虚拟化：原理与实现》、KVM/QEMU 源码阅读 |
 | 容器原理 | 《Container Security》、Linux `namespaces(7)` / `cgroups(7)` 手册 |
 | 云原生编排 | 《Kubernetes 权威指南》、《Kubernetes 源码剖析》、官方文档 Concepts 部分 |
+| 部署与 SRE | 《SRE：Google 运维解密》、《Accelerate》、DORA 状态报告 |
 | 实践工具 | Docker、containerd、k3s、kind、kubectx/kubens |
