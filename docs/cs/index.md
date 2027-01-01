@@ -36,6 +36,8 @@ description: 从编程语言、体系结构、操作系统到网络、数据库�
       <li><a href="./os/index">操作系统原理</a></li>
       <li><a href="./network/index">计算机网络</a></li>
       <li><a href="./computer-system-essentials">计算机系统与 C++ 深度精要</a></li>
+      <li><a href="./system-security">计算机系统安全：隔离、权限与漏洞治理</a></li>
+      <li><a href="./parallel-computing">并行与高性能计算</a></li>
     </ul>
   </div>
 </div>
@@ -72,11 +74,12 @@ description: 从编程语言、体系结构、操作系统到网络、数据库�
   </div>
   <div class="solknow-col">
     <h3><Code2 class="solknow-icon" /> 维度 VI：编程语言理论</h3>
-    <p>从类型规则到字节码虚拟机，理解语言「为什么能保证正确」以及「如何被执行」。</p>
+    <p>从类型规则到程序验证与字节码虚拟机，理解语言「为什么能保证正确」以及「如何被执行」。</p>
     <ul>
       <li><a href="./pl/index">编程语言理论</a></li>
       <li><a href="./pl/type-systems">类型系统</a></li>
       <li><a href="./pl/interpreter-and-vm">解释器与虚拟机</a></li>
+      <li><a href="./formal-verification">形式化方法与程序验证</a></li>
     </ul>
   </div>
 </div>
@@ -240,6 +243,9 @@ description: 从编程语言、体系结构、操作系统到网络、数据库�
 | 数据库 | 《数据库系统概念》、CMU 15-445 |
 | 编译原理 | 《编译原理》(龙书)、《Engineering a Compiler》 |
 | 软件工程 | 《人月神话》、《代码大全》、CS 169 |
+| 系统安全 | 《Computer Security: Art and Science》、MIT 6.858 |
+| 形式化方法 | 《Software Foundations》、Lean 4 / Coq 官方教程 |
+| 并行计算 | 《Programming Massively Parallel Processors》、《An Introduction to Parallel Programming》、Stanford CS149 |
 
 ---
 

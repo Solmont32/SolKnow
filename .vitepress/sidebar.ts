@@ -1521,6 +1521,18 @@ const cs: SidebarItem[] = [
         ]
       },
       {
+        "text": "计算机系统安全",
+        "link": "/docs/cs/system-security"
+      },
+      {
+        "text": "形式化方法与程序验证",
+        "link": "/docs/cs/formal-verification"
+      },
+      {
+        "text": "并行与高性能计算",
+        "link": "/docs/cs/parallel-computing"
+      },
+      {
         "text": "计算机系统与 C++ 深度精要",
         "link": "/docs/cs/computer-system-essentials"
       }
