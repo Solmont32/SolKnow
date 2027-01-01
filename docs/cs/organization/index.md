@@ -55,21 +55,23 @@ description: 从布尔逻辑、数据表示、流水线与存储层次到性能�
     <h3><Activity class="solknow-icon" /> 维度 IV：性能量化与 Amdahl 定律</h3>
     <p>把「快」翻译成可核算的公式：时间恒等式、CPI 分解、Amdahl 上界与木桶短板。</p>
     <ul>
+      <li><a href="./performance-quantification">性能量化与基准测评 (Performance Quantification)</a></li>
       <li>时间恒等式与 CPI 的停顿分解</li>
       <li>Amdahl 定律与加速比上限</li>
-      <li>贯穿三个专题页的量化练习</li>
+      <li>均值方法学与微基准陷阱</li>
     </ul>
   </div>
 </div>
 
 <KnowledgeCard type="tip" title="推荐学习顺序 (Learning Path)">
 
-按「位模式 → 指令 → 时序 → 存储 → 量化」的顺序推进，三篇专题页依次为：
+按「位模式 → 指令 → 时序 → 存储 → 量化」的顺序推进，四篇专题页依次为：
 
 <ol>
   <li><a href="./data-representation">数据表示与运算 (Data Representation)</a>：补码、IEEE 754、字节序与位运算，建立「解释先于数值」的直觉</li>
   <li><a href="./isa-and-pipeline">指令集与流水线 (ISA &amp; Pipeline)</a>：指令契约、寻址与五级流水线，学会用时间-空间图数气泡</li>
   <li><a href="./memory-hierarchy">存储层次与 Cache (Memory Hierarchy)</a>：局部性、映射与 AMAT，把遍历顺序变成命中率</li>
+  <li><a href="./performance-quantification">性能量化与基准测评 (Performance Quantification)</a>：时间恒等式、Amdahl 上界、均值方法学与微基准陷阱，学会正确地度量与表述「快」</li>
 </ol>
 
 </KnowledgeCard>
@@ -152,6 +154,7 @@ Cache 用容量换时间，赌的是时间局部性与空间局部性同时成�
 | 指令集与流水线 | 指令如何被编码、寻址与重叠执行？ | $CPI = 1 + s$，$T=(N+k-1+Ns)/f$，分支惩罚 = 失败率 × 惩罚 | [指令集与流水线](/docs/cs/organization/isa-and-pipeline) |
 | 存储层次与 Cache | 局部性如何变成命中率与更低的 AMAT？ | $S = C/(B\cdot W)$，$AMAT = T_{hit} + m P_{miss}$，多级递推 | [存储层次与 Cache](/docs/cs/organization/memory-hierarchy) |
 | 虚拟内存衔接 | 地址翻译如何与 Cache 协同？ | TLB、四级页表遍历、VIPT 的索引位约束 | 见存储层次专题 §2.4 |
+| 性能量化与基准 | 「快」如何定义、测量与表述？ | $T = N \times CPI/f$、Amdahl 上界、几何均值 | [性能量化与基准测评](/docs/cs/organization/performance-quantification) |
 | 组合与时序逻辑 | 加法器与寄存器如何搭建数据通路？ | 全加器、超前进位、D 触发器 | 本导览概览 |
 | 总线、中断与 DMA | 外设与内存如何高效交换数据？ | 中断向量、DMA 控制器、总线分层 | 延伸至 [操作系统原理](/docs/cs/os/index) 专题 |
 

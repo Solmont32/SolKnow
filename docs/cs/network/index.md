@@ -19,12 +19,14 @@ description: 从 OSI/TCP-IP 分层模型、链路层、网络层路由到传输�
 
 <div class="solknow-grid">
   <div class="solknow-col">
-    <h3><Network class="solknow-icon" /> 维度 I：分层模型与链路层</h3>
-    <p>建立 OSI 七层与 TCP/IP 四层的对照直觉，掌握成帧、差错检测与介质访问控制。</p>
+    <h3><Network class="solknow-icon" /> 维度 I：物理层与链路层</h3>
+    <p>建立 OSI 七层与 TCP/IP 四层的对照直觉，掌握从比特到帧的完整链路：信号编码、信道容量与介质访问控制。</p>
     <ul>
+      <li><a href="./physical-layer">物理层 (Physical Layer)</a></li>
       <li><a href="./data-link-layer">数据链路层</a></li>
       <li>OSI 七层 vs TCP/IP 四层</li>
       <li>封装 (Encapsulation) 与分用 (Demultiplexing)</li>
+      <li>奈奎斯特准则与香农容量、编码与调制</li>
       <li>成帧、CRC 差错检测、CSMA/CD 与以太网交换机</li>
     </ul>
   </div>
@@ -176,6 +178,7 @@ curl -v https://example.com   # 观察 HTTP 与 TLS 握手细节
 ## 自测清单 (Self-Check)
 
 - [ ] 能否画出一条数据从应用到网卡的完整封装路径，并标注每层的首部？
+- [ ] 给定带宽与信噪比，能否用奈奎斯特与香农公式求信道极限速率并说明哪个约束生效？
 - [ ] 给定 `192.168.1.130/26`，能否算出网络地址、广播地址与可用主机范围？
 - [ ] ARP 的作用是什么？它跨越路由器工作吗？
 - [ ] TCP 三次握手为什么不能是两次？TIME_WAIT 存在的意义是什么？

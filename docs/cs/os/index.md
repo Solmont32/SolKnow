@@ -24,6 +24,7 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
     <ul>
       <li><a href="./processes-threads">进程与线程 (Processes &amp; Threads)</a></li>
       <li><a href="./cpu-scheduling">处理器调度 (CPU Scheduling)</a></li>
+      <li><a href="./inter-process-communication">进程间通信 (IPC)</a></li>
       <li>上下文切换的成本构成</li>
       <li>调度算法：FCFS / SJF / RR / 优先级 / CFS</li>
     </ul>
@@ -71,6 +72,7 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
   <li><a href="./synchronization">同步与死锁 (Synchronization &amp; Deadlock)</a>：共享状态下的互斥、信号量、管程与死锁处理</li>
   <li><a href="./memory-management">内存管理 (Memory Management)</a>：地址空间、页表、缺页与页面置换</li>
   <li><a href="./file-systems">文件系统原理 (File Systems)</a>：inode、块分配、日志一致性与持久化</li>
+  <li><a href="./inter-process-communication">进程间通信 (IPC)</a>：管道、信号、消息队列、共享内存与域套接字的选型</li>
 </ol>
 
 </KnowledgeCard>
@@ -158,6 +160,7 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
 - [ ] 死锁的四个必要条件是什么？银行家算法如何判定安全状态？
 - [ ] 给定访问串与帧数，能否手算 FIFO / LRU 的缺页次数？
 - [ ] 日志式文件系统如何在崩溃后保证一致性？
+- [ ] 管道、消息队列与共享内存各适合什么场景？为什么共享内存最快却最难用对？
 
 ---
 

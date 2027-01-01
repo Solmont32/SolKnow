@@ -1228,6 +1228,10 @@ const cs: SidebarItem[] = [
           {
             "text": "标准库与工程化 (Stdlib & Engineering)",
             "link": "/docs/cs/python/stdlib-and-engineering"
+          },
+          {
+            "text": "并发与性能工程 (Concurrency & Performance)",
+            "link": "/docs/cs/python/concurrency-and-performance"
           }
         ]
       },
@@ -1266,6 +1270,10 @@ const cs: SidebarItem[] = [
           {
             "text": "存储层次与 Cache (Memory Hierarchy)",
             "link": "/docs/cs/organization/memory-hierarchy"
+          },
+          {
+            "text": "性能量化与基准测评 (Performance Quantification)",
+            "link": "/docs/cs/organization/performance-quantification"
           }
         ]
       },
@@ -1297,6 +1305,10 @@ const cs: SidebarItem[] = [
           {
             "text": "I/O 管理与设备驱动 (I/O Subsystem)",
             "link": "/docs/cs/os/io-subsystem"
+          },
+          {
+            "text": "进程间通信 (Inter-Process Communication)",
+            "link": "/docs/cs/os/inter-process-communication"
           }
         ]
       },
@@ -1305,6 +1317,10 @@ const cs: SidebarItem[] = [
         "collapsed": true,
         "link": "/docs/cs/network/index",
         "items": [
+          {
+            "text": "物理层 (Physical Layer)",
+            "link": "/docs/cs/network/physical-layer"
+          },
           {
             "text": "数据链路层 (Data Link Layer)",
             "link": "/docs/cs/network/data-link-layer"

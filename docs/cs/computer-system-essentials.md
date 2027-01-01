@@ -9,6 +9,8 @@ title: 计算机系统与 C++ 深度精要 (Deep Essentials)
   <KnowledgeCard title="内存安全" description="空间与时间安全的形式化验证" />
   <KnowledgeCard title="STL 深度剖析" description="容器增长一致性与迭代器失效证明" />
   <KnowledgeCard title="系统调用边界" description="Ring 3/0 切换与内核态安全契约" />
+  <KnowledgeCard title="缓存一致性" description="伪共享的定量归因与对齐消除" />
+  <KnowledgeCard title="数值精度" description="ULP 误差模型与累积误差控制" />
 </div>
 
 > **核心哲学**：高性能系统的构建依赖于对“零成本抽象 (Zero-cost Abstraction)”的深度认知。通过系统化指针安全分析、STL 容器一致性证明与系统调用边界验证，我们可以跨越应用层与内核层的鸿沟，理解计算机运行的核心律动。
@@ -78,7 +80,77 @@ $$\forall p \in \text{SyscallArgs}, [p, p+size] \cap \text{KernelAddressSpace} =
 
 ---
 
-## 4. 综合例题与底层实现
+## 4. 缓存行、对齐与伪共享
+
+多核系统的性能陷阱往往不在算法，而在**缓存一致性协议 (MESI)** 与**数据布局**的交互。
+
+### 4.1 伪共享 (False Sharing) 的形式化定义
+
+设两个线程 $T_1$、$T_2$ 分别写入变量 $x$ 与 $y$，若 $x$ 与 $y$ 位于同一**缓存行 (Cache Line)** $L$（典型 64 字节），则每次写都会令对方核中 $L$ 的副本失效：
+
+**伪共享判据**：$T_1 \ne T_2$ 持久写入的不同地址 $x, y$ 满足 $\lfloor addr(x) / 64 \rfloor = \lfloor addr(y) / 64 \rfloor$。
+
+写入本身并无冲突（无数据竞争），但 MESI 协议会在线程间来回传递**所有权 (RFO, Read-For-Ownership)**，把两个独立的热点变量错误地耦合为共享行，单次写延迟从 $O(L1)$ 膨胀为 $O(核间往返)$——典型从数 ns 恶化到数十 ns。
+
+### 4.2 消除手段：填充与对齐
+
+```cpp
+struct Counters {
+    // 坏布局：两个热点计数器大概率落进同一缓存行
+    // alignas 把每个计数器垫到独立缓存行边界，彻底切断 RFO
+    alignas(64) std::atomic<uint64_t> a{0};   // 独占 [0,64)
+    alignas(64) std::atomic<uint64_t> b{0};   // 独占 [64,128)
+};
+```
+
+**验证**：`perf c2c`（或 `perf stat -e mem_load_l3_hit_retired.xsnp_hit`）可观测跨核共享行命中；消除伪共享后，双线程各自累加 $10^8$ 次的耗时通常可下降 3~10 倍。代价是显式对齐带来的**空间浪费**——空间换时间的又一例。
+
+---
+
+## 5. IEEE 754 数值陷阱与误差控制
+
+浮点数是**离散的二进制有理数集合**（详见 [数据表示与运算](/docs/cs/organization/data-representation)），其算术不满足代数直觉。
+
+### 5.1 ULP 误差模型
+
+**机器精度 (machine epsilon)**：$\varepsilon_{mach} = 2^{-(p-1)}$（$p$ 为尾数位数，double 为 53）。相邻可表示数的间距（ULP）随指数浮动：$ulp(x) \approx x \cdot \varepsilon_{mach}$。
+
+**不等式**（相对误差上界）：舍入除法/乘法/加减的结果满足
+
+$$\left| fl(x \circ y) - (x \circ y) \right| \le \frac{|x \circ y| \cdot \varepsilon_{mach}}{2}$$
+
+### 5.2 累积误差：大数吃小数
+
+**坏例**：从 $10^9$ 开始累加 $10^8$ 个 $10^{-3}$。当和达到 $10^7$ 量级时，$10^{-3}$ 与 $10^7$ 的 ULP 间距约为 $10^7 \times 2^{-52} \approx 2.2 \times 10^{-9}$，尚可表示；但当和达到 $2^{53} \times 10^{-3}$ 附近，$10^{-3}$ 小于一个 ULP，**后续所有增量全部被舍入吞没**——加法停止生效。
+
+**修复**（Kahan 补偿求和）：
+
+```cpp
+double sum = 0.0, c = 0.0;              // c 记录被丢掉的低位
+for (double v : data) {
+    double y = v - c;                   // 先补回上次误差
+    double t = sum + y;                 // 高位求和可能吃掉 y 的低位
+    c = (t - sum) - y;                  // 提取本次舍入丢失的量
+    sum = t;
+}
+```
+
+复杂度 $O(n)$，额外一个寄存器，误差从 $O(n\varepsilon)$ 压到 $O(\varepsilon)$ 级——**算法层面的免费精度**。
+
+### 5.3 比较与阈值
+
+禁止 `==` 比较浮点；应使用相对-绝对混合容差：
+
+```cpp
+bool nearly_equal(double a, double b) {
+    double diff = std::abs(a - b), m = std::max(std::abs(a), std::abs(b));
+    return diff <= m * 1e-9 + 1e-12;    // 相对容差为主，绝对容差兜底近零区域
+}
+```
+
+---
+
+## 6. 综合例题与底层实现
 
 ### 例题 1：底层实现 `std::move` 与 `static_cast` 的语义转换
 
@@ -163,7 +235,7 @@ v.erase(std::remove(v.begin(), v.end(), target), v.end());
 
 ---
 
-## 5. 系统级练习库 (Exercises)
+## 7. 系统级练习库 (Exercises)
 
 ### 练习 1：智能指针的原子引用计数证明
 
@@ -223,4 +295,43 @@ public:
 ```
 **一致性证明**：
 对于双向链表，只要节点不被物理销毁，`current->next`始终指向拓扑结构上的下一个合法节点（或 `nullptr`），这满足了迭代器在非连续空间中游走的逻辑单调性。
+</details>
+
+### 练习 4：定量归因一次「多线程反而变慢」
+
+**题目**：某双线程程序把两个 `std::atomic<uint64_t>` 计数器声明在同一个 `struct` 中，各线程只写自己的计数器 $10^8$ 次，实测比单线程串行还慢。给出归因假设、验证方法与修复代码。
+
+<details>
+<summary>Check Solution</summary>
+
+**归因**：两个计数器相邻（< 64 字节），落进同一缓存行——这是**伪共享**而非数据竞争：写入在语言层面完全独立，但 MESI 协议要求写前独占该行，导致缓存行在两核间乒乓（RFO 往返）。
+
+**验证**：`perf c2c record/report` 观测 `HITM` 事件集中于该地址段；或将其中一个计数器 `alignas(64)` 后重测。
+
+**修复**：
+
+```cpp
+struct SplitCounters {
+    alignas(64) std::atomic<uint64_t> t0{0};  // 各占一条独立缓存行
+    alignas(64) std::atomic<uint64_t> t1{0};
+};
+```
+
+**辨析**：若两线程写**同一**计数器，问题是真共享（需考虑原子操作的争用），`alignas` 无效——先判语义，再谈布局。
+</details>
+
+### 练习 5：解释三个经典浮点「怪象」
+
+**题目**：解释：① `0.1 + 0.2 == 0.3` 为假；② `1e16 + 1.0 == 1e16` 为真；③ 对 `[1e-3, 1]` 区间内 $10^6$ 个数求和，顺序不同结果不同。并各给一条工程对策。
+
+<details>
+<summary>Check Solution</summary>
+
+**解析**：
+
+① $0.1$、$0.2$ 在二进制中均为无限循环小数，舍入后的表示值略偏，其和落不到 $0.3$ 的舍入值上。对策：容差比较（相对 + 绝对混合阈值）。
+
+② $2^{53} \approx 9.0 \times 10^{15}$；$10^{16}$ 已超 $2^{53}$，相邻可表示数间距大于 2，$+1$ 小于半个 ULP，被舍入吞没。对策：大数与小数混合运算时先按数量级分桶、或使用 `long double`/高精度库。
+
+③ 浮点加法不满足结合律：$fl(fl(a+b)+c) \ne fl(a+fl(b+c))$，不同顺序的舍入路径不同。对策：Kahan 补偿求和，或排序后从小到大累加（先并小数，减少被吃概率）。
 </details>

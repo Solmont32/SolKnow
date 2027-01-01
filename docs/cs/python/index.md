@@ -47,8 +47,10 @@ description: 从 CPython 对象模型、内建容器到函数式封装、协议�
     <h3><Zap class="solknow-icon" /> 维度 IV：并发与性能工程</h3>
     <p>理解 GIL 的本质约束，在 asyncio 事件循环、多线程与多进程之间做出量化选型，并用 cProfile / timeit 定位与消除瓶颈。</p>
     <ul>
-      <li><a href="./advanced">迭代器协议与上下文管理器</a></li>
-      <li><a href="./advanced">asyncio 并发与性能剖析</a></li>
+      <li><a href="./concurrency-and-performance">并发与性能工程 (Concurrency &amp; Performance)</a></li>
+      <li>GIL 的本质与数据竞争</li>
+      <li>asyncio 事件循环与任务调度</li>
+      <li>线程 / 进程 / 协程的量化选型</li>
     </ul>
   </div>
 </div>
@@ -62,7 +64,7 @@ description: 从 CPython 对象模型、内建容器到函数式封装、协议�
 1. **第一站｜对象模型与容器**：[基础与容器](./basics)。吃透引用语义，理解为何“变量不是盒子”，并建立容器复杂度直觉。
 2. **第二站｜函数与工程化**：[函数与模块化](./functions-modules)。掌握一等函数、闭包与装饰器，学会用模块/包/虚拟环境组织代码。
 3. **第三站｜协议与元编程**：[进阶特性](./advanced)。用协议而非继承扩展系统，理解描述符、元类与 dataclass。
-4. **第四站｜并发与性能**：[进阶特性](./advanced)。在 GIL 约束下为 I/O 密集与 CPU 密集任务分别选型，并用剖析工具收口。
+4. **第四站｜并发与性能**：[并发与性能工程](./concurrency-and-performance)。在 GIL 约束下为 I/O 密集与 CPU 密集任务分别选型，并用剖析工具收口。
 
 <KnowledgeCard type="tip" title="学习节奏建议">
 
@@ -183,7 +185,7 @@ Python 中**变量是名字，对象是值**；不可变对象“修改即新建
 | [基础与容器](./basics) | 对象模型、可变性、list/dict/set 复杂度 | 解释任意赋值/传参行为，选对容器 |
 | [函数与模块化](./functions-modules) | 一等函数、闭包、装饰器、生成器、包管理 | 写出可复用的装饰器与惰性流水线 |
 | [进阶特性](./advanced) | 迭代器协议、描述符、元类、dataclass/typing | 用协议而非继承扩展系统 |
-| [进阶特性 · 并发与性能](./advanced) | asyncio、GIL、cProfile、Cython | 为并发任务选型并量化加速收益 |
+| [并发与性能工程](./concurrency-and-performance) | GIL、asyncio、多线程/多进程选型、cProfile | 为并发任务选型并量化加速收益 |
 
 ---
 

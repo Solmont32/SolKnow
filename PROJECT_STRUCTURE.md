@@ -6,7 +6,7 @@
 - 站点地址：<https://solmont32.github.io/SolKnow/>
 - 仓库地址：<https://github.com/Solmont32/SolKnow>
 - 技术栈：VitePress 1.6（Vite 5）+ Vue 3 SFC + TypeScript + 原生 CSS
-- 文档规模：364 篇（docs/ 364 篇 + blog/ 3 篇，合计约 81,900 行 Markdown）
+- 文档规模：368 篇（docs/ 368 篇 + blog/ 3 篇，合计约 83,700 行 Markdown）
 
 ---
 
@@ -18,7 +18,7 @@ SolKnow/
 │   └── workflows/deploy.yml        # GitHub Actions：构建并发布到 GitHub Pages
 ├── .vitepress/
 │   ├── config.ts                   # 站点配置（导航、搜索、数学、死链检查、页脚）
-│   ├── sidebar.ts                  # 侧边栏定义，覆盖全部 364 篇文档（365 条链接）
+│   ├── sidebar.ts                  # 侧边栏定义，覆盖全部 368 篇文档（369 条链接）
 │   └── theme/
 │       ├── index.ts                # 主题入口：继承默认主题 + 全局注册组件与图标
 │       ├── style.css               # 全局样式与 solknow-* 工具类（422 行）
@@ -33,7 +33,7 @@ SolKnow/
 │           ├── EpsilonDeltaVisualizer.vue # ε-δ 极限可视化
 │           ├── BilibiliEmbed.vue       # B 站视频嵌入
 │           └── icons.ts                # lucide 图标注册表（59 个）
-├── docs/                           # 知识库正文（364 篇）
+├── docs/                           # 知识库正文（368 篇）
 ├── blog/                           # 博客（2 篇正文 + index.md 索引页）
 ├── public/                         # 静态资源，构建时原样拷贝至站点根
 │   ├── .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
@@ -58,7 +58,7 @@ SolKnow/
 | 文件 | 职责 |
 |------|------|
 | `.vitepress/config.ts` | `lang`/`title`/`description`、`base: '/SolKnow/'`、`srcExclude`、`ignoreDeadLinks: false`（构建期死链即报错）、`lastUpdated`、`head`（favicon 与主题色 meta）、`markdown.math` 与容器中文标签、`themeConfig`（导航、侧边栏、本页目录 outline [2,3]、本地搜索、编辑链接、页脚、社交链接） |
-| `.vitepress/sidebar.ts` | 导出 `DefaultTheme.Sidebar`，按路径前缀分派 8 组侧边栏（`algo`、`math`、`ai`、`infosec`、`cs`、`resources`、`quant`、`finance`），共 365 条链接，覆盖全部文档 |
+| `.vitepress/sidebar.ts` | 导出 `DefaultTheme.Sidebar`，按路径前缀分派 8 组侧边栏（`algo`、`math`、`ai`、`infosec`、`cs`、`resources`、`quant`、`finance`），共 369 条链接，覆盖全部文档 |
 | `.vitepress/theme/index.ts` | `extends: DefaultTheme`；`enhanceApp` 注册 7 个业务组件 + 59 个图标组件，并引入 `style.css` |
 | `package.json` | 脚本：`dev` / `build`（`NODE_OPTIONS=--max-old-space-size=6144`）/ `preview`；依赖：`vitepress`、`vue`、`lucide-vue-next`、`markdown-it-mathjax3`、`cross-env`；要求 Node.js ≥ 20 |
 | `tsconfig.json` | 仅用于编辑器类型提示（`noEmit: true`、`strict: true`）；显式 `include: [".vitepress/**/*.ts", "env.d.ts"]`（点目录默认不被通配匹配） |
@@ -76,7 +76,7 @@ SolKnow/
 | 目录 | 篇数 | 说明 |
 |------|-----:|------|
 | `docs/academic-math/` | 154 | 系统数学（数学分析、代数、拓扑、概率统计、数值分析、K-12 与竞赛数学） |
-| `docs/cs/` | 91 | 计算机科学（16 个子领域，见 3.2） |
+| `docs/cs/` | 95 | 计算机科学（16 个子领域，见 3.2） |
 | `docs/quant/` | 27 | 量化交易（基础、数学、策略、机器学习、回测、风险、区块链、实战） |
 | `docs/ds/` | 13 | 数据结构（根级 11 篇 + `stl/` 2 篇） |
 | `docs/basic/` | 10 | 基础算法 |
@@ -92,9 +92,9 @@ SolKnow/
 | `docs/search/` | 2 | 搜索与启发式算法 |
 | `docs/resources/` | 1 | 资源导航 |
 | `docs/intro.md` | 1 | 知识库导览（`/docs/intro`） |
-| **合计** | **364** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 3 篇参与渲染 |
+| **合计** | **368** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 3 篇参与渲染 |
 
-### 3.2 计算机科学板块 `docs/cs/`（91 篇）
+### 3.2 计算机科学板块 `docs/cs/`（95 篇）
 
 ```text
 docs/cs/
@@ -103,11 +103,11 @@ docs/cs/
 ├── linux/          (7)             # 基础命令、权限、文件系统 FHS、进程与作业控制、网络工具、Shell 脚本
 ├── c/              (8)             # 基础语法、指针与内存模型、内存管理、结构体、预处理器、文件 I/O、标准库
 ├── cpp/            (9)             # OOP、继承与多态、模板、STL、现代 C++、异常、内存模型与并发、编译链接与工具链
-├── python/         (5)             # 基础与容器、函数与模块化、进阶特性、标准库与工程化
+├── python/         (6)             # 基础与容器、函数与模块化、进阶特性、标准库与工程化、并发与性能工程
 ├── ds/             (4)             # 线性结构、树与平衡树、哈希表
-├── organization/   (4)             # 数据表示与运算、指令集与流水线、存储层次与 Cache
-├── os/             (7)             # 进程与线程、调度、同步与死锁、内存管理、文件系统、I/O 与设备驱动
-├── network/        (5)             # 数据链路层、网络层、传输层、应用层与 Socket 编程
+├── organization/   (5)             # 数据表示与运算、指令集与流水线、存储层次与 Cache、性能量化与基准测评
+├── os/             (8)             # 进程与线程、调度、同步与死锁、内存管理、文件系统、I/O 与设备驱动、进程间通信
+├── network/        (6)             # 物理层、数据链路层、网络层、传输层、应用层与 Socket 编程
 ├── database/       (9)             # 关系理论、SQL、范式、事务、索引、存储引擎、NoSQL、数据仓库
 ├── compilers/      (6)             # 词法、语法、语义与 IR、代码优化、代码生成
 ├── software-engineering/ (10)      # Git、SOLID、设计模式、测试、架构模式、DevOps
