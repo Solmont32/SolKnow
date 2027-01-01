@@ -1,5 +1,5 @@
 {
-  // This file is not used in compilation. It is here just for a nice editor experience.
+  // 仅用于编辑器类型提示，VitePress 构建不读取本文件（noEmit）
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
@@ -7,12 +7,12 @@
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "jsx": "preserve",
     "strict": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true,
-    "baseUrl": "."
+    "noEmit": true
   },
+  // 源码都位于 .vitepress 这个以点开头的目录，默认 include 通配不会匹配点目录，需显式声明
+  "include": [".vitepress/**/*.ts", "env.d.ts"],
   "exclude": ["node_modules", ".vitepress/dist", ".vitepress/cache"]
 }
