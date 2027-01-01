@@ -1293,6 +1293,10 @@ const cs: SidebarItem[] = [
           {
             "text": "文件系统原理 (File Systems)",
             "link": "/docs/cs/os/file-systems"
+          },
+          {
+            "text": "I/O 管理与设备驱动 (I/O Subsystem)",
+            "link": "/docs/cs/os/io-subsystem"
           }
         ]
       },
@@ -1351,6 +1355,10 @@ const cs: SidebarItem[] = [
           {
             "text": "NoSQL数据库 (NoSQL Databases)",
             "link": "/docs/cs/database/nosql"
+          },
+          {
+            "text": "数据仓库与大数据 (Data Warehousing & Big Data)",
+            "link": "/docs/cs/database/data-warehousing"
           }
         ]
       },
@@ -1409,6 +1417,86 @@ const cs: SidebarItem[] = [
           {
             "text": "行为型模式 (Behavioral Patterns)",
             "link": "/docs/cs/software-engineering/behavioral-patterns"
+          },
+          {
+            "text": "测试与质量保证 (Testing & Quality)",
+            "link": "/docs/cs/software-engineering/testing-and-quality"
+          },
+          {
+            "text": "软件架构模式 (Architecture Patterns)",
+            "link": "/docs/cs/software-engineering/architecture-patterns"
+          },
+          {
+            "text": "DevOps 与持续交付 (DevOps & CI/CD)",
+            "link": "/docs/cs/software-engineering/devops-and-cicd"
+          }
+        ]
+      },
+      {
+        "text": "计算理论基础",
+        "collapsed": true,
+        "link": "/docs/cs/theory/index",
+        "items": [
+          {
+            "text": "自动机与形式语言 (Automata & Formal Languages)",
+            "link": "/docs/cs/theory/automata-and-formal-languages"
+          },
+          {
+            "text": "图灵机与可计算性 (Turing Machines & Computability)",
+            "link": "/docs/cs/theory/turing-machines-and-computability"
+          },
+          {
+            "text": "计算复杂度理论 (Complexity Theory)",
+            "link": "/docs/cs/theory/complexity-theory"
+          }
+        ]
+      },
+      {
+        "text": "编程语言理论",
+        "collapsed": true,
+        "link": "/docs/cs/pl/index",
+        "items": [
+          {
+            "text": "类型系统 (Type Systems)",
+            "link": "/docs/cs/pl/type-systems"
+          },
+          {
+            "text": "解释器与虚拟机 (Interpreters & VMs)",
+            "link": "/docs/cs/pl/interpreter-and-vm"
+          }
+        ]
+      },
+      {
+        "text": "分布式系统",
+        "collapsed": true,
+        "link": "/docs/cs/distributed/index",
+        "items": [
+          {
+            "text": "一致性与共识 (Consistency & Consensus)",
+            "link": "/docs/cs/distributed/consistency-and-consensus"
+          },
+          {
+            "text": "分布式通信与 RPC (RPC & Messaging)",
+            "link": "/docs/cs/distributed/rpc-and-communication"
+          },
+          {
+            "text": "分布式存储与扩展 (Distributed Storage & Scaling)",
+            "link": "/docs/cs/distributed/distributed-storage"
+          }
+        ]
+      },
+      {
+        "text": "云计算与虚拟化",
+        "collapsed": true,
+        "link": "/docs/cs/cloud/index",
+        "items": [
+          {
+            "text": "虚拟化原理 (Virtualization)",
+            "link": "/docs/cs/cloud/virtualization"
+          },
+          {
+            "text": "容器与编排 (Containers & Orchestration)",
+            "link": "/docs/cs/cloud/containers-and-orchestration"
           }
         ]
       },

@@ -59,6 +59,50 @@ description: 从编程语言、体系结构、操作系统到网络、数据库�
   </div>
 </div>
 
+<div class="solknow-grid">
+  <div class="solknow-col">
+    <h3><Binary class="solknow-icon" /> 维度 V：计算理论</h3>
+    <p>用自动机、图灵机与复杂度类回答「什么能算、要算多久」，为一切算法划定边界。</p>
+    <ul>
+      <li><a href="./theory/index">计算理论基础</a></li>
+      <li><a href="./theory/automata-and-formal-languages">自动机与形式语言</a></li>
+      <li><a href="./theory/turing-machines-and-computability">图灵机与可计算性</a></li>
+      <li><a href="./theory/complexity-theory">计算复杂度理论</a></li>
+    </ul>
+  </div>
+  <div class="solknow-col">
+    <h3><Code2 class="solknow-icon" /> 维度 VI：编程语言理论</h3>
+    <p>从类型规则到字节码虚拟机，理解语言「为什么能保证正确」以及「如何被执行」。</p>
+    <ul>
+      <li><a href="./pl/index">编程语言理论</a></li>
+      <li><a href="./pl/type-systems">类型系统</a></li>
+      <li><a href="./pl/interpreter-and-vm">解释器与虚拟机</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="solknow-grid">
+  <div class="solknow-col">
+    <h3><Network class="solknow-icon" /> 维度 VII：分布式系统</h3>
+    <p>在不可靠的网络与机器面前，用复制、共识与分区构造可靠的抽象。</p>
+    <ul>
+      <li><a href="./distributed/index">分布式系统</a></li>
+      <li><a href="./distributed/consistency-and-consensus">一致性与共识</a></li>
+      <li><a href="./distributed/rpc-and-communication">分布式通信与 RPC</a></li>
+      <li><a href="./distributed/distributed-storage">分布式存储与扩展</a></li>
+    </ul>
+  </div>
+  <div class="solknow-col">
+    <h3><Box class="solknow-icon" /> 维度 VIII：云计算与虚拟化</h3>
+    <p>把一台机器切成很多台、再把很多台机器合成一台：虚拟化与编排的工程抽象。</p>
+    <ul>
+      <li><a href="./cloud/index">云计算与虚拟化</a></li>
+      <li><a href="./cloud/virtualization">虚拟化原理</a></li>
+      <li><a href="./cloud/containers-and-orchestration">容器与编排</a></li>
+    </ul>
+  </div>
+</div>
+
 ---
 
 ## 知识支柱 (Knowledge Pillars)

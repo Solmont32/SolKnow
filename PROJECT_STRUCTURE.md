@@ -6,7 +6,7 @@
 - 站点地址：<https://solmont32.github.io/SolKnow/>
 - 仓库地址：<https://github.com/Solmont32/SolKnow>
 - 技术栈：VitePress 1.6（Vite 5）+ Vue 3 SFC + TypeScript + 原生 CSS
-- 文档规模：344 篇（约 74,600 行 Markdown）
+- 文档规模：363 篇（约 82,000 行 Markdown）
 
 ---
 
@@ -18,7 +18,7 @@ SolKnow/
 │   └── workflows/deploy.yml        # GitHub Actions：构建并发布到 GitHub Pages
 ├── .vitepress/
 │   ├── config.ts                   # 站点配置（导航、搜索、数学、死链检查、页脚）
-│   ├── sidebar.ts                  # 侧边栏定义，覆盖全部 344 篇文档
+│   ├── sidebar.ts                  # 侧边栏定义，覆盖全部 363 篇文档
 │   └── theme/
 │       ├── index.ts                # 主题入口：继承默认主题 + 全局注册组件与图标
 │       ├── style.css               # 全局样式与 solknow-* 工具类（423 行）
@@ -33,7 +33,7 @@ SolKnow/
 │           ├── EpsilonDeltaVisualizer.vue # ε-δ 极限可视化
 │           ├── BilibiliEmbed.vue       # B 站视频嵌入
 │           └── icons.ts                # lucide 图标注册表（59 个）
-├── docs/                           # 知识库正文（344 篇）
+├── docs/                           # 知识库正文（363 篇）
 ├── blog/                           # 博客（2 篇正文 + index.md 索引页）
 ├── public/                         # 静态资源，构建时原样拷贝至站点根
 │   ├── .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
@@ -57,7 +57,7 @@ SolKnow/
 | 文件 | 职责 |
 |------|------|
 | `.vitepress/config.ts` | `lang`/`title`/`description`、`base: '/SolKnow/'`、`srcExclude`、`ignoreDeadLinks: false`（构建期死链即报错）、`lastUpdated`、`head`（favicon 与主题色 meta）、`markdown.math` 与容器中文标签、`themeConfig`（导航、侧边栏、本页目录、本地搜索、编辑链接、页脚、社交链接） |
-| `.vitepress/sidebar.ts` | 导出 `DefaultTheme.Sidebar`，按路径前缀分派 8 组侧边栏（`algo`、`math`、`ai`、`infosec`、`cs`、`resources`、`quant`、`finance`），共 345 个链接，覆盖全部文档 |
+| `.vitepress/sidebar.ts` | 导出 `DefaultTheme.Sidebar`，按路径前缀分派 8 组侧边栏（`algo`、`math`、`ai`、`infosec`、`cs`、`resources`、`quant`、`finance`），共 364 个链接，覆盖全部文档 |
 | `.vitepress/theme/index.ts` | `extends: DefaultTheme`；`enhanceApp` 注册 7 个业务组件 + 59 个图标组件，并引入 `style.css` |
 | `package.json` | 脚本：`dev` / `build`（`NODE_OPTIONS=--max-old-space-size=6144`）/ `preview`；依赖：`vitepress`、`vue`、`lucide-vue-next`、`markdown-it-mathjax3`、`cross-env` |
 | `tsconfig.json` | 仅用于编辑器类型提示（`noEmit: true`、`strict: true`） |
@@ -74,7 +74,7 @@ SolKnow/
 | 目录 | 篇数 | 说明 |
 |------|-----:|------|
 | `docs/academic-math/` | 154 | 系统数学（数学分析、代数、拓扑、概率统计、数值分析、K-12 与竞赛数学） |
-| `docs/cs/` | 71 | 计算机科学（12 个子领域，见 3.2） |
+| `docs/cs/` | 90 | 计算机科学（16 个子领域，见 3.2） |
 | `docs/quant/` | 27 | 量化交易（基础、数学、策略、机器学习、回测、风险、区块链、实战） |
 | `docs/ds/` | 13 | 数据结构（11 篇 + `stl/` 2 篇） |
 | `docs/basic/` | 10 | 基础算法 |
@@ -90,13 +90,13 @@ SolKnow/
 | `docs/search/` | 2 | 搜索与启发式算法 |
 | `docs/resources/` | 1 | 资源导航 |
 | `docs/intro.md` | 1 | 知识库导览（`/docs/intro`） |
-| **合计** | **344** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 3 篇参与渲染 |
+| **合计** | **363** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 3 篇参与渲染 |
 
-### 3.2 计算机科学板块 `docs/cs/`（71 篇）
+### 3.2 计算机科学板块 `docs/cs/`（90 篇）
 
 ```text
 docs/cs/
-├── index.md                        # 板块总览（核心维度导航）
+├── index.md                        # 板块总览（八个维度导航）
 ├── computer-system-essentials.md   # 计算机系统与 C++ 深度精要
 ├── linux/          (7)             # 总览、基础命令、权限管理、文件系统 FHS、进程与作业控制、网络工具与远程登录、Shell 脚本编程
 ├── c/              (8)             # 总览、基础语法、指针与内存模型、内存管理、结构体与联合体、预处理器、文件 I/O、标准库
@@ -104,11 +104,15 @@ docs/cs/
 ├── python/         (5)             # 总览、基础与容器、函数与模块化、进阶特性、标准库与工程化
 ├── ds/             (4)             # 总览、线性结构、树与平衡树、哈希表
 ├── organization/   (4)             # 总览、数据表示与运算、指令集与流水线、存储层次与 Cache
-├── os/             (6)             # 总览、进程与线程、处理器调度、同步与死锁、内存管理、文件系统原理
+├── os/             (7)             # 总览、进程与线程、处理器调度、同步与死锁、内存管理、文件系统原理、I/O 管理与设备驱动
 ├── network/        (5)             # 总览、数据链路层、网络层、传输层、应用层与 Socket 编程
-├── database/       (8)             # 总览、关系理论、SQL、设计与范式、事务与并发、索引与优化、存储引擎、NoSQL
+├── database/       (9)             # 总览、关系理论、SQL、设计与范式、事务与并发、索引与优化、存储引擎、NoSQL、数据仓库与大数据
 ├── compilers/      (6)             # 总览、词法、语法、语义与 IR、代码优化、代码生成
-└── software-engineering/ (7)       # 总览、Git 基础、Git 协作流、设计原则与 SOLID、创建型/结构型/行为型模式
+├── software-engineering/ (10)      # 总览、Git 基础、Git 协作流、设计原则与 SOLID、创建型/结构型/行为型模式、测试与质量保证、软件架构模式、DevOps 与持续交付
+├── theory/         (4)             # 总览、自动机与形式语言、图灵机与可计算性、计算复杂度理论
+├── pl/             (3)             # 总览、类型系统、解释器与虚拟机
+├── distributed/    (4)             # 总览、一致性与共识、分布式通信与 RPC、分布式存储与扩展
+└── cloud/          (3)             # 总览、虚拟化原理、容器与编排
 ```
 
 ### 3.3 其他板块明细
@@ -128,7 +132,7 @@ docs/cs/
 
 | 前缀 | 使用数组 | 覆盖内容 |
 |------|----------|----------|
-| `/docs/cs/` | `cs` | 计算机科学 12 个分组 |
+| `/docs/cs/` | `cs` | 计算机科学 16 个分组（含计算理论、编程语言理论、分布式系统、云计算与虚拟化） |
 | `/docs/academic-math/`、`/docs/math/` | `math` | 学术数学总览、数学专题、数学竞赛、K-12、大学数学（分析/代数/拓扑/概率统计/数值分析等） |
 | `/docs/ai/` | `ai` | 人工智能 6 篇 |
 | `/docs/infosec/` | `infosec` | 信息安全 4 篇 |
@@ -137,7 +141,7 @@ docs/cs/
 | `/docs/resources/` | `resources` | 资源导航 |
 | `/docs/cp/`、`/docs/basic/`、`/docs/search/`、`/docs/ds/`、`/docs/graph/`、`/docs/dp/`、`/docs/string/`、`/docs/geometry/`、`/docs/` | `algo` | 算法竞赛全链路（导览、竞赛、基础算法、搜索、数据结构、图论、DP、字符串、几何） |
 
-> 当前 sidebar 共 345 条 `link`，经脚本校验与 `docs/` 下实际文件 100% 对应（无死链）。
+> 当前 sidebar 共 364 条 `link`，经脚本校验与 `docs/` 下实际文件 100% 对应（无死链）。
 
 ---
 
@@ -220,8 +224,9 @@ npm run preview  # 预览构建产物
 ### 8.1 已完成治理
 
 - 完成 Docusaurus 3 → VitePress 1.6 迁移，清除全部 React/MDX 与 Infima/Tailwind 残留类名。
-- 侧边栏覆盖率 100%（345 条链接无死链）。
+- 侧边栏覆盖率 100%（364 条链接无死链）。
 - 计算机科学板块由 53 篇扩充至 71 篇：补充 Linux（进程与作业控制/网络工具/Shell 脚本）、组成原理（数据表示/指令集与流水线/存储层次，导览页重构）、操作系统（进程与线程/调度/同步与死锁/内存管理）、计算机网络（数据链路层/网络层/应用层与 Socket）、数据结构理论（线性结构/树与平衡树/哈希表）、Python（标准库与工程化）、C++（编译链接与工具链）。
+- 计算机科学板块再度扩充至 90 篇：新增计算理论、编程语言理论、分布式系统、云计算与虚拟化 4 个分组（共 14 篇），并补充操作系统 I/O 子系统、数据库数据仓库与大数据、软件工程测试与质量保证/软件架构模式/DevOps 与持续交付 5 篇。
 - 品牌资产替换：`public/img/logo.svg` 与 `favicon.ico` 均为 SolKnow 自绘图标，无第三方框架痕迹。
 - 首页与视频页标题裁切问题修复（显式 `line-height`）。
 - 首页页脚年份改为客户端挂载后取值，消除水合不一致告警。

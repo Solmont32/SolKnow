@@ -34,6 +34,7 @@ description: 从分布式版本控制、协作流到设计原则与 GoF 二十�
       <li><a href="./git-workflow">Git 协作流 (Git Workflow)</a></li>
       <li><a href="./git-workflow#2-rebase-与-merge-的提交图语义">rebase 与 merge 的提交图差异</a></li>
       <li><a href="./git-workflow#4-提交规范与语义化版本">Conventional Commits 与 SemVer</a></li>
+      <li><a href="./devops-and-cicd">DevOps 与持续交付 (DevOps &amp; CI/CD)</a></li>
     </ul>
   </div>
 </div>
@@ -46,6 +47,7 @@ description: 从分布式版本控制、协作流到设计原则与 GoF 二十�
       <li><a href="./design-principles">设计原则与 SOLID (Design Principles)</a></li>
       <li><a href="./design-principles#3-l-里氏替换原则的形式化契约">里氏替换的形式化契约</a></li>
       <li><a href="./design-principles#5-耦合内聚与复杂度度量">圈复杂度与可维护性度量</a></li>
+      <li><a href="./testing-and-quality">测试与质量保证 (Testing &amp; Quality)</a></li>
     </ul>
   </div>
   <div class="solknow-col">
@@ -67,6 +69,7 @@ description: 从分布式版本控制、协作流到设计原则与 GoF 二十�
       <li><a href="./structural-patterns">结构型模式 (Structural Patterns)</a></li>
       <li><a href="./structural-patterns#4-装饰器模式-decorator">装饰器 vs 继承</a></li>
       <li><a href="./structural-patterns#6-享元模式-flyweight">享元与内存复用</a></li>
+      <li><a href="./architecture-patterns">软件架构模式 (Architecture Patterns)</a></li>
     </ul>
   </div>
   <div class="solknow-col">

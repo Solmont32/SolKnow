@@ -12,7 +12,7 @@ SolKnow 是一个基于 [VitePress](https://vitepress.dev/) 构建的中文知�
 
 | 板块 | 入口 | 篇数 | 主要内容 |
 |------|------|-----:|----------|
-| 计算机科学 | [`docs/cs/`](docs/cs/index.md) | 71 | Linux、C、C++、Python、数据结构理论、组成原理、操作系统、计算机网络、数据库、编译原理、软件工程 |
+| 计算机科学 | [`docs/cs/`](docs/cs/index.md) | 90 | Linux、C、C++、Python、数据结构理论、组成原理、操作系统、计算机网络、数据库、编译原理、软件工程、计算理论、编程语言理论、分布式系统、云计算与虚拟化 |
 | 系统数学 | [`docs/academic-math/`](docs/academic-math/index.md) | 154 | 数学分析、高等代数、抽象代数、拓扑、实变/复变/泛函、概率统计、数值分析、K-12 与奥数 |
 | 算法竞赛 | [`docs/cp/`](docs/cp/index.md) | 8 | 训练指南、代码模板、竞赛策略、在线评测平台 |
 | 算法专题 | [`docs/basic/`](docs/basic/index.md) 等 | 61 | 基础算法、搜索、数据结构、图论、动态规划、字符串、计算几何、数学算法 |
@@ -22,7 +22,7 @@ SolKnow 是一个基于 [VitePress](https://vitepress.dev/) 构建的中文知�
 | 金融 | [`docs/finance/`](docs/finance/index.md) | 10 | 金融基础、投资学、公司金融、固收、权益、衍生品 |
 | 导览与资源 | [`docs/intro.md`](docs/intro.md) | 2 | 知识库导览、资源导航 |
 
-合计 **344 篇** 文档（约 7.5 万行 Markdown）。
+合计 **363 篇** 文档（约 8.2 万行 Markdown）。
 
 ---
 
@@ -57,14 +57,14 @@ npm run preview    # 预览构建产物
 
 ```text
 SolKnow/
-├── docs/                 # 知识库正文（344 篇），映射为 /docs/xxx 路由
+├── docs/                 # 知识库正文（363 篇），映射为 /docs/xxx 路由
 ├── blog/                 # 博客（2 篇正文 + 索引页）
 ├── index.md              # 首页（挂载 HomePage 组件）
 ├── videos.md             # 视频讲解中心（挂载 VideosPage 组件）
 ├── public/               # 静态资源（logo.svg、favicon.ico、.nojekyll）
 ├── .vitepress/
 │   ├── config.ts         # 站点配置：导航、搜索、数学、构建期死链检查
-│   ├── sidebar.ts        # 侧边栏（覆盖全部 344 篇文档）
+│   ├── sidebar.ts        # 侧边栏（覆盖全部 363 篇文档）
 │   └── theme/            # 主题：index.ts、style.css、7 个业务组件、图标表
 ├── PROJECT_STRUCTURE.md  # 完整项目结构文档
 └── .github/workflows/    # GitHub Actions 部署工作流

@@ -51,6 +51,7 @@ description: 从关系代数、SQL、范式设计到事务、索引、存储引�
     <p>在 CAP/PACELC 约束下，权衡一致性、可用性与分区容忍度。</p>
     <ul>
       <li><a href="./nosql">NoSQL 数据库</a></li>
+      <li><a href="./data-warehousing">数据仓库与大数据</a></li>
     </ul>
   </div>
 </div>

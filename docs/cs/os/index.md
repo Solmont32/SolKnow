@@ -54,6 +54,7 @@ description: 从进程调度、并发同步、虚拟内存到文件系统与 I/O
     <p>把裸块设备抽象为文件与目录，并协调中断、驱动与缓冲的 I/O 子系统。</p>
     <ul>
       <li><a href="./file-systems">文件系统原理 (File Systems)</a></li>
+      <li><a href="./io-subsystem">I/O 管理与设备驱动</a></li>
       <li>inode、块分配、日志与崩溃一致性</li>
       <li>I/O 子系统、中断、DMA 与缓冲</li>
     </ul>
