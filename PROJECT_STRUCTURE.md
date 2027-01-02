@@ -6,7 +6,7 @@
 - 站点地址：<https://solmont32.github.io/SolKnow/>
 - 仓库地址：<https://github.com/Solmont32/SolKnow>
 - 技术栈：VitePress 1.6（Vite 5）+ Vue 3 SFC + TypeScript + 原生 CSS
-- 文档规模：docs/ 290 篇 + blog/ 3 篇（合计约 58,200 行 Markdown）
+- 文档规模：docs/ 290 篇 + blog/ 4 篇（合计约 58,300 行 Markdown）
 
 ---
 
@@ -34,7 +34,7 @@ SolKnow/
 │           ├── BilibiliEmbed.vue       # B 站视频嵌入
 │           └── icons.ts                # lucide 图标注册表（59 个）
 ├── docs/                           # 知识库正文（290 篇）
-├── blog/                           # 博客（2 篇正文 + index.md 索引页）
+├── blog/                           # 博客（3 篇正文 + index.md 索引页）
 ├── public/                         # 静态资源，构建时原样拷贝至站点根
 │   ├── .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
 │   └── img/                        # logo.svg（品牌图标）、favicon.ico
@@ -93,7 +93,7 @@ SolKnow/
 | `docs/search/` | 2 | 搜索与启发式算法 |
 | `docs/resources/` | 1 | 资源导航 |
 | `docs/intro.md` | 1 | 知识库导览（`/docs/intro`） |
-| **合计** | **290** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 3 篇参与渲染 |
+| **合计** | **290** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 4 篇参与渲染 |
 
 ### 3.2 计算机科学板块 `docs/cs/`（17 篇）
 
@@ -133,7 +133,7 @@ docs/cs/
 ### 3.4 博客（`blog/`）
 
 - `index.md`：博客索引页
-- `2026-02-08-hello.md`、`2026-03-07-major-upgrade.md`：两篇正文
+- `2026-02-08-hello.md`、`2026-03-07-major-upgrade.md`、`2027-01-02-cs-rebuild.md`：三篇正文
 
 ---
 

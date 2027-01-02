@@ -58,7 +58,7 @@ npm run preview    # 预览构建产物
 ```text
 SolKnow/
 ├── docs/                 # 知识库正文（290 篇），映射为 /docs/xxx 路由
-├── blog/                 # 博客（2 篇正文 + 索引页）
+├── blog/                 # 博客（3 篇正文 + 索引页）
 ├── index.md              # 首页（挂载 HomePage 组件）
 ├── videos.md             # 视频讲解中心（挂载 VideosPage 组件）
 ├── public/               # 静态资源（logo.svg、favicon.ico、.nojekyll）
