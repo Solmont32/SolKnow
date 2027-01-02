@@ -35,6 +35,8 @@ int main(void) {
 
 指针只有指向同一数组（含尾后位置）时才允许相减与比较，否则是未定义行为。`void *` 可与任意对象指针相互转换，但不能直接解引用或做算术；`NULL` 表示空指针，解引用前必须判空。
 
+指针与数组名极易混淆，本质区别有二：`sizeof` 对数组返回整体字节数、对指针返回指针大小（64 位平台均为 8 字节）；`&a` 对数组 `int a[5]` 得到「指向整个数组的指针」类型 `int (*)[5]`，对指针 `p` 得到的则是「指针的指针」`int **`。数组名只在传参、赋值等表达式中退化为指针，其余场合保持数组类型身份。指针相减的结果类型是有符号的 `ptrdiff_t`（打印用 `%td`），把它与无符号的 `size_t` 混用时要留意隐式转换方向。
+
 ### 1.2 进程的内存布局
 
 ```text
@@ -69,6 +71,8 @@ int main(void) {
 | `free(p)` | 释放堆块 | `free(NULL)` 安全；重复释放是未定义行为 |
 
 推荐写法 `p = malloc(n * sizeof *p)`，把 `sizeof` 作用于解引用表达式，类型变化时无需修改。分配后必须判空；`realloc` 必须先用临时指针接收，例如 `int *tmp = realloc(arr, new_n * sizeof *tmp); if (tmp == NULL) return -1; arr = tmp;`，这样失败时原指针不会丢失。
+
+理解标准分配器的内部机制，能让「内存为什么这么用」有据可依。以 glibc 的 ptmalloc 为例，堆内存被切成不同大小的块（chunk），块头部记录大小与状态位，空闲块用链表串联：`malloc` 按尺寸类别查找合适的空闲块，不足时通过 `brk`/`mmap` 向内核扩展堆顶；`free` 把块放回空闲链表并合并相邻空闲块。这解释了两个常见现象：其一，`malloc` 返回的地址通常 16 字节对齐，且实际占用略大于请求值（头部开销）；其二，频繁交替分配释放不同大小的块会产生**碎片**，程序「明明没泄漏、内存却降不下来」。自定义内存池的思想正是绕开这些开销：一次性申请大块内存，按固定大小切分，分配与释放退化为指针移动，适合分配模式固定的高频场景。
 
 ### 2.2 常见内存错误
 
@@ -121,6 +125,8 @@ int main(void) {
 
 标准库 `qsort(base, count, size, cmp)` 接收比较函数 `int cmp(const void *, const void *)`，要求比较器构成严格弱序，且不能写成 `return a - b;` 以免整数溢出。函数指针能解耦调用方与实现方，是 C 语言实现多态与回调的基础。
 
+纯 C 的回调无法携带闭包，工程惯例是给回调多传一个 `void *ctx` 用户上下文参数：注册回调时把业务结构体的地址作为 `ctx` 存下，触发时原样传回，回调内部再转回真实类型。这个模式在 pthread 线程入口（`void *(*start_routine)(void *)`）与绝大多数事件库中随处可见，本质是用显式参数模拟面向对象的 `this` 指针；代价是 `void *` 绕过了类型检查，转换错误只能在运行期暴露，包装时应尽量让「注册与触发」共用同一个 `typedef` 的回调签名。
+
 ## 4. 结构体对齐、位域与联合体
 
 ### 4.1 对齐规则与填充
@@ -149,6 +155,8 @@ int main(void) {
 
 联合体的所有成员共享同一存储，例如 `union Value { int i; double d; unsigned char bytes[8]; };`，大小由最大成员决定。通过联合体读取非活跃成员属于实现定义的 type punning；标准允许的按字节观察方式是 `memcpy` 到字符数组，如用 `memcpy(buf, &v, sizeof v)` 观察 `double` 的字节表示。
 
+手工对齐与偏移有两个标准手段：`offsetof(type, member)` 计算成员在结构体内的字节偏移；C11 的 `_Alignof(T)` 查询类型的对齐要求，`aligned_alloc(alignment, size)` 分配指定对齐的内存。跨平台通信格式更稳妥的写法是逐字段按约定字节序打包到字节数组再 `memcpy` 写出，彻底摆脱填充字节差异；`_Static_assert(sizeof(struct Header) == 16, "wire format broken")` 这类编译期断言可以在布局被意外改动时立即报错。
+
 ## 5. 预处理器与宏
 
 ### 5.1 包含与条件编译
@@ -172,6 +180,23 @@ int main(void) {
 - 即使加了括号，`SQUARE(i++)` 仍会自增两次，带副作用的参数不能传给宏。
 - 多语句宏包成 `do { ... } while (0)`，才能在 `if` 语句中当作单条语句使用。
 - `#x` 把参数转成字符串字面量，`a##b` 拼接记号，`#undef` 取消宏定义；能用 `static inline` 函数与 `enum`、`const` 替代函数宏时优先替代，以获得类型检查与调试信息。
+
+宏还有一个经典用法叫 **X-Macro**：把「一个条目的全部字段」集中定义在一张宏表里，再在不同位置用不同展开器多次包含，一次定义生成多份代码：
+
+```c
+#define STATE_TABLE(X) \
+    X(IDLE,  0)        \
+    X(RUN,   1)        \
+    X(ERROR, 2)
+
+#define MAKE_ENUM(name, val) STATE_##name = val,
+#define MAKE_STR(name, val)  [STATE_##name] = #name,
+
+enum state { STATE_TABLE(MAKE_ENUM) };
+const char *state_names[] = { STATE_TABLE(MAKE_STR) };   /* 枚举值转字符串 */
+```
+
+同一张表同时生成枚举定义与字符串映射，增删条目只改一处，是 C 语言里消除「枚举与打印内容不同步」的惯用法；内核与协议实现中大量使用这一技巧。
 
 ## 6. 文件 I/O 与错误处理
 
@@ -208,6 +233,29 @@ int copy_file(const char *src, const char *dst) {
 
 - 系统调用与标准库函数通过返回值报告失败，详情保存在 `errno` 中，可用 `perror` 或 `strerror(errno)` 转成可读文本；只对确实失败的调用读取 `errno`。
 - 释放资源采用与获取相反的顺序，配合 `goto` 清理模式，确保每条错误路径都释放已获得的 `FILE *` 与堆内存。
+
+`goto` 清理模式的完整形态如下，所有错误分支统一跳到按获取顺序逆序释放的标签处：
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+int process(const char *path) {
+    FILE *fp = fopen(path, "rb");
+    if (!fp) return -1;
+    char *buf = malloc(4096);
+    int rc = -1;
+    if (!buf) goto out_fp;
+    if (fread(buf, 1, 4096, fp) == 0) goto out_buf;   /* 失败点跳到最近一次成功获取之后 */
+    rc = 0;
+out_buf:
+    free(buf);
+out_fp:
+    fclose(fp);
+    return rc;
+}
+```
+
+标签按资源获取的逆序排列，任何一层失败都能正确释放已获得的资源，且不会重复释放未获得的资源；深嵌套的 `if/else` 错误分支因此被压平成一条线性路径，这是 Linux 内核代码的标准风格。
 
 ## 7. 模块化、头文件与库
 
@@ -250,6 +298,8 @@ gcc main.c -L. -lvec -Wl,-rpath,'$ORIGIN' -o app_dyn                # 动态库
 
 动态库还可通过 `dlopen`、`dlsym`、`dlclose`（链接时加 `-ldl`）在运行期按名称加载符号，实现插件机制，但调用方需自行处理符号不存在与版本不匹配。
 
+共享库的命名遵循 **soname 机制**：`libvec.so.1.2.3` 是真实文件，`libvec.so.1`（soname，含主版本号）是指向它的软链接，`libvec.so`（无版本号）仅供编译链接期使用。主版本变化代表 ABI 不兼容，可执行文件按记录的 soname 寻找库，因此更新小版本只需替换真实文件，升级主版本则必须重新链接。`ldd ./app` 可列出程序运行期实际依赖的共享库及其解析路径，排查「库找不到」类故障时先看它的输出。
+
 ## 8. 未定义行为与可移植性
 
 ### 8.1 未定义行为及其危险
@@ -270,6 +320,8 @@ int always_true(int x) { return x + 1 > x; }     /* 编译器可假定不溢出�
 - 字节序不可假设：整数 `1` 在内存中最低地址字节为 `1` 是小端，为 `0` 是大端，可用 `unsigned char b; memcpy(&b, &v, 1);` 判断。
 - 不要用 `fwrite` 直接写出含指针或位域的结构体作为文件格式，应逐字段按明确字节序序列化；C99 起整数除法向零截断，余数符号随被除数，浮点数不要直接用 `==` 比较。
 
+严格别名规则值得单独展开：标准规定不能通过不兼容类型的左值访问对象，所以 `float f = 1.5f; int bits = *(int *)&f;` 是未定义行为，编译器有权把这两行重排或直接删除。合法替代是 `memcpy(&bits, &f, sizeof bits)`，GCC 还明确支持通过 `union` 复用同一块存储。这条规则的存在让编译器可以放心地基于「不同类型不同存储」的假设做优化，违反它的代码在 `-O0` 下侥幸正常、在 `-O2` 下常表现为「检查被优化掉」，属于最隐蔽的一类 UB。
+
 ## 9. Sanitizer 与调试案例
 
 ### 9.1 工具命令
@@ -281,6 +333,8 @@ valgrind --leak-check=full --error-exitcode=1 ./demo
 ```
 
 AddressSanitizer（ASan）在编译期插桩，检查堆/栈/全局越界、释放后使用与双重释放；LeakSanitizer 通常随 ASan 开启，报告未释放内存；UBSan 检查未定义行为；ThreadSanitizer（TSan）检查数据竞争，不能与 ASan 同时使用。Valgrind 无需重新编译，但运行较慢。
+
+读懂 ASan 报告有固定套路：第一行是错误类型（如 `heap-buffer-overflow WRITE of size 4`），随后是出错访问的完整栈回溯；再往下分三段——本次访问地址的归属说明（`Address ... is located ...`）、该内存的分配栈（`allocated by thread`）以及相邻内存的布局示意。把这三段栈与源码逐一对应，绝大多数内存错误可以在十分钟内定位；Leaks 报告则按「间接泄漏/直接泄漏」分类，每条泄漏附分配栈。
 
 ### 9.2 两个典型案例
 
@@ -354,7 +408,54 @@ $$
 
 `vec_free` 把指针置空防止误用悬空指针；`vec_push` 先把 `realloc` 的返回值交给临时指针，失败时仍保留原数组，满足强异常安全；接口用 `size_t` 表示下标、用返回值报告错误。
 
-## 11. 教材化例题
+## 11. 内存调试实战案例
+
+本节用一个「故意写错两次」的链表程序，完整走一遍从编译警告到 Sanitizer 报告再到修复的流程，示范真实工程中定位内存问题的方法论。
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Node { int val; struct Node *next; } Node;
+
+Node *build(int n) {
+    Node *head = NULL;
+    for (int i = 0; i < n; ++i) {
+        Node *p = malloc(sizeof(Node) - 4);   /* 错误一：少分配 4 字节 */
+        if (!p) exit(1);
+        p->val = i; p->next = head; head = p;
+    }
+    return head;
+}
+void destroy(Node *head) {
+    while (head) { Node *nx = head->next; free(head); head = nx; }
+}
+int main(void) {
+    Node *h = build(10);
+    printf("%d\n", h->val);
+    destroy(h);
+    destroy(h);                               /* 错误二：重复销毁同一链表 */
+    return 0;
+}
+```
+
+**第一轮：编译期。** `gcc -std=c17 -Wall -Wextra -g bug.c -o bug` 能顺利通过——两处错误都不产生警告。这说明警告只能拦截「模式可识别」的问题，内存布局类错误必须依赖运行期工具。
+
+**第二轮：ASan 抓越界。** 用 `gcc -g -fsanitize=address` 编译后运行，程序在 `p->next = head` 一行报 `heap-buffer-overflow WRITE of size 8`：`sizeof(Node)` 是 16 字节（`int` 4 字节 + 4 字节填充 + 指针 8 字节），少分配 4 字节后写指针字段就越过了块边界。报告同时给出 `allocated by thread` 的分配栈，直接指向 `malloc(sizeof(Node) - 4)`。修复：写回 `sizeof(Node)`，更稳的写法是 `sizeof(*p)`，类型改动时不会出错。
+
+**第三轮：ASan 抓重复释放。** 修复错误一后再运行，报 `attempting double-free`，并给出两次 `free` 的调用栈：`destroy(h)` 执行后 `h` 仍指向已释放的内存，第二次调用从同一地址再次 `free`。修复：函数返回后由调用方执行 `h = NULL;`，或把 `destroy` 改为 `void destroy(Node **head)` 在内部置空——C 的值传递决定了调用者的指针不会自动变空，这是接口设计时要主动承担的责任。
+
+**第四轮：泄漏路径。** 把两行 `destroy` 都注释掉再运行，程序正常输出、退出码为 0，但 LeakSanitizer 在退出时报告 `SUMMARY: AddressSanitizer: 160 byte(s) leaked in 10 allocation(s)`，每条泄漏附分配栈。「程序看起来完全正常」正是泄漏最危险的一面：单次运行无感，长期运行的服务最终会耗尽内存。
+
+修复后的交叉验证命令：
+
+```bash
+gcc -std=c17 -Wall -Wextra -g -fsanitize=address,undefined bug.c -o bug_asan && ./bug_asan
+valgrind --leak-check=full ./bug          # 双工具交叉验证
+```
+
+案例给出的方法论：先让编译器把能拦的都拦住；再用 ASan 跑核心路径，消灭「越界、重复释放、悬空访问」三类错误；最后核对泄漏报告，确认每条分配路径都有释放。对未初始化读取，MSan（Clang）或 Valgrind 是更合适的工具。
+
+## 12. 教材化例题
 
 ### 例题 1：动态字符串拼接
 
@@ -409,7 +510,70 @@ int main(void) {
 
 </details>
 
-## 12. 综合练习
+### 例题 3：用二级指针实现链表头插与弹出
+
+实现 `void push(Node **head, int val)`（头插）与 `int pop(Node **head)`（弹出并返回首元素，空表返回 -1），`pop` 需释放被删节点。
+
+```c
+#include <stdlib.h>
+typedef struct Node { int val; struct Node *next; } Node;
+
+void push(Node **head, int val) {
+    Node *p = malloc(sizeof *p);
+    if (!p) return;
+    p->val = val;
+    p->next = *head;
+    *head = p;                          /* 直接改写调用者的头指针 */
+}
+int pop(Node **head) {
+    if (*head == NULL) return -1;
+    Node *first = *head;
+    int v = first->val;
+    *head = first->next;                /* 头指针前移 */
+    free(first);
+    return v;
+}
+```
+
+<details>
+<summary>Check Solution</summary>
+
+用二级指针的收益是：空表与非空表、首节点与中间节点共用同一套逻辑，不需要单独维护「指向头节点的前驱指针」。`push` 中 `p->next = *head; *head = p;` 两句完成插入；`pop` 先取出首节点、让头指针指向第二个节点，再释放原首节点——顺序不能颠倒，先 `free` 再读 `first->next` 就是释放后使用。每次操作 $O(1)$。链表清空后应把头指针置 `NULL`（或由 `pop` 排空至返回 -1），避免悬空指针残留。
+
+</details>
+
+### 例题 4：带上下文指针的遍历回调
+
+实现 `void foreach(int *a, size_t n, void (*fn)(int, void *), void *ctx)`，对数组每个元素调用 `fn`；并用一个统计结构体计算总和与最大值，演示 `ctx` 的用法。
+
+```c
+#include <stdio.h>
+#include <stddef.h>
+typedef struct { long long sum; int max; int has; } Stats;
+static void collect(int x, void *ctx) {
+    Stats *s = ctx;
+    s->sum += x;
+    if (!s->has || x > s->max) { s->max = x; s->has = 1; }   /* has 标记首次见到元素 */
+}
+void foreach(int *a, size_t n, void (*fn)(int, void *), void *ctx) {
+    for (size_t i = 0; i < n; ++i) fn(a[i], ctx);
+}
+int main(void) {
+    int a[] = {3, 9, 4, 7};
+    Stats s = {0, 0, 0};
+    foreach(a, 4, collect, &s);
+    printf("%lld %d\n", s.sum, s.max);   /* 23 9 */
+}
+```
+
+<details>
+<summary>Check Solution</summary>
+
+回调签名中的 `void *ctx` 是 C 语言模拟闭包的关键：遍历逻辑只关心「对每个元素调用 fn」，统计逻辑通过 `ctx` 把自身状态带进回调，二者完全解耦。判断最大值时用布尔成员 `has` 记录「是否已见过元素」，回避「max 初始值取多小才对」的问题——若直接用 `INT_MIN` 作初始值，空数组时会输出错误的 1。时间复杂度 $O(n)$，每次回调一次间接调用；编译器无法内联函数指针时，这一点点开销是回调抽象的固有成本。
+
+</details>
+
+## 13. 综合练习
 
 ### 练习
 
@@ -441,5 +605,31 @@ char *my_strdup(const char *s) {
 <summary>Check Solution</summary>
 
 两处错误：其一，`f` 返回局部变量 `x` 的地址，函数返回后栈帧失效，`p` 是悬空指针，解引用 `*p` 是未定义行为；其二，`a[3]` 越界写入，同样是未定义行为。修正方式：`f` 改为通过输出参数写入调用者提供的存储，或返回 `malloc` 分配的堆内存并由调用者释放；数组写入改为合法下标，例如写入 `a[2]` 或把数组长度改为 4。定位时先用 `-Wall -Wextra` 发现「返回局部变量地址」告警，再用 ASan 捕获越界与悬空指针访问。
+
+</details>
+
+**练习 3**：实现迷你内存统计器 `void *track_malloc(size_t n)` 与 `void track_free(void *p)`，用全局计数器记录当前存活分配次数与总字节数，并提供 `void track_report(void)` 在程序退出前打印统计，用于粗查泄漏。
+
+<details>
+<summary>Check Solution</summary>
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+static size_t live_cnt, total_cnt, live_bytes;
+void *track_malloc(size_t n) {
+    void *p = malloc(n);
+    if (p) { ++live_cnt; ++total_cnt; live_bytes += n; }
+    return p;
+}
+void track_free(void *p) {
+    if (p) { --live_cnt; free(p); }        /* 字节数需查表归还，此处从简 */
+}
+void track_report(void) {
+    printf("live=%zu total=%zu bytes=%zu\n", live_cnt, total_cnt, live_bytes);
+}
+```
+
+思路：包装函数在真实分配前后维护计数器，程序末尾调用 `track_report`，`live` 不为 0 即存在泄漏。更完整的实现需要一张「指针 → 大小」映射表才能在 `free` 时归还字节数；本练习的简化版说明了一个重要事实——`malloc`/`free` 本身不携带大小信息，任何统计都要由使用方记录。这类包装器在无工具的嵌入式环境中仍然常用，但在桌面开发中已被 LeakSanitizer 与 Valgrind 取代。
 
 </details>

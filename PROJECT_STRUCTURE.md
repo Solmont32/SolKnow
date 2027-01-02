@@ -6,7 +6,7 @@
 - 站点地址：<https://solmont32.github.io/SolKnow/>
 - 仓库地址：<https://github.com/Solmont32/SolKnow>
 - 技术栈：VitePress 1.6（Vite 5）+ Vue 3 SFC + TypeScript + 原生 CSS
-- 文档规模：docs/ 290 篇 + blog/ 4 篇（合计约 58,300 行 Markdown）
+- 文档规模：docs/ 290 篇 + blog/ 4 篇（合计约 59,500 行 Markdown）
 
 ---
 

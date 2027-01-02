@@ -42,6 +42,19 @@ gcc -std=c17 -Wall -Wextra -Werror -g main.c math_utils.c -o app
 
 链接器为每个未定义符号寻找唯一实现并重定位地址：找不到实现报 `undefined reference`，同一符号有多份强定义报 `multiple definition`。多文件项目把函数声明放入头文件（用 `#ifndef` 包含守卫防止重复展开），把定义放入 `.c` 文件，再一起传给 `gcc` 编译。
 
+理解四个阶段最好的方式是亲眼看中间产物：`gcc -E main.c` 的输出中，原注释消失、`#include` 的位置被替换成几百行头文件声明；`gcc -S` 生成的汇编文件里能看到函数名标签与 `call` 指令。常用编译选项速查：
+
+| 选项 | 作用 |
+| :--- | :--- |
+| `-std=c17` | 指定语言标准，避免各编译器默认标准不一致 |
+| `-Wall -Wextra` | 打开绝大多数有价值的警告 |
+| `-Werror` | 把警告升级为错误，强制修复 |
+| `-g` | 生成调试信息供 gdb 使用 |
+| `-O0` / `-O2` | 关闭优化便于调试 / 发布级优化 |
+| `-I` / `-L` / `-l` | 头文件目录 / 库搜索目录 / 链接库名（如 `-lm` 链接数学库） |
+
+编译是逐个翻译单元（Translation Unit）进行的：`gcc main.c math_utils.c` 实际是分别编译两个 `.c` 文件得到 `.o`，再统一链接。因此头文件中只需放声明（如 `int add(int, int);`），定义放在某一个 `.c` 中；若把定义写进头文件并被多个源文件包含，链接期就会报 `multiple definition`。
+
 ## 2. 数据类型与变量
 
 ### 2.1 基本类型与 sizeof
@@ -67,6 +80,24 @@ V = -b_{n-1} \cdot 2^{n-1} + \sum_{i=0}^{n-2} b_i \cdot 2^i
 $$
 
 因此 $n$ 位有符号整数范围是 $[-2^{n-1}, 2^{n-1}-1]$，无符号范围是 $[0, 2^n-1]$；同一位模式在两种类型间转换按模 $2^n$ 取余。例如 32 位下 `-1` 的位模式全 1，按 `unsigned int` 读出为 $4294967295$，所以 `int s = -1;` 与 `unsigned int u = 1u;` 比较会得到 `s >= u`，因为 `s` 被转换为无符号数；修复方式是统一类型并开启 `-Wsign-compare`。
+
+把 $n=8$（`int8_t`）代入公式可逐位验证补码：位模式 `1000 0000` 的值为 $-2^7 = -128$；`0111 1111` 的值为 $2^7-1 = 127$。取负的规律是「按位取反再加一」：`5` 的 8 位补码 `0000 0101`，取反得 `1111 1010`，加一得 `1111 1011`，正是 $-5$ 的补码，所以不溢出时 `~x + 1 == -x` 成立。
+
+溢出是初学者最容易踩的坑之一，下面的例子演示中间结果溢出导致结论错误：
+
+```c
+#include <stdio.h>
+#include <limits.h>
+int main(void) {
+    int a = 100000, b = 100000;
+    printf("%d\n", a * b);            /* 中间结果 10^10 已溢出 int，结果错误 */
+    long long c = (long long)a * b;   /* 先提升再乘，10000000000 正确 */
+    printf("%lld %d\n", c, INT_MAX);  /* int 上限 2147483647 */
+    return 0;
+}
+```
+
+避免溢出的原则：看到乘法或累加先估计数量级；两个 `int` 相乘结果可能超过 $2^{31}$ 时，把其中一个先转成 `long long`；`INT_MAX`、`LLONG_MAX` 等宏在 `<limits.h>` 中，边界判断直接引用宏而不是手写数字。
 
 ### 2.3 变量的声明、定义与初始化
 
@@ -95,6 +126,18 @@ int odd = (int)(x & 1u);
 ```
 
 对有符号负数左移、移位位数不小于类型宽度都是未定义行为。
+
+位运算是 C 语言贴近硬件的直接体现，常用技巧一览（以无符号数为例）：
+
+| 技巧 | 写法 | 说明 |
+| :--- | :--- | :--- |
+| 取第 $k$ 位 | `(x >> k) & 1u` | 结果为 0 或 1 |
+| 消去最低位的 1 | `x & (x - 1u)` | 结果为 0 当且仅当 $x$ 是 2 的幂 |
+| 提取最低的 1 | `x & (~x + 1u)` | 即 `x & -x` 的无符号等价形式 |
+| 大小写转换 | `c ^ 32` | 仅当 `c` 是同一英文字母的大小写时有效 |
+| 交换两数 | `a ^= b; b ^= a; a ^= b;` | 无临时变量，可读性差，且不能用于同一对象 |
+
+`x & (x - 1)` 每次消去最低位的 1，反复执行直到 $x$ 为 0 的操作次数就是二进制中 1 的个数（Brian Kernighan 算法），复杂度与 1 的个数成正比，而非与总位数成正比。
 
 ### 3.2 隐式转换、显式转换与求值顺序
 
@@ -146,6 +189,10 @@ do { ++n; } while (n < 5);                   /* n = 5 */
 
 等差数列求和公式为 $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$。`break` 跳出最近循环或 `switch`，`continue` 跳过本轮剩余语句；`goto` 仅建议用于函数末尾的集中错误清理（如统一 `free`、`fclose`）。
 
+循环最常见的三类陷阱需要刻意防范：一是**边界差一**，`<` 与 `<=`、下标从 0 还是从 1 开始，写完循环应先用最小规模（空数组、单元素数组）走一遍；二是**循环体内修改循环变量**，在 `for` 体中再对 `i` 赋值会让步进逻辑失控；三是**浮点循环计数**，`for (double x = 0.0; x != 1.0; x += 0.1)` 因舍入误差可能永不结束，浮点计数应改用整数计数再乘系数，或改用 `<` 加安全间隔判断。
+
+`while` 与 `for` 可以互相改写，但 `for` 把「初始化—条件—步进」集中在头部，更适合一眼看出循环次数的场景；`while (scanf("%d", &x) == 1)` 这类「以输入是否成功作为条件」的写法在交互程序中十分常用，输入结束（EOF）时 `scanf` 返回 `EOF`，循环自然终止。
+
 ## 5. 函数、递归、作用域与栈帧
 
 ### 5.1 函数与值传递
@@ -173,6 +220,8 @@ $$
 
 即指数级时间；改为迭代只需 $O(n)$ 时间与 $O(1)$ 空间。递归深度受栈大小限制，无限递归会导致栈溢出。
 
+把简单递归改写为迭代是工程中常见的优化：阶乘可用一个变量累乘，斐波那契可用两个变量滚动向前，都只需 $O(1)$ 空间。并非所有递归都容易消除——树遍历、快速幂这类「先递归再合并」的结构需要显式栈保存中间状态，改写收益有限；判断标准是：递归调用是否为函数体最后一步（尾递归），尾递归最容易转成循环。
+
 ### 5.3 栈帧与调用过程
 
 ```text
@@ -197,6 +246,22 @@ $$
 ### 6.1 数组与内存布局
 
 `int a[5]` 是一段连续存储，`a[i]` 等价于 `*(a + i)`，地址为 $\operatorname{base} + i \cdot \operatorname{sizeof}(\text{int})$；二维数组按行主序存放。数组名传给函数时退化为首元素指针，因此必须额外传入长度，且下标不做越界检查。
+
+二维数组作为函数参数时，除第一维外各维长度必须写明，因为编译器需要它计算行地址：
+
+```c
+#include <stdio.h>
+void print_row_sums(int m[][4], int rows) {   /* 列数 4 不能省略 */
+    for (int i = 0; i < rows; ++i) {
+        int s = 0;
+        for (int j = 0; j < 4; ++j) s += m[i][j];
+        printf("%d ", s);
+    }
+}
+int main(void) { int g[2][4] = {{1,2,3,4},{5,6,7,8}}; print_row_sums(g, 2); putchar('\n'); }
+```
+
+按行主序意味着 `m[i][j]` 的地址为 $\operatorname{base} + (i \cdot 4 + j) \cdot \operatorname{sizeof}(\text{int})$，列数正是把两个下标折算成一维偏移的关键，缺了它 `m[i]` 的寻址无法进行。C99 起还支持变长数组形参 `void f(int rows, int cols, int m[rows][cols])`，但可移植代码中更推荐直接传首元素指针与两个维度。
 
 ```c
 #include <stdio.h>
@@ -260,6 +325,17 @@ int main(void) {
 
 枚举为整型常量命名，提升可读性；`typedef` 仅创建类型别名而非新类型，与做文本替换的 `#define` 有本质区别。
 
+结构体在真实项目中常与「标签 + typedef」配合，让声明不必每次写 `struct`：
+
+```c
+typedef struct Node {
+    int val;
+    struct Node *next;        /* 成员引用自身类型时必须用完整标签名 */
+} Node;
+```
+
+自引用结构体的成员只能是指向同类型的指针——类型尚未定义完成时，指针大小已知而对象大小未知，这正是链表、树等递归数据结构在 C 中的表达方式。C11 起还允许**柔性数组成员**（Flexible Array Member）：结构体最后一个成员写成 `char data[];`，配合 `malloc(sizeof(Node) + n)` 把额外容量紧贴在结构体尾部，实现「一次分配携带变长负载」。
+
 ## 8. 格式化输入输出
 
 ### 8.1 printf 格式说明符
@@ -290,6 +366,8 @@ int main(void) {
 ```
 
 `snprintf` 最多写入 `size - 1` 个字符并补 `'\0'`，返回值是本应写入的长度；返回值不小于 `size` 说明发生截断。
+
+`printf` 与 `scanf` 的返回值本身就是诊断信息：`printf` 返回输出的字符数，`scanf` 返回成功赋值的项数，遇到输入流结束返回 `EOF`。忽略返回值时，输入失败会让变量保持旧值甚至未初始化，后续逻辑全部基于脏数据运行。混用 `scanf("%d")` 与 `fgets` 还有一个隐蔽问题：`%d` 只消费数字，会把换行符留在输入缓冲区，随后的 `fgets` 立刻读到空行；解决办法是在两次读取之间用 `getchar()` 循环吃掉残留字符，或统一改用 `fgets` 加 `sscanf` 解析。
 
 ## 9. gcc 与 gdb 基础调试
 
@@ -326,6 +404,8 @@ for (int i = 0; i <= 3; ++i) a[i] = i;   /* i == 3 越界写入 */
 
 普通编译下程序可能看似正常，却已破坏相邻栈空间；ASan 会立即报告 `stack-buffer-overflow` 并指出出错行。定位崩溃的通用流程：运行看崩溃信息，用 `backtrace` 找调用栈与行号，用 `info locals` 与 `print` 检查变量，最后对照源码分析越界或空指针；永远不要用「这次能跑」判断内存正确性。
 
+gdb 还提供几个进阶手段：`break 22 if i == 3` 设置条件断点，只在条件成立时停下，免去逐次 `continue`；`watch a[i]` 设置观察点，变量被修改时自动中断，是定位「数据何时被改坏」的利器；`info break` 列出断点、`delete n` 删除指定断点；`up`/`down` 与 `frame n` 在调用栈各帧之间切换检查不同层级的局部变量。程序崩溃后若生成了 core 转储文件，用 `gdb ./app core` 可直接检查崩溃现场，无需复现操作步骤。
+
 ## 10. 常见错误与最佳实践
 
 | 错误类型 | 典型现象 | 修复方法 |
@@ -340,7 +420,67 @@ for (int i = 0; i <= 3; ++i) a[i] = i;   /* i == 3 越界写入 */
 
 最佳实践：始终用 `-Wall -Wextra -Werror` 构建；声明即初始化；所有输入检查返回值；优先使用带边界的字符串函数；提交前用 ASan 与 UBSan 跑一轮测试。
 
-## 11. 教材化例题
+## 11. 经典算法入门模板
+
+基础教程阶段最值得手写的四段代码是素数判断、排序、二分查找与进制转换，它们覆盖了循环、数组、边界条件与复杂度比较的核心套路。
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+
+/* 素数判断：试除到 sqrt(n) 即可，复杂度 O(sqrt(n)) */
+bool is_prime(long long n) {
+    if (n < 2) return false;
+    for (long long i = 2; i * i <= n; ++i)
+        if (n % i == 0) return false;
+    return true;
+}
+
+/* 冒泡排序：每轮把未排序部分的最大值「冒」到末尾，复杂度 O(n^2) */
+void bubble_sort(int a[], int n) {
+    for (int i = 0; i < n - 1; ++i) {
+        bool swapped = false;
+        for (int j = 0; j < n - 1 - i; ++j)
+            if (a[j] > a[j + 1]) {
+                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+                swapped = true;
+            }
+        if (!swapped) break;              /* 一轮无交换说明已有序，提前结束 */
+    }
+}
+
+/* 二分查找：左闭右开区间 [lo, hi)，避免端点混用出错，复杂度 O(log n) */
+int binary_search(const int *a, int n, int target) {
+    int lo = 0, hi = n;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;     /* 避免 lo + hi 相加溢出 */
+        if (a[mid] == target) return mid;
+        if (a[mid] < target) lo = mid + 1; else hi = mid;
+    }
+    return -1;
+}
+
+int main(void) {
+    int a[8] = {5, 3, 8, 1, 9, 2, 7, 4};
+    bubble_sort(a, 8);
+    printf("%d %d %d\n", is_prime(97), binary_search(a, 8, 7), binary_search(a, 8, 6));
+    for (int i = 0; i < 8; ++i) printf("%d ", a[i]);   /* 1 2 3 4 5 7 8 9 */
+    putchar('\n');
+}
+```
+
+三个模板各有值得记忆的细节：素数判断用 `i * i <= n` 而不是调用 `sqrt`，避免浮点误差且省去 `<math.h>`；冒泡排序的 `swapped` 标志让已有序输入的最好情况降到 $O(n)$；二分查找采用左闭右开区间与 `lo + (hi - lo) / 2` 的中点写法，这两处正是二分最容易写错的边界。量化对比一下复杂度的威力：$n = 10^4$ 时冒泡约需 $10^8$ 量级的比较，而在 $10^9$ 规模的有序数组中定位一个元素，二分查找也只需约 $\log_2 10^9 \approx 30$ 次比较——规模越大，复杂度差异呈数量级拉开。
+
+进制转换演示「除基取余」与位运算两种视角的等价性：
+
+```c
+void print_binary(unsigned int x) {
+    for (int k = 31; k >= 0; --k) putchar('0' + (x >> k & 1u));   /* 逐位右移取位输出 */
+    putchar('\n');
+}
+```
+
+## 12. 教材化例题
 
 ### 例题 1：闰年判断与月份天数
 
@@ -395,7 +535,63 @@ $$
 
 </details>
 
-## 12. 综合练习
+### 例题 3：字符串逆置与回文判断
+
+输入一行字符串（长度不超过 1000），输出它的逆置，并判断原串是否为回文串。
+
+```c
+#include <stdio.h>
+#include <string.h>
+int main(void) {
+    char buf[1001];
+    if (!fgets(buf, sizeof buf, stdin)) return 1;
+    size_t len = strcspn(buf, "\r\n");            /* 截断 fgets 保留的换行符 */
+    buf[len] = '\0';
+    for (size_t i = 0; i < len / 2; ++i) {        /* 双指针原地交换 */
+        char t = buf[i]; buf[i] = buf[len - 1 - i]; buf[len - 1 - i] = t;
+    }
+    puts(buf);
+    int ok = 1;
+    for (size_t i = 0; ok && i < len / 2; ++i)    /* 回文性在逆置前后不变 */
+        if (buf[i] != buf[len - 1 - i]) ok = 0;
+    printf("%s\n", ok ? "yes" : "no");
+}
+```
+
+<details>
+<summary>Check Solution</summary>
+
+关键点有三个：`fgets` 会把换行符存入缓冲区，必须用 `strcspn(buf, "\r\n")` 定位并截断，否则逆置会把 `\n` 挪到开头；逆置只需遍历一半长度，`len / 2` 次镜像交换即可完成，复杂度 $O(n)$、空间 $O(1)$；回文判断复用同一对镜像下标 `buf[i]` 与 `buf[len - 1 - i]`，由于「是回文」这一性质在逆置前后不变，逆置之后判断结果与原串一致，无需额外数组。
+
+</details>
+
+### 例题 4：位数与逆序数
+
+输入一个正整数 $n$（$n < 2^{31}$），输出它的十进制位数与逆序数（如 1200 的逆序数为 21，前导零不计）。
+
+```c
+#include <stdio.h>
+int main(void) {
+    long long n;
+    if (scanf("%lld", &n) != 1 || n <= 0) return 1;
+    int digits = 0;
+    long long rev = 0;
+    for (; n > 0; n /= 10) {
+        rev = rev * 10 + n % 10;    /* 每步把末位追加到结果尾部 */
+        ++digits;
+    }
+    printf("%d %lld\n", digits, rev);
+}
+```
+
+<details>
+<summary>Check Solution</summary>
+
+循环不变量是：执行 $k$ 轮后，`rev` 等于原数末 $k$ 位构成的数，`n` 等于原数去掉末 $k$ 位后的商。`n % 10` 取末位、`n / 10` 去末位、`rev * 10 + d` 把新位追加到尾部，三者组合是十进制分解的标准套路；位数即循环轮次，与以 10 为底的对数相差 1。逆序数最大可达 $10^{10}$ 量级（如 1999999999 逆序后为 9999999991），用 `long long` 存储才稳妥——这正是基础教程反复强调的「先估数量级再选类型」。每轮一次除法与一次乘加，复杂度 $O(\log_{10} n)$。
+
+</details>
+
+## 13. 综合练习
 
 ### 练习
 
@@ -439,5 +635,33 @@ int main(void) {
 ```
 
 递推关系为 $C_i^j = C_{i-1}^{j-1} + C_{i-1}^j$，边界 $C_i^0 = C_i^i = 1$。第 20 行最大元素为 $\binom{19}{9} = 92378$，在 `int` 范围内，无需 64 位类型。
+
+</details>
+
+**练习 3**：用 `fgets` 读入一行（长度不超过 1000），统计其中大写字母、小写字母、数字与其他字符的个数并输出。
+
+<details>
+<summary>Check Solution</summary>
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+int main(void) {
+    char buf[1001];
+    if (!fgets(buf, sizeof buf, stdin)) return 1;
+    int upper = 0, lower = 0, digit = 0, other = 0;
+    for (size_t i = 0; i < strlen(buf); ++i) {
+        unsigned char c = (unsigned char)buf[i];   /* 传给 ctype 函数前转为 unsigned char */
+        if (isupper(c)) ++upper;
+        else if (islower(c)) ++lower;
+        else if (isdigit(c)) ++digit;
+        else ++other;                              /* 换行符也计入 other */
+    }
+    printf("%d %d %d %d\n", upper, lower, digit, other);
+}
+```
+
+要点：`ctype.h` 的分类函数要求参数可表示为 `unsigned char` 或 `EOF`，`char` 恰为负值时（如中文字节）直接传入是未定义行为，必须先转换；换行符属于「其他字符」，若不想统计可在循环前用 `strcspn` 截断。单次遍历完成，复杂度 $O(n)$。
 
 </details>

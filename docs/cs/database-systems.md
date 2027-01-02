@@ -446,3 +446,26 @@ JOIN student s ON s.sid = sc.sid JOIN course c ON c.cid = sc.cid WHERE sc.grade 
 4. 页数约为 $\lceil 2\times10^6 \times 200 / 16384 \rceil \approx 24415$。页内指针数 $f = \lfloor (16384 - 64)/(8 + 6) \rfloor \approx 1165$，单个叶页约容纳 $16384/200 \approx 82$ 行，故两层结构（根 + 叶）仅能索引约 $1165 \times 82 \approx 9.5 \times 10^4$ 行，必须使用三层：根页、内部页、叶页各一次访问，约 3 次页访问。
 
 </details>
+
+5. 事务 $T_1$ 与 $T_2$ 的调度为 $R_1(A), W_2(A), W_1(B), R_2(B), C_1, C_2$，判断该调度是否冲突可串行化；若可，给出等价的串行顺序。
+6. 表 `emp(id, name, salary, dept_id)`，编写 SQL 找出每个部门工资最高的员工（并列最高时都输出）。
+
+<details>
+<summary>Check Solution</summary>
+
+5. 冲突操作对：$R_1(A)$ 与 $W_2(A)$ 之间，$T_1$ 先读 $A$、$T_2$ 后写 $A$，构成 $T_1 \to T_2$ 的读-写冲突；$W_1(B)$ 与 $R_2(B)$ 之间，$T_1$ 写 $B$、$T_2$ 读 $B$，构成 $T_1 \to T_2$ 的写-读冲突。优先图中只有边 $T_1 \to T_2$，无环，故**冲突可串行化**，等价于串行执行 $T_1$ 后执行 $T_2$。注意 $W_2(A)$ 与 $W_1(B)$ 操作的是不同数据项，不构成冲突。
+
+6. 窗口函数写法最简洁：
+
+```sql
+SELECT id, name, salary, dept_id
+FROM (
+  SELECT *, RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rk
+  FROM emp
+) t
+WHERE rk = 1;
+```
+
+`RANK()` 给并列最高工资的行相同的排名，因此并列时都输出；`ROW_NUMBER()` 会随机淘汰并列者，`DENSE_RANK()` 排名连续但此处不影响结果。等价的相关子查询写法为 `WHERE salary = (SELECT MAX(salary) FROM emp e2 WHERE e2.dept_id = emp.dept_id)`，可读性稍差但兼容性更好；若部门表可能为空，还要用左连接保留无员工的部门。
+
+</details>

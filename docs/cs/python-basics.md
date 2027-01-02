@@ -446,3 +446,45 @@ print([(s["name"], s["score"]) for s in rows])
 第 1 题仅当新元素严格大于当前最大值时更新次大值，并跳过与最大值相等的重复元素；空列表或只有一个不同值时应返回 `None`。第 2 题若文件为空，`most_common(1)` 返回空列表，调用方需处理无数据情形。第 3 题使用 `ensure_ascii=False` 保留中文，`reverse=True` 实现降序。
 
 </details>
+
+4. 统计字符串 `text` 中每个单词出现的次数，并按次数降序、同频按字典序升序输出前 3 个单词（忽略大小写与标点，单词以空格分隔）。
+5. 编写装饰器 `count_calls`，统计被装饰函数被调用的次数，并让每次调用后可通过属性或函数读取累计次数；用它对一个简单函数做三次调用并验证计数。
+
+<details><summary>Check Solution</summary>
+
+```python
+# 4. 词频统计（Counter + 排序）
+from collections import Counter
+import re
+
+text = "the quick brown fox jumps over the lazy dog the fox"
+words = re.findall(r"[a-z]+", text.lower())
+top3 = Counter(words).most_common()[:3]
+# 同频按字典序：先按 -次数 再按 单词
+top3 = sorted(Counter(words).items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+print(top3)   # [('the', 3), ('fox', 2), ('brown', 1)]
+```
+
+第 4 题用 `re.findall(r"[a-z]+", ...)` 去掉标点并统一小写，`Counter.most_common()` 默认已按次数降序，但同频元素顺序不保证字典序；需要「次数降序、同频字典序升序」时改用 `sorted(items, key=lambda kv: (-kv[1], kv[0]))`，负号让次数大的排在前面。
+
+```python
+# 5. 计数装饰器（闭包 + 函数属性）
+def count_calls(func):
+    def wrapper(*args, **kwargs):
+        wrapper.count += 1
+        return func(*args, **kwargs)
+    wrapper.count = 0            # 用闭包变量 wrapper.count 保存状态
+    return wrapper
+
+@count_calls
+def greet(name):
+    return f"hello, {name}"
+
+for _ in range(3):
+    greet("SolKnow")
+print(greet.count)   # 3
+```
+
+第 5 题把计数存放在装饰器返回的 `wrapper` 函数对象的属性上，避免了在闭包内用 `nonlocal` 声明；`wrapper.count` 对调用方通过 `greet.count` 可见。若要支持多个函数各自计数，装饰器为每次装饰生成独立的 `wrapper`，互不干扰。这一模式是「装饰器 + 闭包」的最小组合，进阶教程会进一步讨论带参数的装饰器与 `functools.wraps` 保留元信息。
+
+</details>

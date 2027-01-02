@@ -446,3 +446,46 @@ asyncio.run(main())
 第 1 题只保留当前块，空间复杂度为 $O(\text{size})$，时间复杂度为 $O(n)$；若输入为空则不会产出任何块。第 2 题用参数元组作为缓存键，因此要求参数可哈希；装饰器内缓存生命周期与函数相同。第 3 题信号量容量为 2，5 个任务每个耗时 0.1 秒，分三批执行，理论耗时约 0.3 秒；并发时任务之间由事件循环切换，不需要线程。
 
 </details>
+
+4. 实现上下文管理器 `Timer`，用 `with Timer() as t:` 记录代码块耗时，退出时打印；说明 `__enter__` 的返回值如何绑定到 `as` 后的名字，以及 `__exit__` 返回 `True` 的后果。
+5. 用 `typing` 写一个泛型函数 `first(seq: Sequence[T]) -> T`，返回序列第一个元素、空序列抛 `ValueError`；解释 `TypeVar` 的作用，并给出一个让静态检查器能推断返回类型的具体调用。
+
+<details><summary>Check Solution</summary>
+
+```python
+# 4. 计时上下文管理器
+import time
+
+class Timer:
+    def __enter__(self):
+        self.start = time.perf_counter()
+        return self                 # __enter__ 的返回值绑定到 as 后的 t
+    def __exit__(self, exc_type, exc, tb):
+        elapsed = time.perf_counter() - self.start
+        print(f"耗时 {elapsed:.4f}s")
+        return False                # 返回 False：不吞掉异常，让它继续向上传播
+
+with Timer() as t:
+    total = sum(range(10_000_000))
+```
+
+第 4 题中 `__enter__` 的返回值就是 `with ... as t` 中 `t` 的值，通常返回 `self` 或某种句柄；`__exit__` 的三个参数在无异常时都是 `None`，返回 `False`（或 `None`）表示**不抑制**异常，返回 `True` 则吞掉异常、代码块外的流程照常继续——生产代码几乎不应无差别返回 `True`，否则会掩盖真实错误。
+
+```python
+# 5. 泛型函数与 TypeVar
+from typing import Sequence, TypeVar
+
+T = TypeVar("T")
+
+def first(seq: Sequence[T]) -> T:
+    if not seq:
+        raise ValueError("空序列没有第一个元素")
+    return seq[0]
+
+name: str = first(["Alice", "Bob"])      # 静态检查器推断 first 返回 str
+count: int = first([1, 2, 3])            # 推断返回 int
+```
+
+第 5 题中 `TypeVar("T")` 声明一个类型变量，让 `first` 的入参与返回值共享同一个类型：传入 `list[str]` 时返回类型被推断为 `str`，传入 `list[int]` 时推断为 `int`，避免了把返回类型写成 `object` 或 `Any` 后丢失类型信息。`Sequence` 是只读协议，`list`、`tuple`、`str` 都满足；若需要可变序列则用 `MutableSequence`。空序列的判断在 `__len__` 为 0 时抛出 `ValueError`，调用方应提前校验或捕获。
+
+</details>

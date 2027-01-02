@@ -447,4 +447,93 @@ int main() {
 
 </details>
 
+**练习 8.4（LRU 缓存）**：设计一个 `LRUCache`，`get(key)` 返回缓存值（不存在返回 `-1`），`put(key, value)` 写入或更新缓存；当容量已满时淘汰最久未使用的项。要求 `get` 与 `put` 均为 $O(1)$ 平均复杂度。
+
+<details>
+<summary>Check Solution</summary>
+
+**解答**：核心是「哈希表 + 双向链表」。哈希表把 `key` 映射到链表节点，做到 $O(1)$ 查找；双向链表按「最近使用 → 最久未使用」排序，头部是最近访问、尾部是最久未使用。`get` 命中时把节点移到头部；`put` 时若已存在则更新值并移到头部，否则在头部插入新节点，容量超限则删除尾部节点并从哈希表移除。
+
+```python
+class Node:
+    def __init__(self, k=0, v=0):
+        self.k, self.v, self.prev, self.next = k, v, None, None
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.cap = capacity
+        self.map = {}
+        self.head, self.tail = Node(), Node()      # 哨兵头尾
+        self.head.next, self.tail.prev = self.tail, self.head
+
+    def _remove(self, node):
+        node.prev.next, node.next.prev = node.next, node.prev
+
+    def _insert_front(self, node):
+        node.next, node.prev = self.head.next, self.head
+        self.head.next.prev = self.head.next = node
+
+    def get(self, key: int) -> int:
+        if key not in self.map:
+            return -1
+        node = self.map[key]
+        self._remove(node); self._insert_front(node)
+        return node.v
+
+    def put(self, key: int, value: int) -> None:
+        if key in self.map:
+            self.map[key].v = value
+            node = self.map[key]
+            self._remove(node); self._insert_front(node)
+            return
+        node = Node(key, value)
+        self.map[key] = node
+        self._insert_front(node)
+        if len(self.map) > self.cap:
+            old = self.tail.prev
+            self._remove(old); del self.map[old.k]
+```
+
+哨兵头尾节点消除「删除首尾」的特判，是链表题目的惯用手法；`_remove` 与 `_insert_front` 均只改动常数个指针，因此整体 $O(1)$。实际工程中 Python 有 `collections.OrderedDict` 可一行实现同样语义，但手写版本揭示了 LRU 的底层机制。
+
+</details>
+
+**练习 8.5（二分查找边界）**：给定升序数组 `nums` 与目标值 `target`，返回 `target` 第一次与最后一次出现的下标；若不存在返回 `[-1, -1]`。要求 $O(\log n)$。
+
+<details>
+<summary>Check Solution</summary>
+
+**解答**：分别求「第一个不小于 `target` 的位置」（lower_bound）与「第一个大于 `target` 的位置」（upper_bound），后者减一即最后出现位置。两次二分各 $O(\log n)$。
+
+```python
+def search_range(nums, target):
+    def lower_bound(x):
+        lo, hi = 0, len(nums)
+        while lo < hi:                       # 左闭右开 [lo, hi)
+            mid = (lo + hi) // 2
+            if nums[mid] < x: lo = mid + 1
+            else: hi = mid
+        return lo
+
+    def upper_bound(x):
+        lo, hi = 0, len(nums)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if nums[mid] <= x: lo = mid + 1
+            else: hi = mid
+        return lo
+
+    left = lower_bound(target)
+    if left == len(nums) or nums[left] != target:
+        return [-1, -1]
+    return [left, upper_bound(target) - 1]
+
+print(search_range([5, 7, 7, 8, 8, 10], 8))   # [3, 4]
+print(search_range([5, 7, 7, 8, 8, 10], 6))   # [-1, -1]
+```
+
+要点：左闭右开区间 `[lo, hi)` 配合 `hi = mid`、`lo = mid + 1` 保证不陷入死循环，且 `lo` 始终是「第一个满足条件的位置」。`lower_bound` 与 `upper_bound` 的差异只在 `<=` 与 `<`：前者找第一个 $\ge x$，后者找第一个 $> x$。判断「未找到」要同时验证越界与值不等，二者缺一不可。
+
+</details>
+
 

@@ -381,3 +381,29 @@ printf 'ERROR 行数：%s\n' "$(grep -c 'ERROR' "$file")"
 第 1 题用 `useradd -g` 指定已存在的 `developers` 为主组，`-aG` 仅用于追加附加组；管理员组在 Debian/Ubuntu 中通常为 `sudo`，在 RHEL 系中通常为 `wheel`。第 2 题应确保私钥权限为 `600`，`ssh-copy-id` 会创建远程 `~/.ssh` 与 `authorized_keys` 并设置合适权限。第 3 题用 `${1:?消息}` 在缺少参数时立即报错退出；`wc -l < "$file"` 避免把文件名计入输出，`grep -c` 输出匹配行数且无匹配时返回状态码 1，但在命令替换中仍会正常输出 `0`。
 
 </details>
+
+4. 把权限 `rwxr-xr--` 转换为八进制表示；若某可执行文件属主为 `root` 且权限为 `4755`，解释 `4` 的含义与潜在安全风险。
+5. 统计 `access.log` 中状态码为 `200` 的请求数，并输出出现次数最多的 3 个 IP 及其次数（日志格式：`IP 时间 请求 状态码 字节数`）。
+
+<details><summary>Check Solution</summary>
+
+```bash
+# 4. 权限换算与特殊位
+# rwx=7  r-x=5  r--=4  →  rwxr-xr-- = 754
+chmod 754 file
+# 4755 中的 4 是 setuid 位：程序执行时进程以文件属主 root 的权限运行，
+# 典型例子是 passwd、sudo。若可执行文件存在漏洞，攻击者可借此提权，
+# 因此对 setuid 程序要格外审计，且脚本类文件上的 setuid 通常被内核忽略。
+stat -c '%a %U %n' /usr/bin/passwd   # 查看典型 setuid 程序
+```
+
+```bash
+# 5. 日志统计
+ok=$(awk '$4 == 200 {n++} END {print n+0}' access.log)
+echo "200 请求数：$ok"
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -3
+```
+
+第 4 题中八进制权限由「属主、属组、其他」三组各三位二进制位（`r=4, w=2, x=1`）相加得到：`rwx=7`、`r-x=5`、`r--=4`，合起来即 754。`4755` 的前导 `4` 是 setuid，后三位 755 表示属主 `rwx`、属组与其他 `r-x`。第 5 题 `awk '$4 == 200'` 按空格分隔后的第 4 列（状态码）过滤，`uniq -c` 前必须 `sort` 把相同 IP 聚到一起，最后的 `sort -rn | head -3` 得到 Top 3；若状态码列含非数字字符，可改用 `awk '$4 ~ /^200$/'` 精确匹配。
+
+</details>

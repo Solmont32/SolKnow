@@ -445,3 +445,25 @@ result in t4
 5. `t1` 在第一条指令被定义，在第二条指令被使用，因此 `t1` 的活跃区间与 `t2`（第二条指令定义后继续活跃）以及 `a`、`b` 的使用区间在第二条指令处重叠。若只有 2 个寄存器，`a`、`b`、`t1` 在定义 `t1` 时同时活跃（`b` 需要在第二条指令使用），需要把其中一个溢出到栈上，例如溢出 `a`；第二条指令后再把 `t1` 与 `b` 放入寄存器。这体现了图着色分配在寄存器不足时的溢出决策。
 
 </details>
+
+6. 给定文法 $E \to E + T \mid T$，$T \to T * F \mid F$，$F \to (E) \mid \text{id}$，求各非终结符的 FIRST 与 FOLLOW 集，并说明该文法为何不是 LL(1)。
+7. 把表达式 `x = a * (b + c)` 翻译为三地址码（TAC），并简述从 AST 生成三地址码的一般思路。
+
+<details>
+<summary>Check Solution</summary>
+
+6. 先求 FIRST：$\text{FIRST}(F) = \{(, \text{id}\}$，$\text{FIRST}(T) = \text{FIRST}(F) = \{(, \text{id}\}$，$\text{FIRST}(E) = \{(, \text{id}\}$。再求 FOLLOW：$\text{FOLLOW}(E) = \{), \$\}$；因为 $F \to (E)$，所以 $)$ 在 $\text{FOLLOW}(E)$ 中；$\text{FOLLOW}(T) = \{+, ), \$\}$（$E \to E + T$ 中 $T$ 后跟 $+$，且 $T$ 可出现在 $E$ 的末尾）；$\text{FOLLOW}(F) = \{*, +, ), \$\}$。
+
+该文法含左递归 $E \to E + T$ 与 $T \to T * F$，而递归下降/预测分析要求每个产生式由不同终结符引领，左递归使预测分析表同一表项出现多个候选（冲突），故不是 LL(1)。消除左递归后可得 $E \to T E'$、$E' \to + T E' \mid \varepsilon$、$T \to F T'$、$T' \to * F T' \mid \varepsilon$、$F \to (E) \mid \text{id}$，此时各产生式的 FIRST 互不相交，才成为 LL(1)。
+
+7. 三地址码：
+
+```text
+t1 = b + c
+t2 = a * t1
+x  = t2
+```
+
+一般思路是对 AST 做后序遍历：叶子节点（变量、常量）直接作为操作数返回；内部节点先递归生成左右子表达式的临时变量，再 `newTemp()` 分配新临时变量并输出一条形如 `t = op y z`（或 `t = op y`）的三地址码，最后把 `t` 返回给上层。赋值节点把右子树结果赋给左值变量。若存在短路求值（`&&`、`||`）或函数调用，还需引入条件跳转与标签，这正是第 5 章中间表示的核心内容。
+
+</details>

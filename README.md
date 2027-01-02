@@ -22,7 +22,7 @@ SolKnow 是一个基于 [VitePress](https://vitepress.dev/) 构建的中文知�
 | 金融 | [`docs/finance/`](docs/finance/index.md) | 10 | 金融基础、投资学、公司金融、固收、权益、衍生品 |
 | 导览与资源 | [`docs/intro.md`](docs/intro.md) | 2 | 知识库导览、资源导航 |
 
-合计 **290 篇** 文档（约 5.8 万行 Markdown）。
+合计 **290 篇** 文档（约 5.9 万行 Markdown）。
 
 ---
 

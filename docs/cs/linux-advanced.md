@@ -401,3 +401,33 @@ getfacl /srv/reports
 第 3 题可依次执行：`vmstat 1 5` 观察 `b`、`wa`、`si`/`so`，确认是磁盘阻塞还是内存不足导致的换页；`iostat -xz 1 3` 查看设备 `%util`、`await` 与队列深度，定位高延迟磁盘；`pidstat -d 1 5` 或 `iotop -o` 找出产生大量 I/O 的进程，必要时再用 `strace -c -p PID` 确认系统调用类型。若发现大量换页，应优先排查内存压力与 OOM 日志，而不是只优化磁盘。
 
 </details>
+
+4. 某数据库所在逻辑卷 `vg0/lv_data` 空间不足，写出一套「在线扩容」的安全步骤（假设卷组 `vg0` 仍有空闲空间），并说明每步如何验证结果。
+5. 用户反馈无法通过 SSH 登录远程服务器 `db01`，写出一套从本机到远程、由低层到高层的有序排查命令序列。
+
+<details><summary>Check Solution</summary>
+
+```bash
+# 4. LVM 在线扩容（假设 vg0 有 50G 空闲，扩到 +40G）
+sudo vgs vg0                          # 1. 确认空闲空间充足
+sudo lvextend -r -L +40G /dev/vg0/lv_data   # 2. -r 自动调用 resize2fs/xfs_growfs 同步文件系统
+df -h /data                           # 3. 验证挂载点容量已增长
+sudo lvs vg0                          # 4. 验证 LV 新大小与剩余空间
+```
+
+第 4 题中 `-r` 会在线扩容文件系统（ext4 用 `resize2fs`、XFS 用 `xfs_growfs`），必须在文件系统**已挂载**时执行；若省略 `-r`，则 `lvextend` 只扩大块设备，还需手动运行对应的文件系统扩容命令，否则 `df` 显示不变。扩容前建议先确认文件系统类型（`lsblk -f`）并做好备份，因为虽然 LVM 扩容通常是安全的，但一旦命令参数写错（如 `-L` 误写为收缩的大小）可能立即破坏数据。
+
+```bash
+# 5. SSH 登录失败排查（从本机到远程）
+ping -c 3 db01                        # 网络连通性
+ss -tulpn | grep ':22'                # 本机是否在监听（非必需）
+ssh -vv deploy@db01                   # 详细模式看握手卡在哪一步
+telnet db01 22   # 或 nc -vz db01 22   # TCP 22 端口是否可达
+sudo ss -tulpn | grep ':22'           # 在远程：确认 sshd 监听
+sudo systemctl status sshd            # 在远程：服务状态
+sudo tail -n 50 /var/log/secure       # 在远程：查看认证拒绝原因（RHEL 系为 /var/log/secure，Debian 系为 /var/log/auth.log）
+```
+
+第 5 题的核心是从低到高定位：`ping` 判网络层，`nc -vz` 判 TCP 层，`ssh -vv` 看协议层，最后到远程用服务状态与认证日志定位。常见根因依次是：防火墙拦截 22 端口、`sshd` 未运行或监听在非默认端口、`PasswordAuthentication`/`PermitRootLogin` 被关闭、`/etc/hosts.deny` 或 `fail2ban` 封禁了来源 IP、以及 `~/.ssh` 或 `authorized_keys` 权限过宽（应为 `700`/`600`）。排查时始终保持一个已登录会话作为回滚通道。
+
+</details>

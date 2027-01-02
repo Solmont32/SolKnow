@@ -49,6 +49,8 @@ g++ -std=c++17 -Wall -Wextra -Werror -g main.cpp -o app
 
 用写 C 的方式写 C++（继续手工 `malloc`/`free`、用 `char` 缓冲区、用裸指针表达所有权）是最常见的误区，后续章节会给出更安全的替代方案。
 
+从 C 转过来的读者还应养成几个「新习惯」：用 `nullptr` 取代 `NULL`（它的类型是 `std::nullptr_t`，不会与整数 0 混淆）；用 `const`、`constexpr` 常量取代 `#define` 宏；用 `static_cast<int>(d)` 取代 C 风格 `(int)d`——C 风格转换连不相关的指针转换都放行，一旦写错极难检索。编译期检查也可以更严格：`static_assert(sizeof(int) == 4, "平台假设不成立");` 在编译期验证平台假设，比运行期崩溃更早暴露问题。
+
 ## 2. 类与对象：构造、析构与 RAII
 
 ### 2.1 类定义、访问控制与 this
@@ -71,6 +73,17 @@ private: int x_, y_;
 
 编译器会自动生成拷贝构造函数与拷贝赋值运算符，它们执行**逐成员浅拷贝**；一旦类持有裸指针，浅拷贝会让两个对象指向同一块内存，最终重复释放。
 
+编译器何时自动生成特殊成员函数值得记一张表（C++17 语义）：
+
+| 特殊成员函数 | 默认生成条件 | 默认行为 |
+| :--- | :--- | :--- |
+| 默认构造函数 | 未声明任何构造函数 | 逐成员默认初始化 |
+| 拷贝构造 / 拷贝赋值 | 未声明移动操作与析构函数 | 逐成员拷贝 |
+| 移动构造 / 移动赋值 | 未声明拷贝操作、移动操作与析构函数 | 逐成员移动 |
+| 析构函数 | 总是生成（除非用户声明） | 逆序销毁各成员 |
+
+注意「声明了析构函数会连带禁用移动操作」这一连锁反应：为日志加上一个析构函数后，`vector` 扩容对该类就退化为拷贝；需要保留移动时应显式写 `= default`。
+
 ### 2.3 析构函数与 RAII
 
 对象离开作用域时自动调用析构函数，无论正常返回还是异常抛出（栈展开都会调用已构造对象的析构函数）：
@@ -90,6 +103,8 @@ private: std::FILE* fp_;
 ```
 
 **Rule of Three**：如果类需要自定义析构函数、拷贝构造函数、拷贝赋值运算符中的任意一个，通常三个都需要定义；禁止拷贝时显式 `= delete`，比写空实现更能表达意图。
+
+RAII 的资源不限于内存：互斥量（进阶教程的 `std::lock_guard`）、文件（`std::fstream`）、套接字、数据库连接都可以包装成「构造获取、析构释放」的类。判断一个类是否是合格的 RAII 封装有两个标准：析构函数无条件释放资源，不依赖调用者记得调用某个 `close()`；拷贝语义要么被禁止、要么转移或复制所有权，而不是复制句柄本身。标准库的智能指针就是最通用的 RAII 封装，进阶教程将系统展开。
 
 ## 3. 引用与 const
 
@@ -122,6 +137,8 @@ int main() {
 - 成员函数末尾加 `const` 表示不修改对象状态，`const` 对象只能调用 `const` 成员函数。
 - `mutable` 成员可在 `const` 成员函数中修改，仅用于缓存、日志计数等逻辑上不改变对象值的情形；常量引用绑定临时对象时会把临时对象生命周期延长到引用的生命周期结束。
 
+从实现角度看，引用通常被编译为自动解引用的 `const` 指针，占据一个机器字，「引用不占空间」只在被完全内联优化掉时成立。二者的真正差别在语义与检查：引用必须初始化、不能为空、不能改绑，编译器与阅读者都能据此排除一整类错误；接口参数可空时仍应使用指针（或 `std::optional`）显式表达「可能没有」的语义。
+
 ## 4. 函数重载与运算符重载
 
 ### 4.1 函数重载与重载决议
@@ -152,6 +169,8 @@ int main() { std::cout << Vec2(1, 2) + Vec2(3, 4) << '\n'; }   // (4, 6)
 ```
 
 原则：先实现 `+=` 再基于它实现 `+`，避免重复逻辑；`!=` 应基于 `==` 实现；前置递增 `operator++()` 返回引用，后置 `operator++(int)` 返回旧值副本；不要重载语义不明确的运算符。C++20 的三路比较 `<=>` 可减少比较运算符样板。
+
+并非所有运算符都适合重载：`&&`、`||`、逗号运算符在语法上可以重载，但重载会丢失短路求值与求值顺序保证，应当避免；`?:`、`::`、`.`、`.*` 与 `sizeof` 完全不可重载。重载也不改变运算符的优先级与结合性，更不能创造新运算符——设计接口时宁可提供命名清晰的成员函数，也不要为语法糖扭曲运算符语义。
 
 ## 5. 继承、虚函数与多态
 
@@ -192,6 +211,8 @@ int main() {
 ```
 
 **实现原理**：含虚函数的类在每个对象中放入隐藏的虚表指针 `vptr`，指向该类的虚函数表 `vtable`，表中按声明顺序保存虚函数地址；通过基类引用调用时运行期经 `vptr` 查表得到真实函数地址。
+
+虚函数的成本可以量化：每个含虚函数的对象多一个 `vptr`（64 位平台 8 字节），每次虚调用比直接调用多一次内存间接寻址，且编译器通常无法内联，在极高频的小函数上可测出差异；但绝大多数场景中，这点开销远小于它换来的扩展性。设计底线是：只有确实需要运行期分派时才把函数声明为 `virtual`，简单访问器不必虚化。C++11 的 `final` 能让编译器对「最终实现」做去虚化（devirtualization），兼顾扩展语义与内联优化。
 
 **关键规则**：通过基类指针 `delete` 派生类对象时基类析构函数必须是 `virtual`，否则派生类资源泄漏；用 `override` 防止签名拼错造成意外隐藏；`final` 禁止继续继承或重写；按值传递基类对象会发生**对象切片**，派生部分被裁掉，多态失效。重载、重写与隐藏的区别是：重载在同一作用域按参数列表区分、编译期绑定；重写要求派生类重定义基类 `virtual` 函数且签名一致、运行期绑定；隐藏是派生类同名函数屏蔽基类全部同名重载。
 
@@ -235,6 +256,18 @@ int main() {
 
 异常无法被调用者忽略且能跨越多层调用，但抛出与栈展开有开销；错误码适合高频路径或禁用异常的环境。析构函数不应抛出异常；声明为 `noexcept` 的函数若抛出异常会直接调用 `std::terminate`，因此移动构造函数与析构函数通常标记 `noexcept`。异常安全分三级：基本保证（不泄漏，对象处于合法但未指定状态）、强保证（失败时回滚到操作前状态，常用 copy-and-swap 实现）、不抛保证（`noexcept`）。
 
+两种错误处理机制的取舍可用下表概括：
+
+| 维度 | 异常 | 错误码 |
+| :--- | :--- | :--- |
+| 正常路径开销 | 接近零（零成本异常模型） | 无 |
+| 错误路径开销 | 栈展开较贵 | 低 |
+| 可否被忽略 | 类型系统无法强制处理 | 容易被静默忽略 |
+| 跨层传播 | 自动沿调用栈传播 | 逐层手动传递 |
+| 适用环境 | 桌面与服务端（默认开启异常） | 内核、嵌入式（常禁用异常）、热路径 |
+
+工程中最忌讳「两边都不靠」：既抛异常又不写 RAII 清理，或既返回错误码又半途 `throw`；同一项目内应统一约定一种机制为主。
+
 ## 8. 标准库基础：string、vector、iostream、algorithm
 
 ### 8.1 std::string 与 std::vector
@@ -264,6 +297,8 @@ $$
 $$
 
 其中 $n$ 为扩容后的元素个数。
+
+`std::string` 的一个实现细节叫**小字符串优化**（Small String Optimization，SSO）：主流实现把短字符串（如 libstdc++ 中 15 字节以内）直接存在对象内部的栈缓冲区里，只有超长字符串才在堆上分配。因此短字符串的拷贝与析构完全不碰堆，`std::move` 一个短字符串也不会发生指针转移；这也是「直接按值传递字符串」在多数场景下更快的原因之一。`c_str()` 返回的指针在字符串被修改或销毁后立即失效，不要长期保存。
 
 ### 8.2 iostream、格式化与 algorithm
 
@@ -336,7 +371,67 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build -j && ./buil
 
 `add_library(name STATIC|SHARED ...)` 定义库目标，`target_link_libraries(app PRIVATE libname)` 链接依赖。Debug 模式保留调试信息并关闭优化，Release 模式开启优化。链接错误的两大常见原因：只包含头文件却忘记把 `.cpp` 加入 `add_executable` 列表，导致 `undefined reference`；头文件中放非 `inline` 定义，导致 `multiple definition`。
 
-## 10. 教材化例题
+CMake 的核心概念是**目标与传递性**：`target_include_directories(app PRIVATE include)` 中的 `PRIVATE` 表示只影响本目标的编译；库目标对外暴露头文件目录时应写成 `PUBLIC`，链接它的目标会自动继承该目录，纯内部实现细节才用 `PRIVATE`。`CMAKE_BUILD_TYPE` 常取 `Debug`（`-O0 -g`）、`Release`（`-O2 -DNDEBUG`）与 `RelWithDebInfo`（`-O2 -g`）三种，调试与性能测试应切换到对应类型再编译。
+
+## 10. 综合小项目：命令行成绩单
+
+本节把前九章的内容压缩进一个约 60 行的完整程序：用结构体保存学生记录、用 `vector` 动态扩容、用 `string` 处理文本、用类封装统计逻辑、用 `<iomanip>` 格式化输出。
+
+```cpp
+#include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Student {                      // 纯数据聚合：用 struct
+    std::string name;
+    int score = 0;
+};
+
+class GradeBook {                     // 行为与不变量：用 class 封装
+public:
+    void add(const std::string& name, int score) {
+        students_.push_back({name, score});
+    }
+    double average() const {
+        if (students_.empty()) return 0.0;
+        int total = 0;
+        for (const auto& s : students_) total += s.score;
+        return static_cast<double>(total) / students_.size();
+    }
+    const Student* best() const {     // 返回指针表达「可能没有」：空表返回 nullptr
+        if (students_.empty()) return nullptr;
+        const Student* p = &students_[0];
+        for (const auto& s : students_) if (s.score > p->score) p = &s;
+        return p;
+    }
+    void print_report() const {
+        std::cout << std::left << std::setw(10) << "姓名"
+                  << std::right << std::setw(6) << "分数" << '\n';
+        for (const auto& s : students_)
+            std::cout << std::left << std::setw(10) << s.name
+                      << std::right << std::setw(6) << s.score << '\n';
+        std::cout << "平均分: " << std::fixed << std::setprecision(2)
+                  << average() << '\n';
+    }
+private:
+    std::vector<Student> students_;
+};
+
+int main() {
+    GradeBook book;
+    book.add("Alice", 90);
+    book.add("Bob", 85);
+    book.add("Cindy", 95);
+    book.print_report();
+    if (const Student* p = book.best())                 // 判空后再解引用
+        std::cout << "最高分: " << p->name << '\n';
+}
+```
+
+这个程序刻意展示了四组对比：纯数据的 `struct` 与封装行为的 `class` 如何分工；`average()` 返回 `double`、`best()` 返回指针以表达「可能为空」的语义；`const` 成员函数承诺只读，因此 `const GradeBook&` 也能完成统计与打印；输出流用 `std::left`/`std::right`、`std::setw`、`std::fixed` 完成表格对齐。由于 `GradeBook` 只持有 `vector` 成员，遵循 Rule of Zero，五个特殊成员函数全部使用编译器默认生成——拷贝即深拷贝、析构自动释放，这正是标准容器带来的解放。
+
+## 11. 教材化例题
 
 ### 例题 1：RAII 动态数组类（Rule of Three）
 
@@ -405,7 +500,66 @@ int main() { Circle c(2.0); Rect r(3.0, 4.0); print_area(c); print_area(r); }  /
 
 </details>
 
-## 11. 综合练习
+### 例题 3：不可拷贝、可移动的计时器类
+
+实现 `Timer` 类：构造时记录起点，`elapsed_ms()` 返回经过的毫秒数；禁止拷贝，允许移动（移动后源对象不再负责计时语义）。
+
+```cpp
+#include <chrono>
+class Timer {
+public:
+    Timer() : start_(std::chrono::steady_clock::now()) {}
+    Timer(const Timer&) = delete;
+    Timer& operator=(const Timer&) = delete;
+    Timer(Timer&&) noexcept = default;                // 移动：逐成员转移
+    Timer& operator=(Timer&&) noexcept = default;
+    double elapsed_ms() const {
+        using namespace std::chrono;
+        return duration<double, std::milli>(steady_clock::now() - start_).count();
+    }
+private:
+    std::chrono::steady_clock::time_point start_;
+};
+```
+
+<details>
+<summary>Check Solution</summary>
+
+要点：计时器持有「逻辑上的测量状态」，拷贝会让两个对象报告同一区间，语义混乱，因此显式 `= delete` 拷贝操作；声明删除拷贝后，移动操作必须显式 `= default` 才能保留（否则被连带禁用），且应标记 `noexcept` 以便容器安全扩容。时钟选择上，`steady_clock` 单调递增、不受系统时间被调整的影响，是测量时间间隔的正确时钟；`duration<double, std::milli>` 把时长换算为毫秒浮点数。测量本身 $O(1)$。
+
+</details>
+
+### 例题 4：用 string_view 实现安全整数解析
+
+实现 `std::optional<int> parse_int(std::string_view sv)`：当全部内容为十进制数字（可有前导正负号）时解析为 `int` 并返回，任何非法字符、空串或溢出返回 `std::nullopt`。
+
+```cpp
+#include <limits>
+#include <optional>
+#include <string_view>
+std::optional<int> parse_int(std::string_view sv) {
+    std::size_t i = 0;
+    bool neg = false;
+    if (i < sv.size() && (sv[i] == '+' || sv[i] == '-')) neg = (sv[i++] == '-');
+    if (i >= sv.size()) return std::nullopt;          // 只有符号没有数字
+    long long v = 0;
+    for (; i < sv.size(); ++i) {
+        if (sv[i] < '0' || sv[i] > '9') return std::nullopt;
+        v = v * 10 + (sv[i] - '0');
+        if (v > std::numeric_limits<int>::max()) return std::nullopt;   // 溢出防护
+    }
+    return static_cast<int>(neg ? -v : v);
+}
+```
+
+<details>
+<summary>Check Solution</summary>
+
+`string_view` 让函数零拷贝地接受 `std::string`、字面量与子串，比 `const std::string&` 更通用——后者接收 `const char*` 时会隐式构造临时 `string`。解析循环维护不变量：处理完前 $k$ 个数字后 `v` 等于它们构成的值；每步先检查字符合法性再累加，累加后立即用 `long long` 与 `int` 上限比较防止溢出——注意 $-2147483648$ 的绝对值比 `INT_MAX` 大 1，但纯数字串不可能解析出它，故只需检查 `max`。空串、裸符号、非数字与溢出统一返回 `nullopt`，调用方用 `value_or` 或 `has_value()` 分支处理。复杂度 $O(n)$。
+
+</details>
+
+## 12. 综合练习
 
 ### 练习
 
@@ -438,5 +592,24 @@ int main() {
 ```
 
 左操作数类型为 `Vec2` 的运算符适合写成成员函数；左操作数不是 `Vec2` 的运算符（`double * Vec2`、`<<`、`>>`）必须写成非成员函数，需要访问私有成员时可声明为 `friend`。`!=` 基于 `==` 实现可保证逻辑一致。
+
+</details>
+
+**练习 2**：把下面的 C 风格代码改写为现代 C++：`char buf[64]; FILE* f = fopen("log.txt", "a"); fprintf(f, "value=%d\n", x); fclose(f);` 要求使用 `std::string`、`std::ofstream` 与 RAII，并说明每处改动带来的安全性收益。
+
+<details>
+<summary>Check Solution</summary>
+
+```cpp
+#include <fstream>
+#include <string>
+void append_log(int x) {
+    std::ofstream f("log.txt", std::ios::app);        // RAII：离开作用域自动关闭
+    std::string line = "value=" + std::to_string(x) + '\n';
+    f << line;
+}
+```
+
+收益逐条对应原风险：`ofstream` 的析构函数保证任何退出路径（提前 `return`、抛异常）都会关闭文件，消除忘记 `fclose` 的资源泄漏；`std::to_string` 与 `operator+` 自动管理缓冲区，消除 `char buf[64]` 可能的截断与溢出；`std::string` 值语义使拼接结果可以安全返回与复用。若文件打开失败，`ofstream` 进入失败状态、写入静默无效，工程中应检查 `f.is_open()` 或启用异常模式。
 
 </details>
