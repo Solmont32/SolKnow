@@ -6,7 +6,7 @@
 - 站点地址：<https://solmont32.github.io/SolKnow/>
 - 仓库地址：<https://github.com/Solmont32/SolKnow>
 - 技术栈：VitePress 1.6（Vite 5）+ Vue 3 SFC + TypeScript + 原生 CSS
-- 文档规模：docs/ 371 篇 + blog/ 3 篇（合计约 85,600 行 Markdown）
+- 文档规模：docs/ 290 篇 + blog/ 3 篇（合计约 58,200 行 Markdown）
 
 ---
 
@@ -18,7 +18,7 @@ SolKnow/
 │   └── workflows/deploy.yml        # GitHub Actions：构建并发布到 GitHub Pages
 ├── .vitepress/
 │   ├── config.ts                   # 站点配置（导航、搜索、数学、死链检查、页脚）
-│   ├── sidebar.ts                  # 侧边栏定义，覆盖全部 371 篇文档（372 条链接）
+│   ├── sidebar.ts                  # 侧边栏定义，覆盖全部 290 篇文档（291 条链接）
 │   └── theme/
 │       ├── index.ts                # 主题入口：继承默认主题 + 全局注册组件与图标
 │       ├── style.css               # 全局样式与 solknow-* 工具类（422 行）
@@ -33,7 +33,7 @@ SolKnow/
 │           ├── EpsilonDeltaVisualizer.vue # ε-δ 极限可视化
 │           ├── BilibiliEmbed.vue       # B 站视频嵌入
 │           └── icons.ts                # lucide 图标注册表（59 个）
-├── docs/                           # 知识库正文（371 篇）
+├── docs/                           # 知识库正文（290 篇）
 ├── blog/                           # 博客（2 篇正文 + index.md 索引页）
 ├── public/                         # 静态资源，构建时原样拷贝至站点根
 │   ├── .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
@@ -46,10 +46,11 @@ SolKnow/
 ├── .prettierrc                     # 格式化规则（单引号、分号、2 空格、行宽 100）
 ├── .gitignore                      # 忽略依赖、构建产物、缓存与本地工具数据
 ├── README.md                       # 项目说明（不参与站点渲染）
-└── PROJECT_STRUCTURE.md            # 本文档（不参与站点渲染）
+├── PROJECT_STRUCTURE.md            # 本文档（不参与站点渲染）
+└── TODO.md                         # 任务清单（不参与站点渲染）
 ```
 
-> VitePress 以仓库根目录为站点根：`docs/`、`blog/` 直接映射为 `/docs/xxx`、`/blog/xxx` 路由；`index.md`、`videos.md` 渲染为 `/` 与 `/videos`。`config.ts` 的 `srcExclude` 排除了 `README.md` 与 `PROJECT_STRUCTURE.md`。
+> VitePress 以仓库根目录为站点根：`docs/`、`blog/` 直接映射为 `/docs/xxx`、`/blog/xxx` 路由；`index.md`、`videos.md` 渲染为 `/` 与 `/videos`。`config.ts` 的 `srcExclude` 排除了 `README.md`、`PROJECT_STRUCTURE.md` 与 `TODO.md`。
 
 ---
 
@@ -58,7 +59,7 @@ SolKnow/
 | 文件 | 职责 |
 |------|------|
 | `.vitepress/config.ts` | `lang`/`title`/`description`、`base: '/SolKnow/'`、`srcExclude`、`ignoreDeadLinks: false`（构建期死链即报错）、`lastUpdated`、`head`（favicon 与主题色 meta）、`markdown.math` 与容器中文标签、`themeConfig`（导航、侧边栏、本页目录 outline [2,3]、本地搜索、编辑链接、页脚、社交链接） |
-| `.vitepress/sidebar.ts` | 导出 `DefaultTheme.Sidebar`，按路径前缀分派 8 组侧边栏（`algo`、`math`、`ai`、`infosec`、`cs`、`resources`、`quant`、`finance`），共 372 条链接，覆盖全部文档 |
+| `.vitepress/sidebar.ts` | 导出 `DefaultTheme.Sidebar`，按路径前缀分派 8 组侧边栏（`algo`、`math`、`ai`、`infosec`、`cs`、`resources`、`quant`、`finance`），共 291 条链接，覆盖全部文档 |
 | `.vitepress/theme/index.ts` | `extends: DefaultTheme`；`enhanceApp` 注册 7 个业务组件 + 59 个图标组件，并引入 `style.css` |
 | `package.json` | 脚本：`dev` / `build`（`NODE_OPTIONS=--max-old-space-size=6144`）/ `preview`；依赖：`vitepress`、`vue`、`lucide-vue-next`、`markdown-it-mathjax3`、`cross-env`；要求 Node.js ≥ 20 |
 | `tsconfig.json` | 仅用于编辑器类型提示（`noEmit: true`、`strict: true`）；显式 `include: [".vitepress/**/*.ts", "env.d.ts"]`（点目录默认不被通配匹配） |
@@ -76,7 +77,7 @@ SolKnow/
 | 目录 | 篇数 | 说明 |
 |------|-----:|------|
 | `docs/academic-math/` | 154 | 系统数学（数学分析、代数、拓扑、概率统计、数值分析、K-12 与竞赛数学） |
-| `docs/cs/` | 98 | 计算机科学（16 个子领域，见 3.2） |
+| `docs/cs/` | 17 | 计算机科学（总览 + 16 门教程，见 3.2） |
 | `docs/quant/` | 27 | 量化交易（基础、数学、策略、机器学习、回测、风险、区块链、实战） |
 | `docs/ds/` | 13 | 数据结构（根级 11 篇 + `stl/` 2 篇） |
 | `docs/basic/` | 10 | 基础算法 |
@@ -92,35 +93,32 @@ SolKnow/
 | `docs/search/` | 2 | 搜索与启发式算法 |
 | `docs/resources/` | 1 | 资源导航 |
 | `docs/intro.md` | 1 | 知识库导览（`/docs/intro`） |
-| **合计** | **371** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 3 篇参与渲染 |
+| **合计** | **290** | 另有 `index.md`（首页）、`videos.md`（视频页）、`blog/` 3 篇参与渲染 |
 
-### 3.2 计算机科学板块 `docs/cs/`（98 篇）
+### 3.2 计算机科学板块 `docs/cs/`（17 篇）
 
 ```text
 docs/cs/
-├── index.md                        # 板块总览
-├── computer-system-essentials.md   # 计算机系统与 C++ 深度精要
-├── system-security.md              # 计算机系统安全
-├── formal-verification.md          # 形式化方法与程序验证
-├── parallel-computing.md           # 并行与高性能计算
-├── linux/          (7)             # 基础命令、权限、文件系统 FHS、进程与作业控制、网络工具、Shell 脚本
-├── c/              (8)             # 基础语法、指针与内存模型、内存管理、结构体、预处理器、文件 I/O、标准库
-├── cpp/            (9)             # OOP、继承与多态、模板、STL、现代 C++、异常、内存模型与并发、编译链接与工具链
-├── python/         (6)             # 基础与容器、函数与模块化、进阶特性、标准库与工程化、并发与性能工程
-├── ds/             (4)             # 线性结构、树与平衡树、哈希表
-├── organization/   (5)             # 数据表示与运算、指令集与流水线、存储层次与 Cache、性能量化与基准测评
-├── os/             (8)             # 进程与线程、调度、同步与死锁、内存管理、文件系统、I/O 与设备驱动、进程间通信
-├── network/        (6)             # 物理层、数据链路层、网络层、传输层、应用层与 Socket 编程
-├── database/       (9)             # 关系理论、SQL、范式、事务、索引、存储引擎、NoSQL、数据仓库
-├── compilers/      (6)             # 词法、语法、语义与 IR、代码优化、代码生成
-├── software-engineering/ (10)      # Git、SOLID、设计模式、测试、架构模式、DevOps
-├── theory/         (4)             # 自动机与形式语言、图灵机与可计算性、计算复杂度
-├── pl/             (3)             # 类型系统、解释器与虚拟机
-├── distributed/    (4)             # 一致性与共识、分布式通信与 RPC、分布式存储
-└── cloud/          (4)             # 虚拟化原理、容器与编排、云服务模型与部署实践
+├── index.md                              # 教程总览与学习路线
+├── c-basics.md                           # C 语言基础教程
+├── c-advanced.md                         # C 语言进阶教程
+├── cpp-basics.md                         # C++ 基础教程
+├── cpp-advanced.md                       # C++ 进阶教程
+├── python-basics.md                      # Python 基础教程
+├── python-advanced.md                    # Python 进阶教程
+├── linux-basics.md                       # Linux 基础教程
+├── linux-advanced.md                     # Linux 进阶教程
+├── data-structures-and-algorithms.md     # 数据结构与算法教程
+├── computer-organization.md              # 计算机组成原理教程
+├── operating-systems.md                  # 操作系统教程
+├── computer-networks.md                  # 计算机网络教程
+├── database-systems.md                   # 数据库系统教程
+├── compiler-principles.md                # 编译原理教程
+├── object-oriented-development.md        # 面向对象开发教程
+└── software-engineering.md               # 软件工程教程
 ```
 
-> 括号内篇数含各子目录的 `index.md`；根级另有 `index.md`、`computer-system-essentials.md`、`system-security.md`、`formal-verification.md`、`parallel-computing.md` 五篇。
+> `docs/cs/` 采用扁平结构，不保留旧子目录；16 门教程均按「基础/进阶」或独立核心课程组织，总览页给出分组学习路线。
 
 ### 3.3 其他板块明细
 
@@ -145,7 +143,7 @@ docs/cs/
 
 | 前缀 | 使用数组 | 覆盖内容 |
 |------|----------|----------|
-| `/docs/cs/` | `cs` | 计算机科学 16 个分组（含计算理论、编程语言理论、分布式系统、云计算与虚拟化） |
+| `/docs/cs/` | `cs` | 计算机科学：16 门教程（C/C++/Python/Linux 基础与进阶，以及数据结构与算法、计算机组成原理、操作系统、计算机网络、数据库系统、编译原理、面向对象开发、软件工程） |
 | `/docs/academic-math/`、`/docs/math/` | `math` | 学术数学总览、数学专题、数学竞赛、K-12、大学数学 |
 | `/docs/ai/` | `ai` | 人工智能 |
 | `/docs/infosec/` | `infosec` | 信息安全 |
@@ -154,7 +152,7 @@ docs/cs/
 | `/docs/resources/` | `resources` | 资源导航 |
 | `/docs/cp/`、`/docs/basic/`、`/docs/search/`、`/docs/ds/`、`/docs/graph/`、`/docs/dp/`、`/docs/string/`、`/docs/geometry/`、`/docs/` | `algo` | 算法竞赛全链路（导览、竞赛、基础算法、搜索、数据结构、图论、DP、字符串、几何） |
 
-> 当前 sidebar 共 372 条 `link`，覆盖 `docs/` 下全部 371 篇文档（无死链）。
+> 当前 sidebar 共 291 条 `link`，覆盖 `docs/` 下全部 290 篇文档（无死链）。
 
 ---
 
@@ -237,8 +235,8 @@ npm run preview  # 预览构建产物
 ### 8.1 已完成治理
 
 - 完成 Docusaurus 3 → VitePress 1.6 迁移，清除全部 React/MDX 与 Infima/Tailwind 残留类名。
-- 侧边栏覆盖率 100%（372 条链接覆盖 371 篇文档，无死链）。
-- 计算机科学板块由 53 篇逐步扩充至 98 篇：先补充 Linux、组成原理、操作系统、计算机网络、数据结构理论、Python、C++ 共 18 篇；再新增计算理论、编程语言理论、分布式系统、云计算与虚拟化 4 个分组（14 篇）及 I/O 子系统、数据仓库、测试与质量保证、软件架构模式、DevOps 等 5 篇；随后补充 Python 并发、计组性能量化、OS 进程间通信、计网物理层等专页，并新增系统安全、形式化方法与程序验证、并行与高性能计算 3 篇。
+- 侧边栏覆盖率 100%（291 条链接覆盖 290 篇文档，无死链）。
+- 计算机科学板块完成重构：删除原有 98 篇分散板块，按 TODO.md 重建为 17 篇——1 篇总览与 16 门教程（C/C++/Python/Linux 各分基础与进阶，数据结构与算法、计算机组成原理、操作系统、计算机网络、数据库系统、编译原理、面向对象开发、软件工程各 1 篇），目录改为扁平结构并同步重写 sidebar 与总览页。
 - 品牌资产替换：`public/img/logo.svg` 与 `favicon.ico` 均为 SolKnow 自绘图标，无第三方框架痕迹。
 - 首页与视频页标题裁切问题修复（显式 `line-height`）。
 - 首页页脚年份改为客户端挂载后取值，消除水合不一致告警。
